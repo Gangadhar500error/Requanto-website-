@@ -15,7 +15,6 @@ import {
   Sparkles,
   BarChart3,
   Users,
-  ChevronDown,
   ChevronRight,
   Cloud,
   User,
@@ -37,6 +36,7 @@ export default function HomePage() {
   return (
     <div className="bg-white text-[#0B1633]">
       <HeroSection />
+      <PlatformTickerSection />
       <WhatWeDoSection />
       <InnovationLabSection />
       <AgentsSection />
@@ -89,7 +89,7 @@ function HeroSection() {
               <span> Enterprises.</span>
             </h1>
 
-            <p className="rq-card-body mt-5 max-w-[520px]">
+            <p className="rq-card-body mt-5 max-w-[520px] text-lg">
               Requanto Technologies helps organizations modernize operations through AI-powered SaaS
               platforms, low-code workflow automation, cybersecurity consulting, and managed technology
               services.
@@ -113,7 +113,6 @@ function HeroSection() {
             </div>
 
             <HeroFeatureBar className="mt-5 lg:mt-6" />
-            <HeroPlatformMarquee />
           </div>
 
           <div className="relative z-0 flex min-h-[320px] w-full min-w-0 items-center justify-center overflow-visible bg-transparent py-6 sm:min-h-[400px] lg:min-h-[520px] lg:justify-end lg:self-center lg:py-0">
@@ -128,7 +127,6 @@ function HeroSection() {
         </div>
       </div>
 
-      <HeroWaveFooter className="-mt-[45px]" />
     </section>
   );
 }
@@ -161,20 +159,20 @@ function HeroDecorations() {
 
 function HeroFeatureBar({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-0 ${className}`}>
-      {HERO_FEATURES.map((item, i) => {
+    <div className={`grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3 ${className}`}>
+      {HERO_FEATURES.map((item) => {
         const Icon = item.icon;
         return (
-          <div key={item.title} className="flex items-center">
-            {i > 0 && <span className="mx-5 hidden h-8 w-px shrink-0 bg-[#E5E7EB] sm:block lg:mx-7" aria-hidden />}
-            <div className="flex items-start gap-3">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-[#EAEAEA] bg-[#FAFBFC] shadow-sm">
-                <Icon className="h-[22px] w-[22px] text-[#374151]" strokeWidth={1.5} />
-              </div>
-              <div>
-                <div className="rq-card-title text-[#0B1633]">{item.title}</div>
-                <div className="rq-card-body mt-1">{item.desc}</div>
-              </div>
+          <div
+            key={item.title}
+            className="flex items-start gap-2.5 rounded-xl border border-[#E5E7EB] bg-white/95 px-3 py-3 shadow-[0_2px_10px_rgba(15,23,42,0.05)]"
+          >
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#EAEAEA] bg-[#FAFBFC]">
+              <Icon className="h-[16px] w-[16px] text-[#374151]" strokeWidth={1.7} />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold leading-snug text-[#0B1633]">{item.title}</div>
+              <div className="mt-0.5 text-[12px] leading-snug text-[#5B6D89]">{item.desc}</div>
             </div>
           </div>
         );
@@ -183,106 +181,25 @@ function HeroFeatureBar({ className = '' }: { className?: string }) {
   );
 }
 
-function HeroPlatformMarquee() {
+function PlatformTickerSection() {
   const items = [...HERO_MARQUEE_PLATFORMS, ...HERO_MARQUEE_PLATFORMS];
 
   return (
-    <div className="relative z-30 mt-5 w-full max-w-full border-t border-[#E5E7EB]/60 bg-gray-100 pt-3 lg:mt-6 lg:max-w-[calc(100%+10rem)] xl:max-w-[calc(100%+12rem)]">
-      <div className="hero-checks-bg pointer-events-none absolute inset-0 opacity-90" aria-hidden />
-      <div
-        className="relative h-7 overflow-hidden sm:h-8"
-        style={{
-          WebkitMaskImage: 'linear-gradient(to right, black 0%, black 88%, transparent 100%)',
-          maskImage: 'linear-gradient(to right, black 0%, black 88%, transparent 100%)',
-        }}
-      >
-        <div className="hero-marquee-track flex h-full w-max items-center gap-8 whitespace-nowrap sm:gap-10">
+    <section className="relative w-full border-y border-white/10 bg-[#0f2d26] py-3">
+      <div className="hero-checks-bg pointer-events-none absolute inset-0 opacity-15" aria-hidden />
+      <div className="relative overflow-hidden">
+        <div className="hero-marquee-track flex w-max items-center gap-8 whitespace-nowrap sm:gap-10">
           {items.map((name, i) => (
             <span key={`${name}-${i}`} className="inline-flex items-center gap-8 sm:gap-10">
-              {i > 0 && <span className="h-3.5 w-px shrink-0 bg-[#94A3B8]/60" aria-hidden />}
-              <span className="rq-card-body inline-block leading-none tracking-[-0.01em]">
+              {i > 0 && <span className="h-3.5 w-px shrink-0 bg-white/25" aria-hidden />}
+              <span className="text-sm font-medium leading-none tracking-[-0.01em] text-white/85 sm:text-[15px]">
                 {name}
               </span>
             </span>
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-function HeroWaveFooter({ className = '' }: { className?: string }) {
-  /* Reference curve: flat left (0%) → ~30% depth on right, smooth S-shape */
-  const curve =
-    'M0,78 C220,78 480,62 820,38 C1040,22 1240,10 1440,6 L1440,108 L0,108 Z';
-  const curveLine =
-    'M0,78 C220,78 480,62 820,38 C1040,22 1240,10 1440,6';
-
-  return (
-    <div className={`relative ${className}`}>
-      <svg viewBox="0 0 1440 108" className="block w-full" preserveAspectRatio="none" aria-hidden>
-        <defs>
-          <linearGradient id="heroWaveFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1a4d38" />
-            <stop offset="50%" stopColor="#214635" />
-            <stop offset="100%" stopColor="#163528" />
-          </linearGradient>
-          <linearGradient id="heroGoldLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#B8942E" stopOpacity="0.2" />
-            <stop offset="40%" stopColor="#D4AF37" stopOpacity="0.65" />
-            <stop offset="75%" stopColor="#F0D875" stopOpacity="1" />
-            <stop offset="100%" stopColor="#E8C547" />
-          </linearGradient>
-          <filter id="heroGoldGlow" x="-10%" y="-50%" width="120%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        {/* Cropped viewBox — no empty white band above the curve */}
-        <path d={curve} fill="url(#heroWaveFill)" />
-
-        {/* Soft gold glow under the accent line */}
-        <path
-          d={curveLine}
-          fill="none"
-          stroke="#E8C547"
-          strokeWidth="7"
-          opacity="0.22"
-          strokeLinecap="round"
-        />
-        <path
-          d={curveLine}
-          fill="none"
-          stroke="url(#heroGoldLine)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          filter="url(#heroGoldGlow)"
-        />
-        <path
-          d={curveLine}
-          fill="none"
-          stroke="#FFF8DC"
-          strokeWidth="1"
-          opacity="0.5"
-          strokeLinecap="round"
-          transform="translate(0,-2)"
-        />
-
-        {/* Center of gold border at viewBox x=720, y≈44 */}
-        <foreignObject x="520" y="54" width="400" height="52">
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-center">
-            <span className="text-xs font-medium uppercase tracking-[0.24em] text-white/60">
-              Scroll to explore
-            </span>
-            <ChevronDown className="h-4 w-4 animate-bounce text-[#E8C547]/90" strokeWidth={2} />
-          </div>
-        </foreignObject>
-      </svg>
-    </div>
+    </section>
   );
 }
 
@@ -658,7 +575,7 @@ function InnovationIndustryCard({
 }) {
   return (
     <article
-      className={`group flex h-[400px] flex-col overflow-hidden rounded-2xl border border-[#E7ECF3] bg-white shadow-[0_4px_24px_rgba(17,24,39,0.06)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(17,24,39,0.09)] sm:h-[420px] ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+      className={`group flex h-[400px] flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(17,24,39,0.08)] sm:h-[420px] ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
       style={{ transitionDelay: inView ? `${delay}ms` : '0ms' }}
     >
       <div
@@ -771,7 +688,7 @@ function InnovationLabSection() {
           className={`section-block-gap-sm transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
           style={{ transitionDelay: inView ? '520ms' : '0ms' }}
         >
-          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#E7ECF3] bg-white/90 p-4 shadow-[0_4px_20px_rgba(17,24,39,0.05)] backdrop-blur-sm sm:p-5 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-[0_2px_14px_rgba(17,24,39,0.05)] sm:p-5 lg:flex-row lg:items-center">
             <div className="flex max-w-lg items-start gap-3">
               <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#163F35]/20 bg-[#F0F7F4] text-[#163F35]">
                 <Sparkles className="h-4 w-4" strokeWidth={1.5} />
@@ -924,9 +841,9 @@ function MarketplaceAgentNav({
 }) {
   return (
     <div
-      className={`relative flex h-full min-h-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-gradient-to-b from-[#1a4a3e] via-[#163F35] to-[#0f2d26] p-4 shadow-[0_0_48px_rgba(22,63,53,0.24),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-700 sm:p-5 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-100'}`}
+      className={`relative flex h-full min-h-full flex-col overflow-hidden rounded-[20px] border border-white/15 bg-gradient-to-b from-[#1a4a3e] via-[#163F35] to-[#0f2d26] p-4 shadow-[0_8px_24px_rgba(22,63,53,0.2)] transition-all duration-700 sm:p-5 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-100'}`}
     >
-      <div className="pointer-events-none absolute -inset-px rounded-[24px] bg-gradient-to-br from-[#FF6B00]/12 via-transparent to-[#3DD68C]/8 opacity-70" />
+      <div className="pointer-events-none absolute -inset-px rounded-[20px] bg-gradient-to-br from-[#FF6B00]/10 via-transparent to-[#3DD68C]/6 opacity-60" />
       <svg
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 w-full opacity-25"
         viewBox="0 0 400 120"
@@ -1017,7 +934,7 @@ function MarketplacePlatformCard({
       type="button"
       onClick={() => onNavigate(to)}
       style={{ transitionDelay: inView ? `${delay}ms` : '0ms' }}
-      className={`group relative flex h-full min-h-[136px] w-full flex-row overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white text-left shadow-[0_2px_16px_rgba(17,24,39,0.05)] transition-all duration-500 hover:border-[#FF6B00]/30 hover:shadow-[0_12px_28px_rgba(17,24,39,0.1)] ${inView ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-100'}`}
+      className={`group relative flex h-full min-h-[136px] w-full flex-row overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white text-left shadow-[0_2px_12px_rgba(17,24,39,0.05)] transition-all duration-500 hover:border-[#FF6B00]/30 hover:shadow-[0_8px_20px_rgba(17,24,39,0.08)] ${inView ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-100'}`}
     >
       <div className="relative w-[46%] shrink-0 overflow-hidden bg-[#F8FAFC] sm:w-[44%]">
         <span className="absolute left-2.5 top-2.5 z-10 grid h-6 w-6 place-items-center rounded-md bg-[#163F35] text-[10px] font-bold text-white shadow-sm">
@@ -1044,7 +961,7 @@ function MarketplacePlatformsPanel({
   inView: boolean;
 }) {
   return (
-    <div className="flex h-full min-h-full flex-col rounded-[24px] border border-[#E5E7EB] bg-white p-4 shadow-[0_4px_24px_rgba(17,24,39,0.05)] sm:p-5 lg:p-6">
+    <div className="flex h-full min-h-full flex-col rounded-[20px] border border-[#E5E7EB] bg-white p-4 shadow-[0_2px_14px_rgba(17,24,39,0.05)] sm:p-5 lg:p-6">
       <div className="mb-4 flex shrink-0 items-start gap-3 sm:mb-5">
         <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] text-[#163F35] shadow-sm">
           <Layers3 className="h-5 w-5" strokeWidth={1.5} />
@@ -1124,7 +1041,7 @@ function AgentsSection() {
           className={`section-block-gap-sm transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
           style={{ transitionDelay: inView ? '600ms' : '0ms' }}
         >
-          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#E7ECF3] bg-white/90 p-4 shadow-[0_4px_20px_rgba(17,24,39,0.05)] backdrop-blur-sm sm:p-5 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-[0_2px_14px_rgba(17,24,39,0.05)] sm:p-5 lg:flex-row lg:items-center">
             <div className="flex max-w-lg items-start gap-3">
               <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#163F35]/20 bg-[#F0F7F4] text-[#163F35]">
                 <Sparkles className="h-4 w-4" strokeWidth={1.5} />
@@ -1253,7 +1170,7 @@ function FinalCtaSection() {
       <FinalCtaBackground />
 
       <div className="container-rq relative z-10">
-        <div className="overflow-hidden rounded-[24px] border border-[#E5E7EB] bg-white p-6 shadow-[0_8px_32px_rgba(17,24,39,0.05)] sm:p-8 lg:p-10">
+        <div className="overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-white p-6 shadow-[0_4px_20px_rgba(17,24,39,0.05)] sm:p-8 lg:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-[52%_48%] lg:gap-10">
             <div
               className={`flex flex-col justify-center transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-100'}`}
