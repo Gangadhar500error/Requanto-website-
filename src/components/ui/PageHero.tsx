@@ -16,15 +16,16 @@ export function PageHero({
   title: string;
   highlight?: string;
   description?: string;
-  ctas?: { label: string; to: string; variant?: 'accent' | 'outline' | 'ghot' }[];
+  ctas?: { label: string; to: string; variant?: 'accent' | 'outline' | 'ghost' }[];
   theme?: 'light' | 'dark';
 }) {
   const { ref, visible } = useReveal();
   const { navigate } = useRoute();
   const isDark = theme === 'dark';
+  const useForestHero = !isDark;
 
   return (
-    <section className={`relative overflow-hidden ${isDark ? 'bg-ink-950 text-white' : 'bg-white'} pt-24 sm:pt-12 pb-12 sm:pb-12`}>
+    <section className={`relative overflow-hidden ${isDark ? 'bg-ink-950 text-white' : 'bg-[#1C3F30] text-white'} pt-24 sm:pt-12 pb-12 sm:pb-12`}>
       {isDark ? (
         <>
           <div className="absolute inset-0 dot-bg opacity-[0.06]" />
@@ -33,23 +34,24 @@ export function PageHero({
         </>
       ) : (
         <>
-          <div className="absolute inset-0 grid-bg opacity-50" />
-          <div className="absolute inset-x-0 top-0 h-[420px] bg-accent/5" />
-          <div className="absolute -right-24 top-24 h-80 w-80 rounded-full bg-accent/15 blur-3xl" />
+          <div className="absolute inset-0 hero-checks-bg opacity-20" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_15%_15%,rgba(255,255,255,0.08),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_90%_80%,rgba(255,107,0,0.14),transparent_60%)]" />
+          <div className="absolute -right-24 top-24 h-80 w-80 rounded-full bg-[#FF6B00]/15 blur-3xl" />
         </>
       )}
       <div className="container-rq relative">
         <div ref={ref} className={`max-w-3xl ${visible ? 'is-visible' : ''} reveal`}>
-          <span className={isDark ? 'eyebrow-light' : 'eyebrow'}>
+          <span className={useForestHero ? 'eyebrow-light' : 'eyebrow'}>
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             {eyebrow}
           </span>
-          <h1 className={`mt-5 text-display-xl text-balance ${isDark ? 'text-white' : 'text-ink-900'}`}>
+          <h1 className={`mt-5 text-display-xl text-balance ${useForestHero ? 'text-white' : 'text-[#0B1633]'}`}>
             {title}{' '}
-            {highlight && <span className={isDark ? 'gradient-text-accent' : 'text-ink-900'}>{highlight}</span>}
+            {highlight && <span className="text-[#FF6B00]">{highlight}</span>}
           </h1>
           {description && (
-            <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-balance ${isDark ? 'text-ink-300' : 'text-ink-600'}`}>
+            <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-balance ${useForestHero ? 'text-white/80' : 'text-ink-600'}`}>
               {description}
             </p>
           )}
@@ -60,8 +62,8 @@ export function PageHero({
                   key={c.label}
                   onClick={() => navigate(c.to)}
                   className={
-                    c.variant === 'outline' || (isDark && c.variant !== 'accent')
-                      ? isDark
+                    c.variant === 'outline' || (useForestHero && c.variant !== 'accent')
+                      ? useForestHero
                         ? 'btn-outline border-white/20 bg-white/5 text-white hover:bg-white/10'
                         : 'btn-outline'
                       : 'btn-accent'

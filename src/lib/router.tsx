@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 
 export type RouteContextType = {
@@ -20,6 +20,35 @@ export function registerMegaClose(fn: () => void) {
   };
 }
 
+let navLoading = false;
+let navLoadingListeners: Array<(value: boolean) => void> = [];
+
+function emitNavLoading(value: boolean) {
+  navLoading = value;
+  navLoadingListeners.forEach((fn) => fn(value));
+}
+
+export function startNavLoading() {
+  emitNavLoading(true);
+}
+
+export function stopNavLoading() {
+  emitNavLoading(false);
+}
+
+export function useNavLoading() {
+  const [loading, setLoading] = useState(navLoading);
+
+  useEffect(() => {
+    navLoadingListeners.push(setLoading);
+    return () => {
+      navLoadingListeners = navLoadingListeners.filter((fn) => fn !== setLoading);
+    };
+  }, []);
+
+  return loading;
+}
+
 export function useRoute(): RouteContextType {
   const router = useRouter();
   const pathname = usePathname();
@@ -37,6 +66,9 @@ export function useRoute(): RouteContextType {
       }
 
       closeAllMega();
+      if (path !== pathname) {
+        startNavLoading();
+      }
       router.push(target);
     },
     [router, pathname],

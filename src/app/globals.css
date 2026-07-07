@@ -6,11 +6,11 @@
 
 :root {
   color-scheme: light;
-  --accent: #FFE600;
-  --accent-light: #FFF275;
-  --accent-dark: #D4C700;
-  --accent-soft: rgba(255, 230, 0, 0.12);
-  --accent-hover: rgba(255, 230, 0, 0.22);
+  --accent: #FF6B00;
+  --accent-light: #FF8533;
+  --accent-dark: #E55D00;
+  --accent-soft: rgba(255, 107, 0, 0.12);
+  --accent-hover: rgba(255, 107, 0, 0.22);
 }
 
 html {
@@ -31,7 +31,7 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 230, 0, 0.35);
+  background: rgba(255, 107, 0, 0.25);
   color: #0F172A;
 }
 
@@ -74,15 +74,15 @@ body {
   }
 
   .btn-primary {
-    @apply btn bg-ink-900 text-white hover:bg-ink-800 shadow-premium hover:shadow-premiumLg hover:-translate-y-0.5;
+    @apply btn bg-[#FF6B00] text-white hover:bg-[#E55D00] shadow-[0_8px_24px_rgba(255,107,0,0.28)] hover:shadow-[0_12px_28px_rgba(255,107,0,0.42)] hover:-translate-y-0.5;
   }
 
   .btn-accent {
-    @apply btn bg-accent text-ink-900 hover:bg-accent-dark shadow-premium hover:shadow-accentGlow hover:-translate-y-0.5;
+    @apply btn bg-[#FF6B00] text-white hover:bg-[#E55D00] shadow-[0_8px_24px_rgba(255,107,0,0.28)] hover:shadow-[0_12px_28px_rgba(255,107,0,0.42)] hover:-translate-y-0.5;
   }
 
   .btn-outline {
-    @apply btn border border-ink-200 bg-white/70 text-ink-800 backdrop-blur hover:border-accent/40 hover:bg-accent/5 hover:-translate-y-0.5;
+    @apply btn border border-[#E5E7EB] bg-white text-[#0B1633] backdrop-blur hover:border-[#FF6B00]/40 hover:bg-[#FFF7F0] hover:-translate-y-0.5;
   }
 
   .btn-ghost {
@@ -124,7 +124,7 @@ body {
   .gradient-text,
   .gradient-text-accent,
   .hero-gradient-text {
-    @apply text-accent transition-colors duration-200;
+    @apply text-[#FF6B00] transition-colors duration-200;
   }
 
   .accent-surface {
@@ -565,6 +565,15 @@ body {
   0%, 100% { transform: translate(0, 0); opacity: 0.35; }
   33% { transform: translate(8px, -12px); opacity: 0.65; }
   66% { transform: translate(-6px, 6px); opacity: 0.45; }
+}
+
+@keyframes nav-loader-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(360%); }
+}
+
+.nav-loader-bar {
+  animation: nav-loader-slide 0.95s ease-in-out infinite;
 }
 
 /* Custom scrollbar */

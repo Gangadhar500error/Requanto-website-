@@ -3,7 +3,7 @@
 import { Logo } from './Logo';
 import { useRoute } from '../lib/router';
 import { PRODUCTS, SERVICES, INDUSTRIES } from '../data/content';
-import { Linkedin, Youtube, Mail, MapPin } from 'lucide-react';
+import { Share2, PlayCircle, Mail, MapPin } from 'lucide-react';
 
 export function Footer() {
   const { navigate } = useRoute();
@@ -22,10 +22,10 @@ export function Footer() {
             </p>
             <div className="mt-6 flex gap-3">
               <a href="#" aria-label="LinkedIn" className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-white">
-                <Linkedin size={16} />
+                <Share2 size={16} />
               </a>
               <a href="#" aria-label="YouTube" className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-white">
-                <Youtube size={16} />
+                <PlayCircle size={16} />
               </a>
               <button onClick={() => navigate('/contact')} aria-label="Email" className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-white">
                 <Mail size={16} />
