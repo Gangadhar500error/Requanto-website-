@@ -1,10 +1,9 @@
 'use client';
 
-import { PageHero } from '@/components/ui/PageHero';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useReveal } from '@/lib/hooks';
 import { VALUES, LEADERSHIP } from '@/data/content';
-import { Target, Eye, Globe2, Heart, Lightbulb, Cpu, Network, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Target, Eye, Globe2, Heart, Lightbulb, Cpu, Network, CheckCircle2, ArrowRight, Play, Sparkles } from 'lucide-react';
 import { useRoute } from '@/lib/router';
 
 const WHY = [
@@ -18,15 +17,9 @@ export default function AboutPage() {
   const { navigate } = useRoute();
   return (
     <>
-      <PageHero
-        eyebrow="About Requanto"
-        title="An enterprise AI"
-        highlight="transformation company."
-        description="Requanto Technologies helps organizations modernize operations through AI-powered platforms, workflow automation, cybersecurity, executive advisory and intelligent business solutions."
-        ctas={[{ label: 'Schedule Strategy Session', to: '/contact#consultation', variant: 'accent' }]}
-      />
+      <AboutHero />
 
-      <section className="section">
+      <section className="section border-b border-[#E5E7EB]">
         <div className="container-rq grid gap-6 md:grid-cols-2">
           <MissionVision
             icon={Target}
@@ -41,7 +34,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-section">
+      <section className="section border-b border-[#E5E7EB] bg-section">
         <div className="container-rq">
           <SectionHeading
             align="left"
@@ -55,12 +48,12 @@ export default function AboutPage() {
               const Icon = w.icon;
               return (
                 <div key={w.title} ref={ref} className={`reveal reveal-delay-${i + 1} ${visible ? 'is-visible' : ''}`}>
-                  <div className="h-full rounded-2xl border border-ink-200/70 bg-white p-6 shadow-premium">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-ink-900 text-accent">
+                  <div className="h-full rounded-2xl border border-[#DCEAE3] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
+                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#163F35] text-[#FF6B00]">
                       <Icon size={22} />
                     </span>
-                    <h3 className="mt-4 text-base font-bold text-ink-900">{w.title}</h3>
-                    <p className="mt-2 text-sm text-ink-600">{w.desc}</p>
+                    <h3 className="mt-4 text-base font-bold text-[#0B1633]">{w.title}</h3>
+                    <p className="mt-2 text-sm text-[#52627D]">{w.desc}</p>
                   </div>
                 </div>
               );
@@ -69,7 +62,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section border-b border-[#E5E7EB]">
         <div className="container-rq">
           <SectionHeading
             align="left"
@@ -82,12 +75,12 @@ export default function AboutPage() {
               const Icon = v.icon;
               return (
                 <div key={v.title} ref={ref} className={`reveal reveal-delay-${i + 1} ${visible ? 'is-visible' : ''}`}>
-                  <div className="group h-full rounded-2xl border border-ink-200/70 bg-white p-6 shadow-premium transition-all hover:-translate-y-1 hover:shadow-premiumLg">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-transform group-hover:scale-110">
+                  <div className="h-full rounded-2xl border border-[#F1E1D4] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl border border-[#163F35]/20 bg-[#EEF6F2] text-[#163F35]">
                       <Icon size={20} />
                     </span>
-                    <h3 className="mt-4 text-base font-bold text-ink-900">{v.title}</h3>
-                    <p className="mt-2 text-sm text-ink-600">{v.desc}</p>
+                    <h3 className="mt-4 text-base font-bold text-[#0B1633]">{v.title}</h3>
+                    <p className="mt-2 text-sm text-[#52627D]">{v.desc}</p>
                   </div>
                 </div>
               );
@@ -96,7 +89,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-section">
+      <section className="section border-b border-[#E5E7EB] bg-section">
         <div className="container-rq">
           <SectionHeading
             align="left"
@@ -110,14 +103,14 @@ export default function AboutPage() {
               const initials = p.name.split(' ').map((n) => n[0]).join('');
               return (
                 <div key={p.name} ref={ref} className={`reveal reveal-delay-${(i % 3) + 1} ${visible ? 'is-visible' : ''}`}>
-                  <div className="flex items-start gap-4 rounded-2xl border border-ink-200/70 bg-white p-5 shadow-premium">
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-ink-900 text-lg font-bold text-accent">
+                  <div className="flex items-start gap-4 rounded-2xl border border-[#DCEAE3] bg-white p-5 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#163F35] text-lg font-bold text-[#FF6B00]">
                       {initials}
                     </span>
                     <div>
-                      <h3 className="text-base font-bold text-ink-900">{p.name}</h3>
-                      <div className="text-sm font-medium text-brand-600">{p.role}</div>
-                      <div className="mt-1 text-xs text-ink-500">{p.focus}</div>
+                      <h3 className="text-base font-bold text-[#0B1633]">{p.name}</h3>
+                      <div className="text-sm font-medium text-[#163F35]">{p.role}</div>
+                      <div className="mt-1 text-xs text-[#64748B]">{p.focus}</div>
                     </div>
                   </div>
                 </div>
@@ -127,7 +120,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section border-b border-[#E5E7EB]">
         <div className="container-rq">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -140,10 +133,10 @@ export default function AboutPage() {
               const Icon = c.icon;
               return (
                 <div key={c.title} ref={ref} className={`reveal reveal-delay-${i + 1} ${visible ? 'is-visible' : ''}`}>
-                  <div className="rounded-2xl border border-ink-200/70 bg-section/50 p-6">
-                    <Icon size={20} className="text-brand-600" />
-                    <h3 className="mt-3 text-base font-bold text-ink-900">{c.title}</h3>
-                    <p className="mt-1 text-sm text-ink-600">{c.desc}</p>
+                  <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.05)]">
+                    <Icon size={20} className="text-[#163F35]" />
+                    <h3 className="mt-3 text-base font-bold text-[#0B1633]">{c.title}</h3>
+                    <p className="mt-1 text-sm text-[#52627D]">{c.desc}</p>
                   </div>
                 </div>
               );
@@ -192,18 +185,62 @@ export default function AboutPage() {
   );
 }
 
+function AboutHero() {
+  const { navigate } = useRoute();
+  const { ref, visible } = useReveal();
+  return (
+    <section className="relative overflow-hidden bg-[#1C3F30]">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_15%_15%,#ffffff14,#0000_60%)]" />
+      <div className="container-rq relative z-10 pt-8 pb-12 md:pt-10 md:pb-14 lg:pt-12">
+        <div
+          ref={ref}
+          className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">About Requanto</span>
+          </div>
+          <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+            An Enterprise AI <span className="text-[#FF6B00]">Transformation Company.</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Requanto helps organizations modernize operations through AI-powered platforms, workflow automation,
+            cybersecurity, executive advisory and intelligent business solutions.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+            <button
+              onClick={() => navigate('/contact#consultation')}
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
+            >
+              <Play className="h-4 w-4 shrink-0 fill-white" />
+              Schedule Strategy Session
+            </button>
+            <button
+              onClick={() => navigate('/assessment')}
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-[15px] font-medium text-white transition-all hover:bg-white/20 sm:px-6 sm:text-base"
+            >
+              <Sparkles className="h-4 w-4 shrink-0 text-white" />
+              Assess AI Readiness
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function MissionVision({ icon: Icon, tag, text }: { icon: any; tag: string; text: string }) {
   const { ref, visible } = useReveal();
   return (
     <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
-      <div className="h-full rounded-2xl border border-ink-200/70 bg-white p-8 shadow-premium">
+      <div className="h-full rounded-2xl border border-[#DCEAE3] bg-white p-8 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
         <div className="flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-ink-900 text-accent">
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#163F35] text-[#FF6B00]">
             <Icon size={22} />
           </span>
-          <span className="rounded-full bg-section px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">{tag}</span>
+          <span className="rounded-full bg-[#EEF6F2] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163F35]">{tag}</span>
         </div>
-        <p className="mt-5 text-xl font-semibold leading-relaxed text-ink-900 text-balance">{text}</p>
+        <p className="mt-5 text-xl font-semibold leading-relaxed text-[#0B1633] text-balance">{text}</p>
       </div>
     </div>
   );

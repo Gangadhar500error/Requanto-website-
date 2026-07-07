@@ -191,7 +191,7 @@ function SolutionsHero() {
             >
               <Sparkles className="h-4 w-4 shrink-0 text-white" />
               Explore Products
-            </button>
+            </button>yes
           </div> */}
         </div>
       </div>
