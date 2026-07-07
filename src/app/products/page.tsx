@@ -1,30 +1,20 @@
 'use client';
 
-import { PageHero } from '@/components/ui/PageHero';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useReveal } from '@/lib/hooks';
 import { PRODUCTS, type Product } from '@/data/content';
-import { ArrowRight, CheckCircle2, Layers, Grid3x3 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers, Grid3x3, Play, Sparkles } from 'lucide-react';
 import { useRoute } from '@/lib/router';
 
 export default function ProductsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Products"
-        title="A product hub for"
-        highlight="enterprise AI."
-        description="Ten connected AI platforms — from real estate lifecycle to GRC to financial operations — all built on the Requanto intelligence layer."
-        ctas={[
-          { label: 'Request a Demo', to: '/contact#demo', variant: 'accent' },
-          { label: 'Talk to an Expert', to: '/contact#expert', variant: 'outline' },
-        ]}
-      />
+      <ProductsHero />
 
       <section className="section">
         <div className="container-rq">
           <SectionHeading
-            align="left"
+            align="center"
             eyebrow="Platform Hub"
             title={<>Premium cards for every <span className="gradient-text">enterprise need.</span></>}
             description="Explore the full Requanto product family — vertically deep, horizontally connected."
@@ -39,6 +29,55 @@ export default function ProductsPage() {
 
       <ProductDeepDive />
     </>
+  );
+}
+
+function ProductsHero() {
+  const { navigate } = useRoute();
+  const { ref, visible } = useReveal();
+
+  return (
+    <section className="relative overflow-hidden bg-[#1C3F30]">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_15%_15%,#ffffff14,#0000_60%)]" />
+
+      <div className="container-rq relative z-10 pt-8 pb-12 md:pt-10 md:pb-14 lg:pt-12">
+        <div
+          ref={ref}
+          className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">Products</span>
+          </div>
+
+          <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+            A Product Hub for <span className="text-[#FF6B00]">Enterprise AI.</span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Ten connected AI platforms — from real estate lifecycle to GRC to financial operations — all built
+            on the Requanto intelligence layer.
+          </p>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+            <button
+              onClick={() => navigate('/contact#demo')}
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
+            >
+              <Play className="h-4 w-4 shrink-0 fill-white" />
+              Request a Demo
+            </button>
+            <button
+              onClick={() => navigate('/contact#expert')}
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-[15px] font-medium text-white transition-all hover:bg-white/20 sm:px-6 sm:text-base"
+            >
+              <Sparkles className="h-4 w-4 shrink-0 text-white" />
+              Talk to an Expert
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -98,7 +137,7 @@ function ProductDeepDive() {
     <section className="section bg-section">
       <div className="container-rq space-y-16">
         <SectionHeading
-          align="left"
+          align="center"
           eyebrow="Flagship Platforms"
           title={<>A closer look at the <span className="gradient-text">core four.</span></>}
           description="The four platforms that anchor the Requanto ecosystem."

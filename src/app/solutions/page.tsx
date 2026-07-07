@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   Briefcase,
   ArrowRight,
-  Play,
   Sparkles,
   CheckCircle2,
 } from 'lucide-react';
@@ -152,7 +151,6 @@ export default function SolutionsPage() {
 /* ─── HERO ─── */
 
 function SolutionsHero() {
-  const { navigate } = useRoute();
   const { ref, visible } = useReveal();
 
   return (
