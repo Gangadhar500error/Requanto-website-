@@ -82,25 +82,25 @@ const SOLUTION_AREAS = [
 
 const AREA_STYLES = [
   {
-    card: 'border-2 border-[#163F35]/65 bg-[#F7FBF9] shadow-[0_8px_28px_rgba(22,63,53,0.14)] ring-1 ring-[#163F35]/10',
+    card: 'border border-[#DCEAE3] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
     icon: 'border-[#163F35]/30 bg-[#EEF6F2] text-[#163F35]',
     bullet: 'bg-[#163F35]',
     tag: 'bg-[#EEF6F2] text-[#163F35]',
   },
   {
-    card: 'border-2 border-[#1A6B8A]/60 bg-[#F5FAFC] shadow-[0_8px_28px_rgba(26,107,138,0.12)] ring-1 ring-[#1A6B8A]/10',
+    card: 'border border-[#DCE7EE] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
     icon: 'border-[#1A6B8A]/30 bg-[#E8F4F8] text-[#1A6B8A]',
     bullet: 'bg-[#1A6B8A]',
     tag: 'bg-[#E8F4F8] text-[#1A6B8A]',
   },
   {
-    card: 'border-2 border-[#2D7A5E]/60 bg-[#F4FAF7] shadow-[0_8px_28px_rgba(45,122,94,0.12)] ring-1 ring-[#2D7A5E]/10',
+    card: 'border border-[#DBE9E3] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
     icon: 'border-[#2D7A5E]/30 bg-[#EAF5EF] text-[#2D7A5E]',
     bullet: 'bg-[#2D7A5E]',
     tag: 'bg-[#EAF5EF] text-[#2D7A5E]',
   },
   {
-    card: 'border-2 border-[#FF6B00]/40 bg-[#FFF9F5] shadow-[0_8px_28px_rgba(255,107,0,0.1)] ring-1 ring-[#FF6B00]/10',
+    card: 'border border-[#F1E1D4] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
     icon: 'border-[#FF6B00]/30 bg-[#FFF0E6] text-[#FF6B00]',
     bullet: 'bg-[#FF6B00]',
     tag: 'bg-[#FFF0E6] text-[#E55D00]',
@@ -156,42 +156,30 @@ function SolutionsHero() {
   const { ref, visible } = useReveal();
 
   return (
-    <section className="relative overflow-hidden bg-gray-100">
-      <div className="hero-checks-bg pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-[45%] w-[55%] opacity-30">
-        <svg className="h-full w-full" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax slice" aria-hidden>
-          <defs>
-            <linearGradient id="solHeroFlow" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1F9E69" stopOpacity="0.3" />
-              <stop offset="100%" stopColor="#0B1633" stopOpacity="0.04" />
-            </linearGradient>
-          </defs>
-          <path d="M200 500 C350 380 420 280 520 200 C620 120 700 80 800 40" stroke="url(#solHeroFlow)" strokeWidth="2" fill="none" />
-          <path d="M300 500 C400 420 460 340 540 260 C620 180 700 130 800 90" stroke="rgba(31,158,105,0.18)" strokeWidth="1" fill="none" strokeDasharray="6 8" />
-        </svg>
-      </div>
+    <section className="relative overflow-hidden bg-[#1C3F30]">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_15%_15%,#ffffff14,#0000_60%)]" />
 
-      <div className="container-rq relative z-10 pt-8 pb-14 md:pt-10 md:pb-16 lg:pt-12">
+      <div className="container-rq relative z-10 pt-8 pb-12 md:pt-10 md:pb-14 lg:pt-12">
         <div
           ref={ref}
-          className={`max-w-3xl transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+          className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
-            <span className="rq-section-badge">AI Solutions</span>
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">AI Solutions</span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B1633] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+          <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
             One Partner.{' '}
             <span className="text-[#FF6B00]">Multiple AI Solutions.</span>
           </h1>
 
-          <p className="rq-card-body mt-5 max-w-2xl text-base sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             Requanto unifies enterprise SaaS platforms, low-code automation, cybersecurity and executive
             advisory into a single AI transformation engine.
           </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          {/* <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <button
               onClick={() => navigate('/contact#consultation')}
               className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
@@ -201,12 +189,12 @@ function SolutionsHero() {
             </button>
             <button
               onClick={() => navigate('/products')}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-[#FF6B00] bg-white px-5 text-[15px] font-medium text-[#FF6B00] transition-all hover:bg-[#FFF7F0] sm:px-6 sm:text-base"
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-[15px] font-medium text-white transition-all hover:bg-white/20 sm:px-6 sm:text-base"
             >
-              <Sparkles className="h-4 w-4 shrink-0 text-[#FF6B00]" />
+              <Sparkles className="h-4 w-4 shrink-0 text-white" />
               Explore Products
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
@@ -229,12 +217,12 @@ function SolutionAreasSection() {
   const { ref, inView } = useInView();
 
   return (
-    <section ref={ref} className="relative overflow-hidden home-section-pad">
+    <section ref={ref} className="relative overflow-hidden py-14 md:py-16">
       <SectionBackground />
 
       <div className="container-rq relative z-10">
         <div className="mx-auto max-w-[720px] text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
             <span className="rq-section-badge">Solution Areas</span>
           </div>
@@ -247,7 +235,7 @@ function SolutionAreasSection() {
           </p>
         </div>
 
-        <div className="section-block-gap space-y-10 md:space-y-14">
+        <div className="mt-10 space-y-10 md:mt-12 md:space-y-12">
           {SOLUTION_AREAS.map((area, idx) => (
             <SolutionArea key={area.id} area={area} index={idx} inView={inView} />
           ))}
@@ -274,7 +262,7 @@ function SolutionArea({
   return (
     <div
       id={area.id}
-      className={`scroll-mt-24 grid items-center gap-8 transition-all duration-700 lg:grid-cols-2 lg:gap-14 ${
+      className={`scroll-mt-24 grid items-center gap-8 transition-all duration-700 lg:grid-cols-2 lg:gap-12 ${
         inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
       }`}
       style={{ transitionDelay: inView ? `${index * 100}ms` : '0ms' }}
@@ -292,7 +280,7 @@ function SolutionArea({
         <h3 className="mt-5 text-2xl font-extrabold tracking-tight text-[#0B1633] md:text-3xl">{area.title}</h3>
         <p className="rq-card-body mt-4 text-base sm:text-lg">{area.desc}</p>
 
-        <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
           {area.solutions.map((s) => (
             <li key={s} className="rq-card-body flex items-start gap-2">
               <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${style.bullet}`} />
@@ -303,7 +291,7 @@ function SolutionArea({
 
         <button
           onClick={() => navigate(area.to)}
-          className="group mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_6px_20px_rgba(255,107,0,0.24)] transition-all hover:-translate-y-0.5 hover:bg-[#E55D00]"
+          className="group mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_6px_18px_rgba(255,107,0,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#E55D00]"
         >
           Explore
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -325,7 +313,7 @@ function SolutionVisual({
   style: (typeof AREA_STYLES)[number];
 }) {
   return (
-    <div className={`rounded-2xl px-5 py-5 backdrop-blur-sm sm:px-6 sm:py-6 ${style.card}`}>
+    <div className={`rounded-2xl px-5 py-5 sm:px-6 sm:py-6 ${style.card}`}>
       <div className="flex items-center justify-between border-b border-[#E7ECF3] pb-4">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-[#FF6B00]/70" />
@@ -339,7 +327,7 @@ function SolutionVisual({
         {area.solutions.slice(0, 4).map((s, i) => (
           <div
             key={s}
-            className="flex items-center gap-3 rounded-xl border border-[#E7ECF3] bg-white/80 p-3"
+            className="flex items-center gap-3 rounded-xl border border-[#E7ECF3] bg-[#FCFDFE] p-3"
           >
             <span
               className={`grid h-8 w-8 place-items-center rounded-lg text-[11px] font-bold text-white ${style.bullet}`}
@@ -374,13 +362,13 @@ function TransformSection() {
   const { ref, inView } = useInView();
 
   return (
-    <section ref={ref} className="relative overflow-hidden home-section-pad bg-[#F8FAFC]">
+    <section ref={ref} className="relative overflow-hidden py-14 md:py-16 bg-[#F8FAFC]">
       <div className="dot-bg pointer-events-none absolute inset-0 opacity-[0.25]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(22,63,53,0.04),transparent_55%)]" />
 
       <div className="container-rq relative z-10">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
             <span className="rq-section-badge">How We Transform</span>
           </div>
@@ -392,7 +380,7 @@ function TransformSection() {
           </p>
         </div>
 
-        <div className="section-block-gap grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5 md:mt-12">
           {TRANSFORM_STEPS.map((step, i) => (
             <TransformStep key={step.step} step={step} index={i} inView={inView} />
           ))}
@@ -418,7 +406,7 @@ function TransformStep({
       }`}
       style={{ transitionDelay: inView ? `${index * 80}ms` : '0ms' }}
     >
-      <div className="relative h-full rounded-2xl border border-[#E7ECF3] bg-white p-6 shadow-[0_4px_24px_rgba(17,24,39,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(17,24,39,0.08)]">
+      <div className="relative h-full rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-[0_2px_14px_rgba(17,24,39,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(17,24,39,0.08)]">
         <span className="text-4xl font-bold text-[#E7ECF3]">{step.step}</span>
         <h3 className="mt-2 text-lg font-bold text-[#0B1633]">{step.title}</h3>
         <p className="rq-card-body mt-2">{step.desc}</p>
@@ -440,12 +428,12 @@ function OutcomesSection() {
   const { navigate } = useRoute();
 
   return (
-    <section ref={ref} className="relative overflow-hidden home-section-pad">
+    <section ref={ref} className="relative overflow-hidden py-14 md:py-16">
       <SectionBackground />
 
       <div className="container-rq relative z-10">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
             <span className="rq-section-badge">Outcome Promise</span>
           </div>
@@ -457,14 +445,14 @@ function OutcomesSection() {
           </p>
         </div>
 
-        <div className="section-block-gap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
           {OUTCOMES.map((outcome, i) => (
             <OutcomeCard key={outcome.label} {...outcome} index={i} inView={inView} />
           ))}
         </div>
 
         <div
-          className={`section-block-gap-sm transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+          className={`mt-8 transition-all duration-700 md:mt-10 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
           style={{ transitionDelay: inView ? '400ms' : '0ms' }}
         >
           <button
@@ -496,7 +484,7 @@ function OutcomeCard({
       className={`transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
       style={{ transitionDelay: inView ? `${index * 80}ms` : '0ms' }}
     >
-      <div className="rounded-2xl border border-[#E7ECF3] bg-white p-6 text-center shadow-[0_4px_24px_rgba(17,24,39,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(17,24,39,0.08)]">
+      <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 text-center shadow-[0_2px_14px_rgba(17,24,39,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(17,24,39,0.08)]">
         <div className="text-3xl font-extrabold tracking-tight text-[#FF6B00] md:text-4xl">{metric}</div>
         <div className="rq-card-body mt-2">{label}</div>
         <div className="mx-auto mt-4 h-1 w-8 rounded-full bg-[#163F35]/20" />
@@ -519,7 +507,7 @@ function SolutionsCtaSection() {
 
       <div className="container-rq relative z-10">
         <div
-          className={`overflow-hidden rounded-[24px] border border-[#E5E7EB] bg-white p-6 shadow-[0_8px_32px_rgba(17,24,39,0.05)] transition-all duration-700 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-10 ${
+          className={`overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-white p-6 shadow-[0_4px_20px_rgba(17,24,39,0.05)] transition-all duration-700 sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:p-10 ${
             inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
           }`}
         >
