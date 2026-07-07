@@ -822,7 +822,7 @@ function PlatformIllustration({ variant }: { variant: 'mysft' | 'studio' | 'shie
       <img
         src={images[variant]}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
     </div>
   );
@@ -911,6 +911,7 @@ function MarketplaceAgentNav({
 }
 
 function MarketplacePlatformCard({
+  id,
   number,
   name,
   description,
@@ -920,6 +921,7 @@ function MarketplacePlatformCard({
   delay,
   inView,
 }: {
+  id: string;
   number: string;
   name: string;
   description: string;
@@ -929,12 +931,19 @@ function MarketplacePlatformCard({
   delay: number;
   inView: boolean;
 }) {
+  const borderCls = {
+    mysft: 'border-[#DCEAE3]',
+    studio: 'border-[#F5DCC9]',
+    shield: 'border-[#D7E7E0]',
+    command: 'border-[#DCE3EB]',
+  }[variant];
+
   return (
     <button
       type="button"
       onClick={() => onNavigate(to)}
       style={{ transitionDelay: inView ? `${delay}ms` : '0ms' }}
-      className={`group relative flex h-full min-h-[136px] w-full flex-row overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white text-left shadow-[0_2px_12px_rgba(17,24,39,0.05)] transition-all duration-500 hover:border-[#FF6B00]/30 hover:shadow-[0_8px_20px_rgba(17,24,39,0.08)] ${inView ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-100'}`}
+      className={`relative flex h-full min-h-[136px] w-full flex-row overflow-hidden rounded-2xl border bg-white text-left shadow-[0_2px_12px_rgba(17,24,39,0.05)] transition-all duration-500 ${borderCls} ${inView ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-100'}`}
     >
       <div className="relative w-[46%] shrink-0 overflow-hidden bg-[#F8FAFC] sm:w-[44%]">
         <span className="absolute left-2.5 top-2.5 z-10 grid h-6 w-6 place-items-center rounded-md bg-[#163F35] text-[10px] font-bold text-white shadow-sm">
@@ -943,11 +952,10 @@ function MarketplacePlatformCard({
         <PlatformIllustration variant={variant} />
       </div>
       <div className="relative flex min-w-0 flex-1 flex-col justify-center px-3.5 py-3 sm:px-4">
-        <h4 className="pr-8 text-[13px] font-bold leading-snug tracking-tight text-[#163F35] sm:text-sm">{name}</h4>
+        <h4 className={`text-[12px] font-bold leading-snug tracking-tight text-[#163F35] ${id === 'mysft' ? 'sm:text-[12.5px]' : 'sm:text-sm'}`}>
+          {name}
+        </h4>
         <p className="mt-1 line-clamp-3 text-[10px] leading-snug text-[#52627D] sm:text-[11px]">{description}</p>
-        <span className="absolute bottom-2.5 right-2.5 grid h-7 w-7 place-items-center rounded-full bg-[#FF6B00] text-white shadow-[0_4px_12px_rgba(255,107,0,0.35)] transition-all duration-300 group-hover:scale-105 sm:bottom-3 sm:right-3 sm:h-8 sm:w-8">
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-        </span>
       </div>
     </button>
   );
@@ -977,6 +985,7 @@ function MarketplacePlatformsPanel({
         {MARKETPLACE_PLATFORMS.map((platform, i) => (
           <MarketplacePlatformCard
             key={platform.id}
+            id={platform.id}
             number={platform.number}
             name={platform.name}
             description={platform.description}
@@ -998,7 +1007,7 @@ function AgentsSection() {
   const [activeAgent, setActiveAgent] = useState(0);
 
   return (
-    <section ref={ref} className="relative overflow-hidden home-section-pad bg-white">
+    <section ref={ref} className="relative overflow-hidden border-b border-[#E5E7EB] home-section-pad bg-white">
       <MarketplaceBackground />
 
       <div className="container-rq relative z-10">

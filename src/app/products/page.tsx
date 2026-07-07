@@ -3,7 +3,7 @@
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useReveal } from '@/lib/hooks';
 import { PRODUCTS, type Product } from '@/data/content';
-import { ArrowRight, CheckCircle2, Layers, Grid3x3, Play, Sparkles } from 'lucide-react';
+import { CheckCircle2, Layers, Grid3x3, Play, Sparkles } from 'lucide-react';
 import { useRoute } from '@/lib/router';
 
 export default function ProductsPage() {
@@ -11,7 +11,7 @@ export default function ProductsPage() {
     <>
       <ProductsHero />
 
-      <section className="section">
+      <section className="section border-b border-[#E5E7EB]">
         <div className="container-rq">
           <SectionHeading
             align="center"
@@ -83,21 +83,24 @@ function ProductsHero() {
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const { ref, visible } = useReveal();
-  const { navigate } = useRoute();
   const Icon = product.icon;
   const accentCls =
     product.accent === 'accent'
       ? 'bg-accent/20 text-ink-900'
       : 'bg-brand-50 text-brand-600';
+  const borderCls =
+    product.accent === 'accent'
+      ? 'border-[#FFD9BF]'
+      : 'border-[#DDE8FF]';
 
   return (
     <div ref={ref} className={`reveal reveal-delay-${(index % 3) + 1} ${visible ? 'is-visible' : ''}`}>
       <div
         id={product.id}
-        className="group flex h-full scroll-mt-24 flex-col rounded-2xl border border-ink-200/70 bg-white p-6 shadow-premium transition-all hover:-translate-y-1.5 hover:shadow-premiumLg"
+        className={`flex h-full scroll-mt-24 flex-col rounded-2xl border bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.06)] ${borderCls}`}
       >
         <div className="flex items-start justify-between">
-          <span className={`grid h-12 w-12 place-items-center rounded-xl ${accentCls} transition-transform group-hover:scale-110`}>
+          <span className={`grid h-12 w-12 place-items-center rounded-xl ${accentCls}`}>
             <Icon size={22} />
           </span>
           <span className="rounded-full bg-section px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-500">
@@ -120,12 +123,6 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           )}
         </div>
 
-        <button
-          onClick={() => navigate(`/products#${product.id}`)}
-          className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-brand-600 transition-transform group-hover:translate-x-1"
-        >
-          Explore platform <ArrowRight size={14} />
-        </button>
       </div>
     </div>
   );
@@ -134,7 +131,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 function ProductDeepDive() {
   const featured = PRODUCTS.slice(0, 4);
   return (
-    <section className="section bg-section">
+    <section className="section border-b border-[#E5E7EB] bg-section">
       <div className="container-rq space-y-16">
         <SectionHeading
           align="center"
