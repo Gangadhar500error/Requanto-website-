@@ -335,65 +335,28 @@ const ECOSYSTEM_RIGHT = [
 function WhatWeDoBackground() {
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-white" />
-      <div className="hero-checks-bg pointer-events-none absolute inset-0 opacity-[0.28]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_20%,rgba(31,158,105,0.05),transparent_60%)]" />
-      <svg
-        className="pointer-events-none absolute left-0 top-8 h-32 w-48 opacity-40 md:h-40 md:w-64"
-        viewBox="0 0 200 120"
-        fill="none"
-        aria-hidden
-      >
-        <path
-          d="M0 80 C40 40 80 20 120 30 C150 38 175 55 200 70"
-          stroke="#FF6B00"
-          strokeWidth="1.5"
-          strokeOpacity="0.35"
-        />
-        <path
-          d="M0 95 C50 60 90 45 140 55 C165 60 185 72 200 85"
-          stroke="#FF6B00"
-          strokeWidth="1"
-          strokeOpacity="0.2"
-        />
-      </svg>
-      <svg
-        className="pointer-events-none absolute right-0 top-8 h-32 w-48 opacity-40 md:h-40 md:w-64"
-        viewBox="0 0 200 120"
-        fill="none"
-        aria-hidden
-      >
-        <path
-          d="M200 80 C160 40 120 20 80 30 C50 38 25 55 0 70"
-          stroke="#FF6B00"
-          strokeWidth="1.5"
-          strokeOpacity="0.35"
-        />
-        <path
-          d="M200 95 C150 60 110 45 60 55 C35 60 15 72 0 85"
-          stroke="#FF6B00"
-          strokeWidth="1"
-          strokeOpacity="0.2"
-        />
-      </svg>
+      <div className="pointer-events-none absolute inset-0 bg-[#F8FAFC]" />
+      <div className="hero-checks-bg pointer-events-none absolute inset-0 opacity-[0.2]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_10%,rgba(28,63,48,0.07),transparent_58%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_35%_30%_at_88%_75%,rgba(255,107,0,0.08),transparent_62%)]" />
     </>
   );
 }
 
 const ECOSYSTEM_CARD_STYLES = [
   {
-    card: 'border-2 border-[#163F35]/65 bg-[#F7FBF9] shadow-[0_8px_28px_rgba(22,63,53,0.14)] ring-1 ring-[#163F35]/10',
-    icon: 'border-[#163F35]/30 bg-[#EEF6F2] text-[#163F35]',
+    card: 'border border-[#DCEAE3] bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]',
+    icon: 'border-[#163F35]/20 bg-[#EEF6F2] text-[#163F35]',
     bullet: 'bg-[#163F35]',
   },
   {
-    card: 'border-2 border-[#1A6B8A]/60 bg-[#F5FAFC] shadow-[0_8px_28px_rgba(26,107,138,0.12)] ring-1 ring-[#1A6B8A]/10',
-    icon: 'border-[#1A6B8A]/30 bg-[#E8F4F8] text-[#1A6B8A]',
+    card: 'border border-[#DCE7EE] bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]',
+    icon: 'border-[#1A6B8A]/20 bg-[#E8F4F8] text-[#1A6B8A]',
     bullet: 'bg-[#1A6B8A]',
   },
   {
-    card: 'border-2 border-[#2D7A5E]/60 bg-[#F4FAF7] shadow-[0_8px_28px_rgba(45,122,94,0.12)] ring-1 ring-[#2D7A5E]/10',
-    icon: 'border-[#2D7A5E]/30 bg-[#EAF5EF] text-[#2D7A5E]',
+    card: 'border border-[#DBE9E3] bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]',
+    icon: 'border-[#2D7A5E]/20 bg-[#EAF5EF] text-[#2D7A5E]',
     bullet: 'bg-[#2D7A5E]',
   },
 ] as const;
@@ -411,7 +374,7 @@ function EcosystemNodeCard({
 }) {
   return (
     <div
-      className={`flex h-full w-full min-h-[130px] items-start gap-4 rounded-2xl px-5 py-4 backdrop-blur-sm sm:min-h-[140px] sm:px-5 sm:py-5 ${style.card}`}
+      className={`flex h-full w-full min-h-[132px] items-start gap-4 rounded-2xl px-5 py-5 transition-all hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(17,24,39,0.09)] sm:min-h-[145px] ${style.card}`}
     >
       <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg border ${style.icon}`}>
         <Icon className="h-[22px] w-[22px]" strokeWidth={1.5} />
@@ -432,67 +395,35 @@ function EcosystemNodeCard({
 }
 
 function EcosystemDiagram() {
-  const hubX = 50;
-  const hubY = 50;
-  const leftX = 14;
-  const rightX = 86;
-  const connectors = [
-    ...ECOSYSTEM_LEFT.map((n) => ({ x: leftX, y: n.lineY })),
-    ...ECOSYSTEM_RIGHT.map((n) => ({ x: rightX, y: n.lineY })),
-  ];
-
   return (
-    <div className="relative mx-auto w-full max-w-[1100px]">
-      <div className="relative flex flex-col items-center gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-3 lg:items-stretch lg:gap-x-6 lg:gap-y-5 xl:gap-x-10">
-        <svg
-          className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden
-        >
-          {connectors.map((point, i) => (
-            <line
-              key={i}
-              x1={point.x}
-              y1={point.y}
-              x2={hubX}
-              y2={hubY}
-              stroke="#FF6B00"
-              strokeWidth="0.45"
-              strokeDasharray="1.8 1.8"
-              strokeOpacity="0.55"
-            />
+    <div className="relative mx-auto w-full max-w-[1160px]">
+      <div className="hidden lg:block">
+        <div className="pointer-events-none absolute left-1/2 top-[88px] z-0 h-[calc(100%-176px)] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#FF6B00]/45 to-transparent" />
+      </div>
+
+      <div className="relative z-10 grid gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-8 xl:gap-x-12">
+        <div className="space-y-5">
+          {ECOSYSTEM_LEFT.map((node, i) => (
+            <div key={node.title} className="relative">
+              <EcosystemNodeCard
+                icon={node.icon}
+                title={node.title}
+                bullets={node.bullets}
+                style={ECOSYSTEM_CARD_STYLES[i]}
+              />
+              <div className="pointer-events-none absolute right-[-22px] top-1/2 hidden h-px w-5 -translate-y-1/2 bg-gradient-to-r from-[#FF6B00]/70 to-transparent lg:block" />
+            </div>
           ))}
-          <circle cx={hubX} cy={hubY} r="0.8" fill="#FF6B00" opacity="0.85" />
-        </svg>
+        </div>
 
-        {ECOSYSTEM_LEFT.map((node, i) => (
-          <div
-            key={node.title}
-            className="relative z-10 flex min-w-0 w-full max-w-[360px] lg:col-start-1 lg:justify-self-stretch"
-            style={{ gridRow: i + 1 }}
-          >
-            <EcosystemNodeCard
-              icon={node.icon}
-              title={node.title}
-              bullets={node.bullets}
-              style={ECOSYSTEM_CARD_STYLES[i]}
-            />
-          </div>
-        ))}
-
-        <div className="relative z-10 flex items-center justify-center self-center px-2 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          <div className="relative flex h-[7.5rem] w-[7.5rem] flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#1a4a3e] via-[#214635] to-[#0d1f17] text-center shadow-[0_0_48px_rgba(31,158,105,0.28)] sm:h-36 sm:w-36 md:h-40 md:w-40">
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(61,214,140,0.2),transparent_55%)]" />
+        <div className="relative z-20 flex items-center justify-center py-2">
+          <div className="relative flex h-[8.2rem] w-[8.2rem] flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#1C3F30] via-[#214635] to-[#0f2d26] text-center shadow-[0_10px_40px_rgba(22,63,53,0.28)] sm:h-[9rem] sm:w-[9rem]">
+            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(61,214,140,0.2),transparent_58%)]" />
             <div className="relative flex flex-col items-center justify-center gap-2 px-3">
-              <div className="grid place-items-center rounded-xl bg-white p-2 shadow-[0_4px_16px_rgba(0,0,0,0.15)] ring-1 ring-white/30">
-                <img
-                  src="/favicon.png"
-                  alt="Requanto"
-                  className="h-8 w-8 object-contain sm:h-9 sm:w-9 md:h-10 md:w-10"
-                />
+              <div className="grid place-items-center rounded-xl bg-white p-2 shadow-[0_4px_14px_rgba(0,0,0,0.14)]">
+                <img src="/favicon.png" alt="Requanto" className="h-8 w-8 object-contain sm:h-9 sm:w-9" />
               </div>
-              <span className="text-sm font-medium leading-tight text-white sm:text-[15px] md:text-base">
+              <span className="text-sm font-medium leading-tight text-white">
                 Requanto
                 <br />
                 Ecosystem
@@ -501,20 +432,19 @@ function EcosystemDiagram() {
           </div>
         </div>
 
-        {ECOSYSTEM_RIGHT.map((node, i) => (
-          <div
-            key={`${node.title}-${i}`}
-            className="relative z-10 flex min-w-0 w-full max-w-[360px] lg:col-start-3 lg:justify-self-stretch"
-            style={{ gridRow: i + 1 }}
-          >
-            <EcosystemNodeCard
-              icon={node.icon}
-              title={node.title}
-              bullets={node.bullets}
-              style={ECOSYSTEM_CARD_STYLES[i]}
-            />
-          </div>
-        ))}
+        <div className="space-y-5">
+          {ECOSYSTEM_RIGHT.map((node, i) => (
+            <div key={node.title} className="relative">
+              <EcosystemNodeCard
+                icon={node.icon}
+                title={node.title}
+                bullets={node.bullets}
+                style={ECOSYSTEM_CARD_STYLES[i]}
+              />
+              <div className="pointer-events-none absolute left-[-22px] top-1/2 hidden h-px w-5 -translate-y-1/2 bg-gradient-to-l from-[#FF6B00]/70 to-transparent lg:block" />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -530,7 +460,7 @@ function WhatWeDoSection() {
       <WhatWeDoBackground />
 
       <div className="container-rq relative z-10">
-        <div className="mx-auto max-w-[720px] text-center">
+        <div className="mx-auto max-w-[780px] text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
             <span className="rq-section-badge">
@@ -540,10 +470,9 @@ function WhatWeDoSection() {
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1633] md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
             One Partner. Multiple <span className="text-[#FF6B00]">AI Solutions</span>.
           </h2>
-          {/* <p className="mt-4 text-base leading-relaxed text-[#52627D] md:text-[17px] md:leading-[1.7]">
-            We help businesses solve real operational challenges by combining enterprise software, artificial
-            intelligence, cybersecurity, and strategic consultancy.
-          </p> */}
+          <p className="rq-card-body mx-auto mt-4 max-w-2xl">
+            A clear, connected framework across platforms, automation, cybersecurity, and executive advisory.
+          </p>
         </div>
 
         <div
