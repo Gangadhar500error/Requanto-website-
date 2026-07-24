@@ -303,23 +303,18 @@ export function AgentsSection() {
   const [activeAgent, setActiveAgent] = useState(0);
 
   return (
-    <section ref={ref} className="relative overflow-hidden border-b border-[#E5E7EB] home-section-pad bg-white">
+    <section ref={ref} className="home-section-pad relative overflow-hidden border-b border-[#E5E7EB] bg-white">
       <MarketplaceBackground />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-7 lg:px-10">
+      <div className="home-container relative z-10">
         <div
-          className={`mx-auto max-w-[760px] text-center transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+          className={`home-container mx-auto  text-center transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#374151]">
-              AI Solutions Marketplace
-            </span>
-          </div>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#111827] md:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-            Enterprise <span className="text-[#FF6B00]">AI Solutions</span>.
-            <br />
-            One Marketplace.
+        
+          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-5xl lg:leading-tight">
+             <span className="text-[#FF6B00]">AI Solutions</span> Marketplace.
+            
+          
           </h2>
           {/* <p className="mt-4 text-base leading-relaxed text-[#52627D] md:text-[17px] md:leading-[1.7]">
             Explore enterprise-ready AI agents and intelligent platforms designed to automate operations,
@@ -327,7 +322,7 @@ export function AgentsSection() {
           </p> */}
         </div>
 
-        <div className="section-block-gap grid items-stretch gap-5 lg:grid-cols-[34%_66%] lg:gap-6 xl:gap-8">
+        <div className="section-block-gap grid w-full min-w-0 items-stretch gap-5 lg:grid-cols-[34%_66%] lg:gap-6 xl:gap-8">
           <div className="flex h-full w-full min-w-0">
             <MarketplaceAgentNav
               activeIndex={activeAgent}

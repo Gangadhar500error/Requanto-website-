@@ -101,8 +101,8 @@ export function WhatWeDoSection() {
   ] as const;
 
   return (
-    <section className="bg-white py-8 sm:py-12 ">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-7 lg:px-10">
+    <section className="home-section-pad bg-[#f9f9f9]">
+      <div className="home-container">
         <div className="mx-auto  text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
@@ -111,17 +111,17 @@ export function WhatWeDoSection() {
             </span>
           </div>
 
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl lg:leading-tight">
+          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-5xl lg:leading-tight">
             One Partner. Multiple <span className="text-orange-500">AI Solutions</span>.
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[900px] text-lg leading-relaxed text-slate-500 sm:text-[22px] sm:leading-[1.65]">
+          <p className="mx-auto mt-5 max-w-[900px] text-lg leading-relaxed text-slate-500 lg:text-[22px] sm:leading-[1.65]">
             We help businesses solve real operational challenges by combining enterprise software, artificial
             intelligence, cybersecurity, and strategic consulting.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="mt-14 grid w-full min-w-0 grid-cols-1 gap-8 lg:grid-cols-3">
           {columns.map((column, columnIndex) => (
             <div key={columnIndex} className="flex flex-col gap-8">
               {column.map((service) => {
@@ -133,7 +133,7 @@ export function WhatWeDoSection() {
                     key={service.id}
                     className="group relative rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 hover:shadow-[0_4px_20px_rgba(78,165,255,0.12)]"
                   >
-                    <div className="overflow-hidden rounded-[7px] bg-white">
+                    <div className="overflow-hidden rounded-[7px] bg-[#f9f9f9]">
                     <button
                       type="button"
                       onClick={() => setOpenId(isOpen ? null : service.id)}

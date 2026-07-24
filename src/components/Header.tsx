@@ -66,7 +66,7 @@ export function Header() {
         className="fixed inset-x-0 top-0 z-[100] h-[80px] border-b border-[#E7ECF3] bg-white shadow-[0_4px_20px_rgba(15,23,42,0.06)]"
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <div className="mx-auto grid h-full w-full max-w-[1440px] grid-cols-[auto_1fr_auto] items-center gap-4 px-5 sm:px-7 lg:px-10 xl:gap-6">
+        <div className="home-container grid h-full grid-cols-[auto_1fr_auto] items-center gap-4 xl:gap-6">
           <div className="flex shrink-0 items-center">
             <Logo tall />
           </div>
@@ -170,7 +170,7 @@ function MobileMenu({
 
   return (
     <div className="fixed inset-x-0 bottom-0 top-[80px] z-[99] bg-white xl:hidden">
-      <div className="mx-auto flex h-full w-full max-w-[1440px] flex-col px-5 pb-6 pt-4 sm:px-7">
+      <div className="home-container flex h-full flex-col pb-6 pt-4">
         <div className="flex-1 overflow-y-auto">
           {HEADER_NAV.map((item) => (
             <div key={item.label}>

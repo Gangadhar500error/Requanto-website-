@@ -105,10 +105,10 @@ export function FinalCtaSection() {
   const { ref, inView } = useInView();
 
   return (
-    <section ref={ref} className="relative overflow-hidden pb-14 md:pb-16 bg-white">
+    <section ref={ref} className="home-section-pad relative overflow-hidden bg-white">
       <FinalCtaBackground />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-7 lg:px-10">
+      <div className="home-container relative z-10">
         <div className="overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-white p-6 shadow-[0_4px_20px_rgba(17,24,39,0.05)] sm:p-8 lg:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-[52%_48%] lg:gap-10">
             <div

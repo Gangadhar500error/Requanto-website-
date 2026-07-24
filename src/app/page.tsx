@@ -11,7 +11,7 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="bg-white text-[#0B1633]">
+    <div className="overflow-x-hidden bg-white text-[#0B1633]">
       <HeroSection />
       <PlatformTickerSection />
       <WhatWeDoSection />
