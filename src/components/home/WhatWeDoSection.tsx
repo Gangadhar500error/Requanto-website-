@@ -102,7 +102,7 @@ export function WhatWeDoSection() {
 
   return (
     <section className="bg-white py-8 sm:py-12 ">
-      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-7 lg:px-10">
         <div className="mx-auto  text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />

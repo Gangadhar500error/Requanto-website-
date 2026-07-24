@@ -34,7 +34,7 @@ export function HeroSection() {
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[80vh] w-full max-w-7xl items-center px-5 py-10  lg:py-12">
+      <div className="relative z-10 mx-auto flex min-h-[80vh] w-full max-w-[1440px] items-center px-5 py-10 sm:px-7 lg:px-10 lg:py-12">
         <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1.5fr)_auto_minmax(0,1fr)] lg:gap-0 xl:gap-x-2">
           {/* LEFT — same content, restyled */}
           <div className="relative min-w-0 lg:pr-10 xl:pr-14">

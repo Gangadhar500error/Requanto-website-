@@ -306,7 +306,7 @@ export function AgentsSection() {
     <section ref={ref} className="relative overflow-hidden border-b border-[#E5E7EB] home-section-pad bg-white">
       <MarketplaceBackground />
 
-      <div className="container-rq relative z-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-7 lg:px-10">
         <div
           className={`mx-auto max-w-[760px] text-center transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
