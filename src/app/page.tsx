@@ -3,6 +3,7 @@
 import {
   HeroSection,
   PlatformTickerSection,
+  TrustSection,
   WhatWeDoSection,
   InnovationLabSection,
   AgentsSection,
@@ -14,6 +15,7 @@ export default function HomePage() {
     <div className="overflow-x-hidden bg-white text-[#0B1633]">
       <HeroSection />
       <PlatformTickerSection />
+      <TrustSection />
       <WhatWeDoSection />
       <InnovationLabSection />
       <AgentsSection />

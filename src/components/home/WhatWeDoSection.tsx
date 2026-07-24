@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { Boxes, Workflow, ShieldCheck, User, Layers3, Cloud, Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { usePrefersReducedMotion } from '@/lib/hooks';
+import { FadeUp } from './FadeUp';
 
 const WHAT_WE_DO_SERVICES = [
   {
@@ -93,6 +95,7 @@ const WHAT_WE_DO_SERVICES = [
 
 export function WhatWeDoSection() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const reduced = usePrefersReducedMotion();
 
   const columns = [
     [WHAT_WE_DO_SERVICES[0], WHAT_WE_DO_SERVICES[3]],
@@ -101,9 +104,9 @@ export function WhatWeDoSection() {
   ] as const;
 
   return (
-    <section className="home-section-pad bg-[#f9f9f9]">
+    <section className="home-section-pad bg-[#f9f9f9]" aria-labelledby="what-we-do-heading">
       <div className="home-container">
-        <div className="mx-auto  text-center">
+        <FadeUp className="mx-auto text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
@@ -111,7 +114,10 @@ export function WhatWeDoSection() {
             </span>
           </div>
 
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-5xl lg:leading-tight">
+          <h2
+            id="what-we-do-heading"
+            className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-5xl lg:leading-tight"
+          >
             One Partner. Multiple <span className="text-orange-500">AI Solutions</span>.
           </h2>
 
@@ -119,81 +125,92 @@ export function WhatWeDoSection() {
             We help businesses solve real operational challenges by combining enterprise software, artificial
             intelligence, cybersecurity, and strategic consulting.
           </p>
-        </div>
+        </FadeUp>
 
         <div className="mt-14 grid w-full min-w-0 grid-cols-1 gap-8 lg:grid-cols-3">
           {columns.map((column, columnIndex) => (
             <div key={columnIndex} className="flex flex-col gap-8">
-              {column.map((service) => {
+              {column.map((service, rowIndex) => {
                 const Icon = service.icon;
                 const isOpen = openId === service.id;
+                const panelId = `${service.id}-panel`;
 
                 return (
-                  <div
-                    key={service.id}
-                    className="group relative rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 hover:shadow-[0_4px_20px_rgba(78,165,255,0.12)]"
-                  >
-                    <div className="overflow-hidden rounded-[7px] bg-[#f9f9f9]">
-                    <button
-                      type="button"
-                      onClick={() => setOpenId(isOpen ? null : service.id)}
-                      className="relative flex min-h-[110px] w-full items-center gap-4 px-6 py-6 pr-12 text-left"
-                      aria-expanded={isOpen}
+                  <FadeUp key={service.id} delay={(columnIndex + rowIndex) * 80}>
+                    <div
+                      className={`group relative rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 ${
+                        isOpen
+                          ? 'shadow-[0_8px_28px_rgba(78,165,255,0.16)]'
+                          : 'hover:shadow-[0_6px_22px_rgba(78,165,255,0.14)]'
+                      }`}
                     >
-                      <span
-                        className={`grid h-11 w-11 shrink-0 place-items-center rounded-md transition-colors duration-300 ${
-                          isOpen
-                            ? 'bg-orange-50 text-orange-500'
-                            : 'bg-gray-100 text-slate-800 group-hover:bg-orange-50 group-hover:text-orange-500'
-                        }`}
-                      >
-                        <Icon className="h-6 w-6" strokeWidth={1.5} />
-                      </span>
-
-                      <span className="min-w-0 flex-1 text-lg font-semibold leading-snug text-slate-800 sm:text-xl">
-                        {service.title}
-                      </span>
-
-                      <span
-                        className={`absolute right-5 top-5 grid h-7 w-7 place-items-center text-slate-400 transition-all duration-300 ${
-                          isOpen ? 'rotate-45 text-orange-500' : 'group-hover:text-orange-500'
-                        }`}
-                      >
-                        <Plus className="h-6 w-6" strokeWidth={1.75} />
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          key={`${service.id}-panel`}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: 'easeInOut' }}
-                          className="overflow-hidden"
+                      <div className="overflow-hidden rounded-[7px] bg-[#f9f9f9]">
+                        <button
+                          type="button"
+                          onClick={() => setOpenId(isOpen ? null : service.id)}
+                          className="relative flex min-h-[118px] w-full items-center gap-4 px-6 py-6 pr-12 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-inset"
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
                         >
-                          <div className="mt-0 border-t border-gray-200 px-6 pb-6 pt-6">
-                            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
-                              {service.category}
-                            </div>
-                            <ul className="mt-4 space-y-2.5">
-                              {service.bullets.map((bullet) => (
-                                <li
-                                  key={bullet}
-                                  className="flex items-start gap-2.5 text-base leading-snug text-slate-700 sm:text-lg"
-                                >
-                                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
-                                  <span>{bullet}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                          <span
+                            className={`grid h-12 w-12 shrink-0 place-items-center rounded-md transition-all duration-300 motion-reduce:transform-none ${
+                              isOpen
+                                ? 'bg-orange-50 text-orange-500'
+                                : 'bg-gray-100 text-slate-800 group-hover:rotate-[3deg] group-hover:bg-orange-50 group-hover:text-orange-500'
+                            }`}
+                          >
+                            <Icon className="h-7 w-7" strokeWidth={1.5} />
+                          </span>
+
+                          <span className="min-w-0 flex-1 text-lg font-semibold leading-snug tracking-tight text-slate-800 sm:text-xl">
+                            {service.title}
+                          </span>
+
+                          <span
+                            className={`absolute right-5 top-5 grid h-7 w-7 place-items-center text-slate-400 transition-all duration-300 ${
+                              isOpen ? 'rotate-45 text-orange-500' : 'group-hover:text-orange-500'
+                            }`}
+                            aria-hidden
+                          >
+                            <Plus className="h-6 w-6" strokeWidth={1.75} />
+                          </span>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              id={panelId}
+                              key={`${service.id}-panel`}
+                              initial={reduced ? false : { height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={reduced ? undefined : { height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3, ease: 'easeInOut' }}
+                              className="overflow-hidden"
+                              role="region"
+                              aria-label={service.title}
+                            >
+                              <div className="border-t border-gray-200 px-6 pb-6 pt-6">
+                                <div className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                                  {service.category}
+                                </div>
+                                <ul className="mt-4 space-y-2.5">
+                                  {service.bullets.map((bullet) => (
+                                    <li
+                                      key={bullet}
+                                      className="flex items-start gap-2.5 text-base leading-snug text-slate-700 sm:text-lg"
+                                    >
+                                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
+                                      <span>{bullet}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     </div>
-                  </div>
+                  </FadeUp>
                 );
               })}
             </div>

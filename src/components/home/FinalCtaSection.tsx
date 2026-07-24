@@ -52,10 +52,15 @@ function FinalCtaBackground() {
 function FinalCtaIllustration() {
   return (
     <div className="relative flex h-full min-h-[280px] w-full items-center justify-center sm:min-h-[320px] lg:min-h-[380px]">
+      <div
+        className="pointer-events-none absolute h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.12),transparent_70%)] blur-2xl"
+        aria-hidden
+      />
       <img
         src="/cta.png"
         alt="Requanto AI enterprise ecosystem with connected buildings and analytics"
-        className="cta-building-float h-auto w-full max-w-[380px] object-contain sm:max-w-[420px] lg:max-w-[480px] xl:max-w-[540px]"
+        loading="lazy"
+        className="cta-building-float relative z-10 h-auto w-full max-w-[380px] object-contain sm:max-w-[420px] lg:max-w-[480px] xl:max-w-[540px]"
       />
     </div>
   );
@@ -85,7 +90,7 @@ function FinalCtaButton({
     <button
       type="button"
       onClick={onClick}
-      className={`group inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border px-4 text-[13px] font-semibold transition-all duration-300 hover:-translate-y-1 sm:w-auto ${styles[variant]}`}
+      className={`group inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border px-4 text-[13px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/35 focus-visible:ring-offset-2 motion-reduce:transform-none sm:w-auto ${styles[variant]}`}
     >
       <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
       <span>{children}</span>

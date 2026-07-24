@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRoute } from '@/lib/router';
+import { usePrefersReducedMotion } from '@/lib/hooks';
+import { FadeUp } from './FadeUp';
 
 type Industry = {
   id: string;
@@ -67,7 +69,7 @@ const fadeEase = [0.22, 1, 0.36, 1] as const;
 
 function SectionHeader() {
   return (
-    <div className="mx-auto max-w-[900px] text-center">
+    <FadeUp className="mx-auto max-w-[900px] text-center">
       <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
@@ -75,26 +77,30 @@ function SectionHeader() {
         </span>
       </div>
 
-      <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight">
+      <h2
+        id="industry-solutions-heading"
+        className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight"
+      >
         Solving Real Business Problems with <span className="text-[#FF7A00]">AI</span>
       </h2>
 
       <p className="mx-auto mt-5 text-lg leading-relaxed text-[#64748B] sm:text-[22px] sm:leading-[1.65]">
         Instead of selling AI, we solve real operational challenges across industries.
       </p>
-    </div>
+    </FadeUp>
   );
 }
 
 function FeaturedIndustryCard({
   industry,
   onNavigate,
+  reduced,
 }: {
   industry: Industry;
   onNavigate: (to: string) => void;
+  reduced: boolean;
 }) {
   return (
-    /* Stable shell — never unmounts, so no white flash between swaps */
     <div className="h-full rounded-2xl bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px">
       <article className="flex h-full flex-col overflow-hidden rounded-[15px] bg-white">
         <div className="relative h-[220px] shrink-0 overflow-hidden bg-[#102A43] sm:h-[280px] lg:h-[320px]">
@@ -103,31 +109,32 @@ function FeaturedIndustryCard({
               key={industry.image}
               src={industry.image}
               alt=""
-              initial={{ opacity: 0, scale: 1.04 }}
+              loading="lazy"
+              initial={reduced ? false : { opacity: 0, scale: 1.04 }}
               animate={{ opacity: 1, scale: 1.03 }}
-              exit={{ opacity: 0, scale: 1 }}
-              transition={{ duration: 0.45, ease: fadeEase }}
+              exit={reduced ? undefined : { opacity: 0, scale: 1 }}
+              transition={{ duration: 0.4, ease: fadeEase }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102A43]/90 via-[#102A43]/40 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102A43]/95 via-[#102A43]/50 to-[#102A43]/15" />
           <motion.h3
             key={industry.id + '-title'}
-            initial={{ opacity: 0, y: 8 }}
+            initial={reduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: fadeEase }}
+            transition={{ duration: 0.35, ease: fadeEase }}
             className="absolute bottom-5 left-5 text-xl font-bold tracking-tight text-white sm:bottom-6 sm:left-6 sm:text-2xl"
           >
             {industry.title}
           </motion.h3>
         </div>
 
-        <div className="flex flex-1 flex-col px-5 py-5 sm:px-6 sm:py-6">
+        <div className="flex min-h-[220px] flex-1 flex-col px-5 py-5 sm:px-6 sm:py-6">
           <motion.div
             key={industry.id + '-body'}
-            initial={{ opacity: 0, y: 8 }}
+            initial={reduced ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: fadeEase }}
+            transition={{ duration: 0.35, ease: fadeEase }}
             className="flex flex-1 flex-col"
           >
             <div className="grid gap-6 sm:grid-cols-2">
@@ -160,10 +167,10 @@ function FeaturedIndustryCard({
               <button
                 type="button"
                 onClick={() => onNavigate(industry.to)}
-                className="group inline-flex items-center gap-2 text-base font-semibold text-[#FF7A00] transition-colors hover:text-[#E56E00]"
+                className="group inline-flex items-center gap-2 text-base font-semibold text-[#FF7A00] transition-all duration-300 hover:gap-3 hover:text-[#E56E00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40"
               >
                 Learn More
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
               </button>
             </div>
           </motion.div>
@@ -181,26 +188,31 @@ function IndustryCard({
   onSelect: () => void;
 }) {
   return (
-    <div className="rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 hover:shadow-[0_4px_20px_rgba(78,165,255,0.12)]">
+    <div className="rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-all duration-300 hover:shadow-[0_4px_20px_rgba(78,165,255,0.14)]">
       <button
         type="button"
         onMouseEnter={onSelect}
         onFocus={onSelect}
         onClick={onSelect}
-        className="group flex h-[100px] w-full overflow-hidden rounded-[11px] bg-white text-left transition-colors duration-300 hover:bg-[#FFF7F0] sm:h-[110px] lg:h-[120px]"
+        aria-label={`View ${industry.title}`}
+        className="group flex h-[100px] w-full overflow-hidden rounded-[11px] bg-white text-left transition-colors duration-300 hover:bg-[#FFF7F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-inset sm:h-[110px] lg:h-[120px]"
       >
         <div className="relative w-[36%] shrink-0 overflow-hidden sm:w-[34%]">
           <img
             src={industry.image}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] group-hover:scale-105"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] group-hover:scale-[1.03] motion-reduce:transform-none"
           />
           <div className="absolute inset-0 bg-[#102A43]/20" />
         </div>
 
         <div className="flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-3">
           <span className="truncate text-sm font-semibold text-[#102A43] sm:text-[15px]">{industry.shortTitle}</span>
-          <ArrowRight className="h-4 w-4 shrink-0 text-[#64748B] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#FF7A00]" />
+          <ArrowRight
+            className="h-4 w-4 shrink-0 text-[#64748B] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#FF7A00]"
+            aria-hidden
+          />
         </div>
       </button>
     </div>
@@ -209,22 +221,23 @@ function IndustryCard({
 
 export function InnovationLabSection() {
   const { navigate } = useRoute();
+  const reduced = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState('realestate');
 
   const active = INDUSTRIES.find((i) => i.id === activeId) ?? INDUSTRIES[0];
   const compact = INDUSTRIES.filter((i) => i.id !== activeId);
 
   return (
-    <section className="home-section-pad bg-white">
+    <section className="home-section-pad bg-white" aria-labelledby="industry-solutions-heading">
       <div className="home-container">
         <SectionHeader />
 
         <div className="mt-12 lg:mt-14">
           <div className="hidden lg:flex lg:items-stretch lg:gap-4">
             <div className="min-w-0 flex-[7]">
-              <FeaturedIndustryCard industry={active} onNavigate={navigate} />
+              <FeaturedIndustryCard industry={active} onNavigate={navigate} reduced={reduced} />
             </div>
-            <div className="flex min-w-0 flex-[3] flex-col gap-3">
+            <div className="flex min-w-0 flex-[3] flex-col gap-3" role="tablist" aria-label="Industries">
               {compact.map((industry) => (
                 <IndustryCard key={industry.id} industry={industry} onSelect={() => setActiveId(industry.id)} />
               ))}
@@ -232,7 +245,7 @@ export function InnovationLabSection() {
           </div>
 
           <div className="lg:hidden">
-            <FeaturedIndustryCard industry={active} onNavigate={navigate} />
+            <FeaturedIndustryCard industry={active} onNavigate={navigate} reduced={reduced} />
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {compact.map((industry) => (
                 <IndustryCard key={industry.id} industry={industry} onSelect={() => setActiveId(industry.id)} />

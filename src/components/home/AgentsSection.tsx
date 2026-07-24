@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useRoute } from '@/lib/router';
+import { FadeUp } from './FadeUp';
 
 const AGENTS = [
   'AI Sales Agent',
@@ -52,7 +53,7 @@ const PLATFORMS = [
 
 function SectionHeader() {
   return (
-    <div className="mx-auto max-w-[900px] text-center ">
+    <FadeUp className="mx-auto max-w-[900px] text-center">
       <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
         <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
@@ -60,14 +61,17 @@ function SectionHeader() {
         </span>
       </div>
 
-      <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight">
+      <h2
+        id="marketplace-heading"
+        className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight"
+      >
         <span className="text-[#FF7A00]">AI Solutions</span> Marketplace
       </h2>
 
       <p className="mx-auto mt-5 text-lg leading-relaxed text-[#64748B] sm:text-[22px] sm:leading-[1.65]">
         Enterprise-ready AI agents and platforms in one place.
       </p>
-    </div>
+    </FadeUp>
   );
 }
 
@@ -81,7 +85,7 @@ function AgentsPanel({
   onNavigate: (to: string) => void;
 }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#102A43]">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#102A43]">
       <div className="border-b border-white/10 px-5 py-5 sm:px-6">
         <h3 className="text-xl font-bold tracking-tight text-white">Enterprise AI Agents</h3>
         <p className="mt-1.5 text-[15px] leading-relaxed text-white/65">
@@ -89,21 +93,29 @@ function AgentsPanel({
         </p>
       </div>
 
-      <ul className="flex flex-1 flex-col">
+      <ul className="flex flex-1 flex-col" role="listbox" aria-label="AI Agents">
         {AGENTS.map((name, i) => {
           const isActive = activeIndex === i;
           return (
             <li key={name} className="border-b border-white/10 last:border-b-0">
               <button
                 type="button"
+                role="option"
+                aria-selected={isActive}
                 onClick={() => {
                   onSelect(i);
                   onNavigate('/agents');
                 }}
-                className={`group flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors duration-200 sm:px-6 ${
+                className={`group relative flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50 focus-visible:ring-inset sm:px-6 ${
                   isActive ? 'bg-white/10' : 'hover:bg-white/5'
                 }`}
               >
+                <span
+                  className={`absolute left-0 top-0 h-full w-0.5 bg-[#FF7A00] transition-opacity duration-300 ${
+                    isActive ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  aria-hidden
+                />
                 <span className={`text-[15px] font-medium sm:text-base ${isActive ? 'text-white' : 'text-white/85'}`}>
                   {name}
                 </span>
@@ -112,6 +124,7 @@ function AgentsPanel({
                     isActive ? 'translate-x-0.5' : 'group-hover:translate-x-1'
                   }`}
                   strokeWidth={2}
+                  aria-hidden
                 />
               </button>
             </li>
@@ -141,7 +154,7 @@ function PlatformCard({
     <button
       type="button"
       onClick={() => onNavigate(to)}
-      className="group flex h-full min-h-[140px] w-full overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] text-left transition-colors hover:border-[#CBD5E1]"
+      className="group flex h-full min-h-[140px] w-full overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF7A00]/40 hover:shadow-[0_12px_28px_rgba(16,42,67,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 motion-reduce:transform-none"
     >
       <div className="relative w-[42%] shrink-0 overflow-hidden bg-[#F0F0F0] sm:w-[44%]">
         <span className="absolute left-2.5 top-2.5 z-10 grid h-7 w-7 place-items-center bg-[#102A43] text-[11px] font-bold text-white">
@@ -150,7 +163,8 @@ function PlatformCard({
         <img
           src={image}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] group-hover:scale-105"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[400ms] group-hover:scale-[1.03] motion-reduce:transform-none"
         />
       </div>
 
@@ -195,10 +209,10 @@ function MarketplaceCta({ onNavigate }: { onNavigate: (to: string) => void }) {
       <button
         type="button"
         onClick={() => onNavigate('/solutions')}
-        className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#E56E00]"
+        className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-5 text-[15px] font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-[#E56E00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-offset-2 motion-reduce:transform-none"
       >
         Explore AI Solutions
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
       </button>
     </div>
   );
@@ -212,16 +226,23 @@ export function AgentsSection() {
     <section
       className="home-section-pad relative z-0 w-full border-b border-[#E5E7EB]"
       style={{ backgroundColor: '#F9F9F9' }}
+      aria-labelledby="marketplace-heading"
     >
       <div className="home-container">
         <SectionHeader />
 
         <div className="mt-12 grid w-full min-w-0 items-stretch gap-4 lg:mt-14 lg:grid-cols-[34%_66%] lg:gap-5">
-          <AgentsPanel activeIndex={activeAgent} onSelect={setActiveAgent} onNavigate={navigate} />
-          <PlatformsPanel onNavigate={navigate} />
+          <FadeUp>
+            <AgentsPanel activeIndex={activeAgent} onSelect={setActiveAgent} onNavigate={navigate} />
+          </FadeUp>
+          <FadeUp delay={80}>
+            <PlatformsPanel onNavigate={navigate} />
+          </FadeUp>
         </div>
 
-        <MarketplaceCta onNavigate={navigate} />
+        <FadeUp delay={120}>
+          <MarketplaceCta onNavigate={navigate} />
+        </FadeUp>
       </div>
     </section>
   );

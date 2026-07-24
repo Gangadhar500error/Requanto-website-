@@ -13,27 +13,40 @@ export function Footer() {
       <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-[#FF6B00]/12 blur-3xl" />
       <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#3DD68C]/8 blur-3xl" />
 
-      <div className="container-rq relative py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
+      <div className="container-rq relative py-16 sm:py-[4.25rem]">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Logo light />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               An Enterprise AI Transformation Company helping organizations modernize operations through AI-powered platforms, workflow automation, cybersecurity, and executive advisory.
             </p>
-            <div className="mt-6 flex gap-3">
-              <a href="#" aria-label="LinkedIn" className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-white">
+            <div className="mt-7 flex gap-3">
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50 motion-reduce:transform-none"
+              >
                 <Share2 size={16} />
               </a>
-              <a href="#" aria-label="YouTube" className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-white">
+              <a
+                href="#"
+                aria-label="YouTube"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50 motion-reduce:transform-none"
+              >
                 <PlayCircle size={16} />
               </a>
-              <button onClick={() => navigate('/contact')} aria-label="Email" className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-colors hover:bg-white/15 hover:text-white">
+              <button
+                type="button"
+                onClick={() => navigate('/contact')}
+                aria-label="Email"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50 motion-reduce:transform-none"
+              >
                 <Mail size={16} />
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-8 lg:col-span-8">
             <FooterCol title="Products" links={PRODUCTS.slice(0, 6).map((p) => ({ label: p.name, to: `/products#${p.id}` }))} onNav={navigate} />
             <FooterCol title="Services" links={SERVICES.slice(0, 6).map((s) => ({ label: s.name, to: `/services#${s.id}` }))} onNav={navigate} />
             <FooterCol title="Industries" links={INDUSTRIES.slice(0, 6).map((i) => ({ label: i.name, to: `/industries#${i.id}` }))} onNav={navigate} />
@@ -52,16 +65,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 border-t border-white/15 pt-8 sm:grid-cols-3">
+        <div className="mt-14 grid gap-4 border-t border-white/15 pt-8 sm:grid-cols-3">
           <div className="flex items-start gap-2 text-sm text-white/60">
             <MapPin size={15} className="mt-0.5 text-[#FF6B00]" />
             <span>Global delivery · North America · EMEA · APAC</span>
           </div>
           <div className="text-center text-xs text-white/50">© {new Date().getFullYear()} Requanto Technologies. All rights reserved.</div>
           <div className="flex flex-wrap items-center justify-start gap-4 text-xs text-white/60 sm:justify-end">
-            <button onClick={() => navigate('/about#legal')} className="transition-colors hover:text-white">Legal</button>
-            <button onClick={() => navigate('/about#privacy')} className="transition-colors hover:text-white">Privacy</button>
-            <button onClick={() => navigate('/about#terms')} className="transition-colors hover:text-white">Terms</button>
+            <button type="button" onClick={() => navigate('/about#legal')} className="transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white">Legal</button>
+            <button type="button" onClick={() => navigate('/about#privacy')} className="transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white">Privacy</button>
+            <button type="button" onClick={() => navigate('/about#terms')} className="transition-colors hover:text-white focus-visible:outline-none focus-visible:text-white">Terms</button>
           </div>
         </div>
       </div>
@@ -80,13 +93,14 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/55">{title}</h4>
-      <ul className="space-y-2">
+      <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-white/55">{title}</h4>
+      <ul className="space-y-2.5">
         {links.map((l) => (
           <li key={l.label}>
             <button
+              type="button"
               onClick={() => onNav(l.to)}
-              className="text-left text-sm text-white/75 transition-colors hover:text-white"
+              className="text-left text-sm text-white/75 transition-all duration-200 hover:translate-x-0.5 hover:text-white focus-visible:outline-none focus-visible:text-white motion-reduce:transform-none"
             >
               {l.label}
             </button>
