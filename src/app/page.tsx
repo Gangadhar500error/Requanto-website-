@@ -28,7 +28,9 @@ import {
   Lock,
   Lightbulb,
   Shield,
+  Plus,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useRoute } from '@/lib/router';
 import { useInView } from '@/lib/hooks';
 
@@ -203,197 +205,202 @@ function PlatformTickerSection() {
 
 /* ─── WHAT WE DO ─── */
 
-const ECOSYSTEM_LEFT = [
+const WHAT_WE_DO_SERVICES = [
   {
+    id: 'ai-enterprise-saas',
+    title: 'AI Enterprise SaaS Platforms',
+    category: 'Solutions',
     icon: Boxes,
-    title: 'AI Enterprise SaaS',
-    bullets: ['Community Operations', 'Vendor Intelligence', 'Procurement Automation'],
-    lineY: 18,
+    bullets: [
+      'AI Real Estate Platforms',
+      'Enterprise Workflow Platforms',
+      'Community Operations',
+      'Vendor Intelligence',
+      'Procurement Automation',
+      'Operational Analytics',
+    ],
   },
   {
+    id: 'ai-low-code',
+    title: 'AI Low-Code / No-Code Platform',
+    category: 'Capabilities',
     icon: Workflow,
-    title: 'AI Low-Code',
-    bullets: ['Drag-and-drop workflows', 'Dynamic forms', 'Business rules engine'],
-    lineY: 50,
+    bullets: [
+      'Drag-and-drop workflows',
+      'Dynamic forms',
+      'Business rules engine',
+      'AI workflow automation',
+      'Approval management',
+      'Process orchestration',
+    ],
   },
   {
+    id: 'cybersecurity-grc',
+    title: 'Cybersecurity & GRC',
+    category: 'Services',
     icon: ShieldCheck,
-    title: 'Cybersecurity',
-    bullets: ['Cybersecurity Assessments', 'Governance Risk & Compliance', 'Security Program Development'],
-    lineY: 82,
-  },
-] as const;
-
-const ECOSYSTEM_RIGHT = [
-  {
-    icon: Layers3,
-    title: 'Virtual CTO',
-    bullets: ['Technology strategy', 'Product architecture', 'Cloud transformation', 'AI adoption roadmap'],
-    lineY: 18,
+    bullets: [
+      'Cybersecurity Assessments',
+      'Governance Risk & Compliance',
+      'Security Program Development',
+      'Security Architecture Reviews',
+      'Third-Party Risk Management',
+      'Compliance Readiness',
+    ],
   },
   {
-    icon: Cloud,
-    title: 'Managed IT & Technology',
-    bullets: ['IT strategy', 'Cloud consulting', 'Process automation'],
-    lineY: 50,
-  },
-  {
+    id: 'virtual-ciso',
+    title: 'Virtual CISO (vCISO)',
+    category: 'Services',
     icon: User,
-    title: 'Virtual CISO',
-    bullets: ['Executive security leadership', 'Risk & compliance oversight', 'Security program management'],
-    lineY: 82,
+    bullets: [
+      'Security strategy',
+      'Security roadmap',
+      'Board reporting',
+      'Compliance programs',
+      'Vendor security reviews',
+      'Incident readiness',
+    ],
+  },
+  {
+    id: 'virtual-cto',
+    title: 'Virtual CTO (vCTO)',
+    category: 'Services',
+    icon: Layers3,
+    bullets: [
+      'Technology strategy',
+      'Product architecture',
+      'Cloud transformation',
+      'AI adoption roadmap',
+      'Engineering governance',
+      'Enterprise modernization',
+    ],
+  },
+  {
+    id: 'managed-it',
+    title: 'Managed IT & Technology Consulting',
+    category: 'Services',
+    icon: Cloud,
+    bullets: [
+      'IT strategy',
+      'Cloud consulting',
+      'Process automation',
+      'Technology assessments',
+      'Application modernization',
+      'Digital transformation',
+    ],
   },
 ] as const;
-
-
-
-function WhatWeDoBackground() {
-  return (
-    <>
-      <div className="pointer-events-none absolute inset-0 bg-[#F8FAFC]" />
-      <div className="hero-checks-bg pointer-events-none absolute inset-0 opacity-[0.2]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_10%,rgba(28,63,48,0.07),transparent_58%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_35%_30%_at_88%_75%,rgba(255,107,0,0.08),transparent_62%)]" />
-    </>
-  );
-}
-
-const ECOSYSTEM_CARD_STYLES = [
-  {
-    card: 'border border-[#DCEAE3] bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]',
-    icon: 'border-[#163F35]/20 bg-[#EEF6F2] text-[#163F35]',
-    bullet: 'bg-[#163F35]',
-  },
-  {
-    card: 'border border-[#DCE7EE] bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]',
-    icon: 'border-[#1A6B8A]/20 bg-[#E8F4F8] text-[#1A6B8A]',
-    bullet: 'bg-[#1A6B8A]',
-  },
-  {
-    card: 'border border-[#DBE9E3] bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]',
-    icon: 'border-[#2D7A5E]/20 bg-[#EAF5EF] text-[#2D7A5E]',
-    bullet: 'bg-[#2D7A5E]',
-  },
-] as const;
-
-function EcosystemNodeCard({
-  icon: Icon,
-  title,
-  bullets,
-  style,
-}: {
-  icon: typeof BarChart3;
-  title: string;
-  bullets: readonly string[];
-  style: (typeof ECOSYSTEM_CARD_STYLES)[number];
-}) {
-  return (
-    <div
-      className={`flex h-full w-full min-h-[132px] items-start gap-4 rounded-2xl px-5 py-5 transition-all hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(17,24,39,0.09)] sm:min-h-[145px] ${style.card}`}
-    >
-      <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-lg border ${style.icon}`}>
-        <Icon className="h-[22px] w-[22px]" strokeWidth={1.5} />
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="rq-card-title">{title}</div>
-        <ul className="mt-2.5 space-y-1.5">
-          {bullets.map((item) => (
-            <li key={item} className="rq-card-body flex items-start gap-2">
-              <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${style.bullet}`} />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-function EcosystemDiagram() {
-  return (
-    <div className="relative mx-auto w-full max-w-[1160px]">
-      <div className="hidden lg:block">
-        <div className="pointer-events-none absolute left-1/2 top-[88px] z-0 h-[calc(100%-176px)] w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#FF6B00]/45 to-transparent" />
-      </div>
-
-      <div className="relative z-10 grid gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-x-8 xl:gap-x-12">
-        <div className="space-y-5">
-          {ECOSYSTEM_LEFT.map((node, i) => (
-            <div key={node.title} className="relative">
-              <EcosystemNodeCard
-                icon={node.icon}
-                title={node.title}
-                bullets={node.bullets}
-                style={ECOSYSTEM_CARD_STYLES[i]}
-              />
-              <div className="pointer-events-none absolute right-[-22px] top-1/2 hidden h-px w-5 -translate-y-1/2 bg-gradient-to-r from-[#FF6B00]/70 to-transparent lg:block" />
-            </div>
-          ))}
-        </div>
-
-        <div className="relative z-20 flex items-center justify-center py-2">
-          <div className="relative flex h-[8.2rem] w-[8.2rem] flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#1C3F30] via-[#214635] to-[#0f2d26] text-center shadow-[0_10px_40px_rgba(22,63,53,0.28)] sm:h-[9rem] sm:w-[9rem]">
-            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(61,214,140,0.2),transparent_58%)]" />
-            <div className="relative flex flex-col items-center justify-center gap-2 px-3">
-              <div className="grid place-items-center rounded-xl bg-white p-2 shadow-[0_4px_14px_rgba(0,0,0,0.14)]">
-                <img src="/favicon.png" alt="Requanto" className="h-8 w-8 object-contain sm:h-9 sm:w-9" />
-              </div>
-              <span className="text-sm font-medium leading-tight text-white">
-                Requanto
-                <br />
-                Ecosystem
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-5">
-          {ECOSYSTEM_RIGHT.map((node, i) => (
-            <div key={node.title} className="relative">
-              <EcosystemNodeCard
-                icon={node.icon}
-                title={node.title}
-                bullets={node.bullets}
-                style={ECOSYSTEM_CARD_STYLES[i]}
-              />
-              <div className="pointer-events-none absolute left-[-22px] top-1/2 hidden h-px w-5 -translate-y-1/2 bg-gradient-to-l from-[#FF6B00]/70 to-transparent lg:block" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-
 
 function WhatWeDoSection() {
-  const { ref, inView } = useInView();
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const columns = [
+    [WHAT_WE_DO_SERVICES[0], WHAT_WE_DO_SERVICES[3]],
+    [WHAT_WE_DO_SERVICES[1], WHAT_WE_DO_SERVICES[4]],
+    [WHAT_WE_DO_SERVICES[2], WHAT_WE_DO_SERVICES[5]],
+  ] as const;
 
   return (
-    <section ref={ref} className="relative overflow-hidden home-section-pad bg-white">
-      <WhatWeDoBackground />
-
-      <div className="container-rq relative z-10">
-        <div className="mx-auto max-w-[780px] text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
-            <span className="rq-section-badge">
+    <section className="bg-white py-8 sm:py-12 ">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto  text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-1.5">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
               What We Do
             </span>
           </div>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1633] md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            One Partner. Multiple <span className="text-[#FF6B00]">AI Solutions</span>.
+
+          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl lg:leading-tight">
+            One Partner. Multiple <span className="text-orange-500">AI Solutions</span>.
           </h2>
-          <p className="rq-card-body mx-auto mt-4 max-w-2xl">
-            A clear, connected framework across platforms, automation, cybersecurity, and executive advisory.
+
+          <p className="mx-auto mt-5 max-w-[900px] text-lg leading-relaxed text-slate-500 sm:text-[22px] sm:leading-[1.65]">
+            We help businesses solve real operational challenges by combining enterprise software, artificial
+            intelligence, cybersecurity, and strategic consulting.
           </p>
         </div>
 
-        <div
-          className={`section-block-gap transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
-        >
-          <EcosystemDiagram />
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-3">
+          {columns.map((column, columnIndex) => (
+            <div key={columnIndex} className="flex flex-col gap-8">
+              {column.map((service) => {
+                const Icon = service.icon;
+                const isOpen = openId === service.id;
+
+                return (
+                  <div
+                    key={service.id}
+                    className={`group relative rounded-lg border-2 bg-white transition-all duration-300 ${
+                      isOpen
+                        ? 'border-orange-500'
+                        : 'border-gray-300 hover:border-orange-500'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? null : service.id)}
+                      className="relative flex min-h-[110px] w-full items-center gap-4 px-6 py-6 pr-12 text-left"
+                      aria-expanded={isOpen}
+                    >
+                      <span
+                        className={`grid h-11 w-11 shrink-0 place-items-center rounded-md transition-colors duration-300 ${
+                          isOpen
+                            ? 'bg-orange-50 text-orange-500'
+                            : 'bg-gray-100 text-slate-800 group-hover:bg-orange-50 group-hover:text-orange-500'
+                        }`}
+                      >
+                        <Icon className="h-6 w-6" strokeWidth={1.5} />
+                      </span>
+
+                      <span className="min-w-0 flex-1 text-lg font-semibold leading-snug text-slate-800 sm:text-xl">
+                        {service.title}
+                      </span>
+
+                      <span
+                        className={`absolute right-5 top-5 grid h-7 w-7 place-items-center text-slate-400 transition-all duration-300 ${
+                          isOpen ? 'rotate-45 text-orange-500' : 'group-hover:text-orange-500'
+                        }`}
+                      >
+                        <Plus className="h-6 w-6" strokeWidth={1.75} />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          key={`${service.id}-panel`}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: 'easeInOut' }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-0 border-t border-gray-200 px-6 pb-6 pt-6">
+                            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                              {service.category}
+                            </div>
+                            <ul className="mt-4 space-y-2.5">
+                              {service.bullets.map((bullet) => (
+                                <li
+                                  key={bullet}
+                                  className="flex items-start gap-2.5 text-base leading-snug text-slate-700 sm:text-lg"
+                                >
+                                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
