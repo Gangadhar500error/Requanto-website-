@@ -131,12 +131,9 @@ export function WhatWeDoSection() {
                 return (
                   <div
                     key={service.id}
-                    className={`group relative rounded-lg border-2 bg-white transition-all duration-300 ${
-                      isOpen
-                        ? 'border-orange-500'
-                        : 'border-gray-300 hover:border-orange-500'
-                    }`}
+                    className="group relative rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 hover:shadow-[0_4px_20px_rgba(78,165,255,0.12)]"
                   >
+                    <div className="overflow-hidden rounded-[7px] bg-white">
                     <button
                       type="button"
                       onClick={() => setOpenId(isOpen ? null : service.id)}
@@ -195,6 +192,7 @@ export function WhatWeDoSection() {
                         </motion.div>
                       )}
                     </AnimatePresence>
+                    </div>
                   </div>
                 );
               })}
