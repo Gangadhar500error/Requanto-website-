@@ -47,12 +47,6 @@ export default function HomePage() {
 
 /* ─── HERO ─── */
 
-const HERO_FEATURES = [
-  { title: 'Enterprise Grade', desc: 'Secure. Scalable. Reliable.', icon: ShieldCheck },
-  { title: 'AI-Driven Innovation', desc: 'Smarter Outcomes, Faster', icon: BarChart3 },
-  { title: 'Trusted by Leaders', desc: 'Across Industries', icon: Users },
-] as const;
-
 const HERO_MARQUEE_PLATFORMS = [
   'Requanto Audit AI',
   'Requanto Vendor AI',
@@ -66,118 +60,122 @@ const HERO_MARQUEE_PLATFORMS = [
   'Requanto Risk AI',
 ] as const;
 
+const HERO_MODULE_PILLS = [
+  // { label: 'AI CRM', border: '#4EA5FF' },
+  { label: 'AI for Real Estate', border: '#31D67B' },
+  { label: 'AI for Healthcare', border: '#FF7A00' },
+  { label: 'AI for Manufacturing', border: '#8B5CF6' },
+  { label: 'AI for Financial Services', border: '#F5C542' },
+  { label: 'AI for Smart Communities', border: '#4EA5FF' },
+] as const;
+
 function HeroSection() {
   const { navigate } = useRoute();
 
   return (
-    <section className="relative overflow-hidden bg-gray-100">
-      <HeroDecorations />
+    <section className="relative min-h-[80vh] overflow-hidden bg-[#0F2743]">
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 45% at 12% 8%, rgba(39,196,164,0.25), transparent 58%), radial-gradient(ellipse 80% 70% at 50% 50%, #143452 0%, #0F2743 52%, #0D2138 100%)',
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 100% 100% at 50% 50%, transparent 42%, rgba(8,18,32,0.55) 100%)',
+        }}
+        aria-hidden
+      />
 
-      <div className="container-rq relative z-10 pt-8 pb-0 md:pt-10 lg:pt-12">
-        <div className="grid items-start gap-x-10 gap-y-10 lg:grid-cols-[50%_50%] lg:gap-y-0 xl:gap-x-14">
-          <div className="relative z-20 min-w-0 overflow-visible">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
-              <span className="rq-section-badge">
-                AI-Powered. Outcome-Driven.
-              </span>
-            </div>
+      <div className="relative z-10 mx-auto flex min-h-[80vh] w-full max-w-[1320px] items-center px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
+        <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1.5fr)_auto_minmax(0,1fr)] lg:gap-0 xl:gap-x-2">
+          {/* LEFT — same content, restyled */}
+          <div className="relative min-w-0 lg:pr-10 xl:pr-14">
+            
 
-            <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B1633] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15] xl:text-[2.85rem]">
+            <h1 className="mt-8 text-3xl font-extrabold leading-snug tracking-tight text-white sm:text-5xl sm:leading-snug lg:text-6xl lg:leading-tight">
               <span>Building </span>
-              <span className="text-[#FF6B00]">AI-Native</span>
+              <span className="text-white">AI-Native</span>
               <span> Enterprises.</span>
             </h1>
 
-            <p className="rq-card-body mt-5 max-w-[520px] text-lg">
+            <div className="mt-6 h-px w-44 bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B]" aria-hidden />
+
+            <p className="mt-6 max-w-[650px] text-lg leading-relaxed text-[#C9D6E4] sm:text-xl lg:text-2xl lg:leading-[1.55]">
               Requanto Technologies helps organizations modernize operations through AI-powered SaaS
               platforms, low-code workflow automation, cybersecurity consulting, and managed technology
               services.
             </p>
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:flex-nowrap lg:gap-3.5">
+            <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 onClick={() => navigate('/contact#consultation')}
-                className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
+                className="inline-flex h-[56px] shrink-0 items-center justify-center gap-2.5 rounded-full border-2 border-[#FF7A00] bg-transparent px-7 text-[15px] font-semibold text-[#FF7A00] transition-all hover:bg-[#FF7A00] hover:text-white sm:px-8 sm:text-base"
               >
-                <Play className="h-4 w-4 shrink-0 fill-white" />
+                <Play className="h-4 w-4 shrink-0 fill-current" />
                 Schedule Strategy Session
               </button>
               <button
                 onClick={() => navigate('/solutions')}
-                className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-[#FF6B00] bg-white px-5 text-[15px] font-medium text-[#FF6B00] transition-all hover:bg-[#FFF7F0] sm:px-6 sm:text-base"
+                className="inline-flex h-[56px] shrink-0 items-center justify-center gap-2 rounded-full border-2 border-white/25 bg-transparent px-7 text-[15px] font-semibold text-white transition-all hover:border-white/50 hover:bg-white/[0.06] sm:px-8 sm:text-base"
               >
-                <Sparkles className="h-4 w-4 shrink-0 text-[#FF6B00]" />
+                <Sparkles className="h-4 w-4 shrink-0 text-[#FF7A00]" />
                 Explore AI Solutions
               </button>
             </div>
-
-            <HeroFeatureBar className="mt-5 lg:mt-6" />
           </div>
 
-          <div className="relative z-0 flex min-h-[320px] w-full min-w-0 items-center justify-center overflow-visible bg-transparent py-6 sm:min-h-[400px] lg:min-h-[520px] lg:justify-end lg:self-center lg:py-0">
-            <img
-              src="/hero.webp"
-              alt="Requanto AI Platform with intelligence, automation, security, and cloud capabilities"
-              className="relative z-10 h-auto w-full max-w-[600px] translate-x-2 -translate-y-2 object-contain sm:max-w-[640px] lg:ml-auto lg:max-w-[720px] lg:translate-x-4 lg:-translate-y-4 xl:max-w-[780px]"
-              width={1040}
-              height={1200}
-            />
+          {/* VERTICAL DOTTED DIVIDER */}
+          <div className="relative hidden h-full min-h-[420px] w-px self-stretch lg:block" aria-hidden>
+            <div className="absolute inset-y-8 left-0 w-px border-l border-dashed border-white/20" />
+          </div>
+
+          {/* RIGHT — feature pills */}
+          <div className="relative min-w-0 lg:pl-10 xl:pl-14">
+            <div className="mb-7">
+              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">
+              Enterprise AI Solutions
+              </h2>
+              <p className="mt-1.5 text-base font-medium text-[#C9D6E4] sm:text-lg">
+              Designed for Every Industry
+              </p>
+              <div className="mt-3 flex gap-1.5" aria-hidden>
+                <span className="h-[3px] w-8 rounded-full bg-[#4EA5FF]" />
+                <span className="h-[3px] w-8 rounded-full bg-[#31D67B]" />
+                <span className="h-[3px] w-8 rounded-full bg-[#FF7A00]" />
+                <span className="h-[3px] w-8 rounded-full bg-[#8B5CF6]" />
+                <span className="h-[3px] w-8 rounded-full bg-[#F5C542]" />
+              </div>
+            </div>
+
+            <div className="flex flex-col items-start gap-2.5">
+              {HERO_MODULE_PILLS.map((pill) => (
+                <button
+                  key={pill.label}
+                  type="button"
+                  onClick={() => navigate('/products')}
+                  className="group inline-flex w-fit items-center gap-3 rounded-full border bg-[#102A43]/85 px-5 py-3 text-left transition-colors hover:bg-[#143452]"
+                  style={{ borderColor: pill.border }}
+                >
+                  <span className="whitespace-nowrap text-[15px] font-semibold tracking-wide text-white sm:text-base">
+                    {pill.label}
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                    style={{ color: pill.border }}
+                    strokeWidth={2}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-
     </section>
-  );
-}
-
-function HeroDecorations() {
-  return (
-    <>
-      <div className="hero-checks-bg pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-[45%] w-[60%] opacity-40">
-        <svg className="h-full w-full" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax slice" aria-hidden>
-          <defs>
-            <linearGradient id="heroFlowA" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#1F9E69" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#0B1633" stopOpacity="0.05" />
-            </linearGradient>
-            <linearGradient id="heroFlowB" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#2DD4A0" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#1F9E69" stopOpacity="0.08" />
-            </linearGradient>
-          </defs>
-          <path d="M200 500 C350 380 420 280 520 200 C620 120 700 80 800 40" stroke="url(#heroFlowA)" strokeWidth="2" fill="none" />
-          <path d="M120 500 C280 400 380 300 500 220 C620 140 700 100 820 60" stroke="url(#heroFlowB)" strokeWidth="1.5" fill="none" opacity="0.7" />
-          <path d="M300 500 C400 420 460 340 540 260 C620 180 700 130 800 90" stroke="rgba(31,158,105,0.22)" strokeWidth="1" fill="none" strokeDasharray="6 8" />
-          <path d="M400 500 C480 420 520 360 580 300 C640 240 720 180 800 120" stroke="rgba(45,212,160,0.18)" strokeWidth="1" fill="none" />
-        </svg>
-      </div>
-    </>
-  );
-}
-
-function HeroFeatureBar({ className = '' }: { className?: string }) {
-  return (
-    <div className={`grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3 ${className}`}>
-      {HERO_FEATURES.map((item) => {
-        const Icon = item.icon;
-        return (
-          <div
-            key={item.title}
-            className="flex items-start gap-2.5 rounded-xl border border-[#E5E7EB] bg-white/95 px-3 py-3 shadow-[0_2px_10px_rgba(15,23,42,0.05)]"
-          >
-            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#EAEAEA] bg-[#FAFBFC]">
-              <Icon className="h-[16px] w-[16px] text-[#374151]" strokeWidth={1.7} />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[14px] font-semibold leading-snug text-[#0B1633]">{item.title}</div>
-              <div className="mt-0.5 text-[12px] leading-snug text-[#5B6D89]">{item.desc}</div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
   );
 }
 
