@@ -5,8 +5,12 @@ import {
   PlatformTickerSection,
   TrustSection,
   WhatWeDoSection,
+  WhyRequantoSection,
   InnovationLabSection,
+  IndustriesWeServeSection,
   AgentsSection,
+  AiMaturityAssessmentSection,
+  CybersecurityHealthCheckSection,
   FinalCtaSection,
 } from '@/components/home';
 
@@ -17,8 +21,12 @@ export default function HomePage() {
       <PlatformTickerSection />
       <TrustSection />
       <WhatWeDoSection />
+      <WhyRequantoSection />
       <InnovationLabSection />
+      <IndustriesWeServeSection />
       <AgentsSection />
+      <AiMaturityAssessmentSection />
+      <CybersecurityHealthCheckSection />
       <FinalCtaSection />
     </div>
   );

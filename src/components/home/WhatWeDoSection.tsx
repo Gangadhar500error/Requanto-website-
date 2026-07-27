@@ -121,7 +121,7 @@ export function WhatWeDoSection() {
             One Partner. Multiple <span className="text-orange-500">AI Solutions</span>.
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[900px] text-lg leading-relaxed text-slate-500 lg:text-[22px] sm:leading-[1.65]">
+          <p className="mx-auto mt-[15px] max-w-[900px] text-[25px] font-semibold leading-[34px] text-[#474747]">
             We help businesses solve real operational challenges by combining enterprise software, artificial
             intelligence, cybersecurity, and strategic consulting.
           </p>
@@ -148,7 +148,7 @@ export function WhatWeDoSection() {
                         <button
                           type="button"
                           onClick={() => setOpenId(isOpen ? null : service.id)}
-                          className="relative flex min-h-[118px] w-full items-center gap-4 px-6 py-6 pr-12 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-inset"
+                          className="relative flex min-h-[80px] w-full items-center gap-4 px-4 py-6 pr-10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-inset"
                           aria-expanded={isOpen}
                           aria-controls={panelId}
                         >
