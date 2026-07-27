@@ -73,7 +73,7 @@ export function TrustSection() {
         <SectionIntro
           label="Success Metrics"
           headingId="success-metrics-heading"
-          title="Proven results for enterprise teams."
+          
         />
 
         <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">

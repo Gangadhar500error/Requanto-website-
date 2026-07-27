@@ -105,7 +105,7 @@ export function WhatWeDoSection() {
   ] as const;
 
   return (
-    <section className={`${sectionShellClass} bg-[#f9f9f9]`} aria-labelledby="what-we-do-heading">
+    <section className={`${sectionShellClass} bg-white`} aria-labelledby="what-we-do-heading">
       <div className="home-container">
         <SectionIntro
           label="What We Do"
@@ -131,7 +131,7 @@ export function WhatWeDoSection() {
                           : 'hover:shadow-[0_6px_22px_rgba(78,165,255,0.14)]'
                       }`}
                     >
-                      <div className="overflow-hidden rounded-[7px] bg-[#f9f9f9]">
+                      <div className="overflow-hidden rounded-[7px] bg-white">
                         <button
                           type="button"
                           onClick={() => setOpenId(isOpen ? null : service.id)}

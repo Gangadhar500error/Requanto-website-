@@ -160,7 +160,7 @@ export function WhyRequantoSection() {
           title={
             <>
               One Strategic Partner.
-              <br />
+             
               Everything Enterprise Needs.
             </>
           }
