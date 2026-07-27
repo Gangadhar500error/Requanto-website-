@@ -78,23 +78,16 @@ function FinalCtaButton({
   onClick: () => void;
 }) {
   const styles = {
-    primary:
-      'border-[#163F35] bg-[#163F35] text-white shadow-[0_8px_24px_rgba(22,63,53,0.22)] hover:shadow-[0_16px_40px_rgba(22,63,53,0.32)] hover:bg-[#1E5A4A]',
-    secondary:
-      'border-[#E5E7EB] bg-white text-[#111827] shadow-[0_2px_12px_rgba(17,24,39,0.04)] hover:shadow-[0_12px_28px_rgba(17,24,39,0.08)] hover:bg-[#FAFAFA]',
-    outline:
-      'border-[#E5E7EB] bg-white text-[#111827] shadow-[0_2px_12px_rgba(17,24,39,0.04)] hover:shadow-[0_12px_28px_rgba(17,24,39,0.08)] hover:bg-[#FAFAFA]',
+    primary: 'btn-primary',
+    secondary: 'btn-outline',
+    outline: 'btn-outline',
   } as const;
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`group inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border px-4 text-[13px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/35 focus-visible:ring-offset-2 motion-reduce:transform-none sm:w-auto ${styles[variant]}`}
-    >
+    <button type="button" onClick={onClick} className={`${styles[variant]} w-full sm:w-auto`}>
       <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
       <span>{children}</span>
-      <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+      <ArrowRight className="btn-arrow" aria-hidden />
     </button>
   );
 }

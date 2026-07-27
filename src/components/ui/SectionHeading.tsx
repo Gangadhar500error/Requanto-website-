@@ -47,7 +47,7 @@ export function SectionHeading({
       {cta && (
         <button onClick={() => navigate(cta.to)} className="btn-primary mt-2">
           {cta.label}
-          <ArrowRight size={16} />
+          <ArrowRight className="btn-arrow" size={16} aria-hidden />
         </button>
       )}
     </div>

@@ -158,10 +158,10 @@ function FeaturedIndustryCard({
               <button
                 type="button"
                 onClick={() => onNavigate(industry.to)}
-                className="group inline-flex items-center gap-2 text-base font-semibold text-[#FF7A00] transition-all duration-300 hover:gap-3 hover:text-[#E56E00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40"
+                className="btn-ghost group text-base font-semibold text-[#FF7A00] hover:gap-3 hover:text-[#E56E00]"
               >
                 Learn More
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                <ArrowRight className="btn-arrow" aria-hidden />
               </button>
             </div>
           </motion.div>
@@ -201,7 +201,7 @@ function IndustryCard({
         <div className="flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-3">
           <span className="truncate text-sm font-semibold text-[#102A43] sm:text-[15px]">{industry.shortTitle}</span>
           <ArrowRight
-            className="h-4 w-4 shrink-0 text-[#64748B] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#FF7A00]"
+            className="btn-arrow text-[#64748B] group-hover:text-[#FF7A00]"
             aria-hidden
           />
         </div>

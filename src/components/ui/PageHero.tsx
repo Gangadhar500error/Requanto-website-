@@ -70,7 +70,7 @@ export function PageHero({
                   }
                 >
                   {c.label}
-                  <ArrowRight size={15} />
+                  <ArrowRight className="btn-arrow" size={15} aria-hidden />
                 </button>
               ))}
             </div>

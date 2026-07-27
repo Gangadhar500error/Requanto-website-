@@ -102,11 +102,9 @@ export function Header() {
           </nav>
 
           <div className="hidden shrink-0 items-center justify-end xl:flex">
-            <button
-              onClick={() => go('/contact')}
-              className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#ff6900] px-6 text-[15px] font-semibold text-white transition-all hover:bg-[#e55d00] hover:shadow-[0_8px_20px_rgba(255,105,0,0.28)]"
-            >
-              Connect <span aria-hidden>→</span>
+            <button type="button" onClick={() => go('/contact')} className="btn-primary whitespace-nowrap px-6">
+              Connect
+              <ArrowRight className="btn-arrow" aria-hidden />
             </button>
           </div>
 
@@ -215,11 +213,9 @@ function MobileMenu({
           ))}
         </div>
         <div className="pt-4">
-          <button
-            onClick={() => onNavigate('/contact')}
-            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#ff6900] px-4 text-base font-semibold text-white transition-all hover:bg-[#e55d00]"
-          >
-            Connect <span aria-hidden>→</span>
+          <button type="button" onClick={() => onNavigate('/contact')} className="btn-primary w-full">
+            Connect
+            <ArrowRight className="btn-arrow" aria-hidden />
           </button>
         </div>
       </div>

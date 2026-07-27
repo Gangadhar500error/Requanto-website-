@@ -171,18 +171,18 @@ export function IndustriesWeServeSection() {
                 aria-label="Previous industries"
                 disabled={!canPrev}
                 onClick={() => scrollByCard(-1)}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-200 hover:border-white/40 hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
+                className="btn-icon-nav"
               >
-                <ChevronLeft className="h-5 w-5" strokeWidth={1.8} />
+                <ChevronLeft className="btn-arrow-left h-5 w-5 transition-transform duration-300" strokeWidth={1.8} />
               </button>
               <button
                 type="button"
                 aria-label="Next industries"
                 disabled={!canNext}
                 onClick={() => scrollByCard(1)}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-200 hover:border-white/40 hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35"
+                className="btn-icon-nav"
               >
-                <ChevronRight className="h-5 w-5" strokeWidth={1.8} />
+                <ChevronRight className="btn-arrow-right h-5 w-5 transition-transform duration-300" strokeWidth={1.8} />
               </button>
             </div>
           </FadeUp>
@@ -226,7 +226,7 @@ export function IndustriesWeServeSection() {
                         {industry.title}
                       </h3>
                       <ArrowRight
-                        className="h-4 w-4 shrink-0 text-[#64748B] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#FF7A00]"
+                        className="btn-arrow text-[#64748B] group-hover:text-[#FF7A00]"
                         aria-hidden
                       />
                     </div>

@@ -68,18 +68,20 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => navigate('/contact#consultation')}
-                className="inline-flex h-[56px] shrink-0 items-center justify-center gap-2.5 rounded-full border-2 border-[#FF7A00] bg-transparent px-7 text-[15px] font-semibold text-[#FF7A00] transition-all duration-300 hover:scale-[1.02] hover:bg-[#FF7A00] hover:text-white hover:shadow-[0_0_24px_rgba(255,122,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2743] motion-reduce:transform-none sm:px-8 sm:text-base"
+                className="btn-accent-outline h-12 px-7 focus-visible:ring-offset-[#0F2743] sm:text-base"
               >
                 <Play className="h-4 w-4 shrink-0 fill-current" />
                 Schedule Strategy Session
+                <ArrowRight className="btn-arrow" aria-hidden />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/solutions')}
-                className="inline-flex h-[56px] shrink-0 items-center justify-center gap-2 rounded-full border-2 border-white/25 bg-transparent px-7 text-[15px] font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:border-white/50 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2743] motion-reduce:transform-none sm:px-8 sm:text-base"
+                className="btn-outline-dark h-12 px-7 focus-visible:ring-offset-[#0F2743] sm:text-base"
               >
                 <Sparkles className="h-4 w-4 shrink-0 text-[#FF7A00]" />
                 Explore AI Solutions
+                <ArrowRight className="btn-arrow" aria-hidden />
               </button>
             </div>
           </motion.div>
@@ -120,7 +122,7 @@ export function HeroSection() {
                       setActivePill(i);
                       navigate('/products');
                     }}
-                    className="group inline-flex w-fit items-center gap-3 rounded-full border bg-[#102A43]/85 px-5 py-3 text-left transition-all duration-300 hover:scale-[1.02] hover:bg-[#143452] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2743] motion-reduce:transform-none"
+                    className="group inline-flex w-fit items-center gap-3 rounded-full border bg-[#102A43]/85 px-5 py-3 text-left transition-all duration-300 hover:bg-[#143452] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2743] motion-reduce:transform-none"
                     style={{
                       borderColor: pill.border,
                       boxShadow: isActive ? `0 0 0 1px ${pill.border}, 0 0 18px ${pill.border}55` : undefined,
@@ -130,7 +132,7 @@ export function HeroSection() {
                       {pill.label}
                     </span>
                     <ArrowRight
-                      className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                      className="btn-arrow"
                       style={{ color: pill.border }}
                       strokeWidth={2}
                       aria-hidden

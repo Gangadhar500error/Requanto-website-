@@ -121,20 +121,13 @@ export function AiMaturityAssessmentSection() {
                 </div>
 
                 <div className="mt-auto flex flex-col gap-2.5 pt-6 sm:flex-row">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/assessment')}
-                    className="group inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-5 text-[15px] font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-[#E56E00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 motion-reduce:transform-none"
-                  >
+                  <button type="button" onClick={() => navigate('/assessment')} className="btn-primary">
                     Start Free Assessment
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="btn-arrow" aria-hidden />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/assessment')}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-5 text-[15px] font-semibold text-[#262e36] transition-all duration-300 hover:border-[#FF7A00]/40 hover:bg-[#FFF7F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/30"
-                  >
+                  <button type="button" onClick={() => navigate('/assessment')} className="btn-outline">
                     View Sample Report
+                    <ArrowRight className="btn-arrow" aria-hidden />
                   </button>
                 </div>
               </div>

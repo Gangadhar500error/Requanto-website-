@@ -105,13 +105,17 @@ export function WhatWeDoSection() {
   ] as const;
 
   return (
-    <section className={`${sectionShellClass} border-b border-[#E5E7EB] bg-white`} aria-labelledby="what-we-do-heading">
+    <section
+      className={`${sectionShellClass} border-b border-white/10 bg-[#052c58]`}
+      aria-labelledby="what-we-do-heading"
+    >
       <div className="home-container">
         <SectionIntro
           label="What We Do"
           headingId="what-we-do-heading"
           title="One Partner. Multiple AI Solutions."
           description="We help businesses solve real operational challenges by combining enterprise software, artificial intelligence, cybersecurity, and strategic consulting."
+          tone="dark"
         />
 
         <div className="mt-10 grid w-full min-w-0 grid-cols-1 gap-8 lg:grid-cols-3">
@@ -127,11 +131,11 @@ export function WhatWeDoSection() {
                     <div
                       className={`group relative rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 ${
                         isOpen
-                          ? 'shadow-[0_8px_28px_rgba(78,165,255,0.16)]'
-                          : 'hover:shadow-[0_6px_22px_rgba(78,165,255,0.14)]'
+                          ? 'shadow-[0_8px_28px_rgba(0,0,0,0.28)]'
+                          : 'hover:shadow-[0_6px_22px_rgba(0,0,0,0.22)]'
                       }`}
                     >
-                      <div className="overflow-hidden rounded-[7px] bg-white">
+                      <div className="overflow-hidden rounded-[7px] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
                         <button
                           type="button"
                           onClick={() => setOpenId(isOpen ? null : service.id)}
@@ -142,20 +146,20 @@ export function WhatWeDoSection() {
                           <span
                             className={`grid h-12 w-12 shrink-0 place-items-center rounded-md transition-all duration-300 motion-reduce:transform-none ${
                               isOpen
-                                ? 'bg-orange-50 text-orange-500'
-                                : 'bg-gray-100 text-slate-800 group-hover:rotate-[3deg] group-hover:bg-orange-50 group-hover:text-orange-500'
+                                ? 'bg-orange-50 text-[#FF7A00]'
+                                : 'bg-gray-100 text-[#262e36] group-hover:rotate-[3deg] group-hover:bg-orange-50 group-hover:text-[#FF7A00]'
                             }`}
                           >
                             <Icon className="h-7 w-7" strokeWidth={1.5} />
                           </span>
 
-                          <span className="min-w-0 flex-1 text-lg font-semibold leading-snug tracking-tight text-slate-800 sm:text-xl">
+                          <span className="min-w-0 flex-1 text-lg font-semibold leading-snug tracking-tight text-[#262e36] sm:text-xl">
                             {service.title}
                           </span>
 
                           <span
-                            className={`absolute right-5 top-5 grid h-7 w-7 place-items-center text-slate-400 transition-all duration-300 ${
-                              isOpen ? 'rotate-45 text-orange-500' : 'group-hover:text-orange-500'
+                            className={`absolute right-5 top-5 grid h-7 w-7 place-items-center text-[#64748B] transition-all duration-300 ${
+                              isOpen ? 'rotate-45 text-[#FF7A00]' : 'group-hover:text-[#FF7A00]'
                             }`}
                             aria-hidden
                           >
@@ -176,17 +180,17 @@ export function WhatWeDoSection() {
                               role="region"
                               aria-label={service.title}
                             >
-                              <div className="border-t border-gray-200 px-6 pb-6 pt-6">
-                                <div className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+                              <div className="border-t border-[#E5E7EB] px-6 pb-6 pt-6">
+                                <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#64748B]">
                                   {service.category}
                                 </div>
                                 <ul className="mt-4 space-y-2.5">
                                   {service.bullets.map((bullet) => (
                                     <li
                                       key={bullet}
-                                      className="flex items-start gap-2.5 text-base leading-snug text-slate-700 sm:text-lg"
+                                      className="flex items-start gap-2.5 text-base leading-snug text-[#64748B] sm:text-lg"
                                     >
-                                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
+                                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
                                       <span>{bullet}</span>
                                     </li>
                                   ))}

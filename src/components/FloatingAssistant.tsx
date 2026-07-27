@@ -49,7 +49,7 @@ export function FloatingAssistant() {
         id="raq-fab"
         type="button"
         onClick={() => setOpen(true)}
-        className="group fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-full border border-white/20 bg-[#102A43]/90 px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(16,42,67,0.28)] backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:bg-[#143452] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50 motion-reduce:transform-none"
+        className="group fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-lg border border-white/20 bg-[#102A43]/90 px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(16,42,67,0.28)] backdrop-blur-md transition-all duration-300 hover:bg-[#143452] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50 motion-reduce:transform-none"
         aria-label="Need Help? Open Requanto AI Assistant"
       >
         <span className="relative grid h-6 w-6 place-items-center">
@@ -113,7 +113,7 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="grid h-8 w-8 place-items-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50"
+            className="grid h-8 w-8 place-items-center rounded-lg text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50"
             aria-label="Close assistant"
           >
             <X size={16} />
@@ -150,7 +150,7 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
                 key={q.label}
                 type="button"
                 onClick={() => go(q.to)}
-                className="group flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white/80 px-3.5 py-2.5 text-left text-sm font-medium text-[#102A43] transition-all duration-300 hover:border-[#FF7A00]/40 hover:bg-[#FFF7F0]"
+                className="group flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white/80 px-3.5 py-2.5 text-left text-sm font-medium text-[#102A43] transition-all duration-300 hover:border-[#FF7A00]/45 hover:bg-[#FFF7F0] hover:text-[#FF7A00]"
               >
                 <span className="flex items-center gap-2.5">
                   {q.label.includes('platform') && <Boxes size={15} className="text-[#FF7A00]" />}
@@ -167,7 +167,7 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
                     )}
                   {q.label}
                 </span>
-                <ArrowRight size={14} className="text-[#64748B] transition-transform group-hover:translate-x-0.5 group-hover:text-[#FF7A00]" />
+                <ArrowRight className="btn-arrow text-[#64748B] group-hover:text-[#FF7A00]" size={14} />
               </button>
             ))}
           </div>
@@ -186,11 +186,11 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about AI platforms…"
-            className="flex-1 rounded-full border border-[#E5E7EB] bg-white/80 px-4 py-2.5 text-sm text-[#102A43] placeholder:text-[#94A3B8] focus:border-[#FF7A00] focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/20"
+            className="flex-1 rounded-lg border border-[#E5E7EB] bg-white/80 px-4 py-2.5 text-sm text-[#102A43] placeholder:text-[#94A3B8] focus:border-[#FF7A00] focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/20"
           />
           <button
             type="submit"
-            className="grid h-10 w-10 place-items-center rounded-full bg-[#102A43] text-white transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40"
+            className="grid h-10 w-10 place-items-center rounded-lg bg-[#FF7A00] text-white transition-colors duration-300 hover:bg-[#E56E00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40"
             aria-label="Send"
           >
             <Send size={16} />

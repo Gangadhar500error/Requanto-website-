@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingAssistant } from '@/components/FloatingAssistant';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { stopNavLoading, useNavLoading } from '@/lib/router';
 
 function HashScroller() {
@@ -59,6 +60,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <HashScroller />
       <Footer />
+      <ScrollToTopButton />
       <FloatingAssistant />
     </>
   );

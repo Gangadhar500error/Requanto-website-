@@ -74,24 +74,54 @@ body {
     @apply text-xs font-medium uppercase tracking-[0.12em];
   }
 
+  /* Shared site buttons — rounded-lg, color hover, light arrow motion */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none;
   }
 
   .btn-primary {
-    @apply btn bg-[#FF6B00] text-white hover:bg-[#E55D00] shadow-[0_8px_24px_rgba(255,107,0,0.28)] hover:shadow-[0_12px_28px_rgba(255,107,0,0.42)] hover:-translate-y-0.5;
+    @apply btn bg-[#FF7A00] text-white hover:bg-[#E56E00];
   }
 
   .btn-accent {
-    @apply btn bg-[#FF6B00] text-white hover:bg-[#E55D00] shadow-[0_8px_24px_rgba(255,107,0,0.28)] hover:shadow-[0_12px_28px_rgba(255,107,0,0.42)] hover:-translate-y-0.5;
+    @apply btn bg-[#FF7A00] text-white hover:bg-[#E56E00];
   }
 
   .btn-outline {
-    @apply btn border border-[#E5E7EB] bg-white text-[#0B1633] backdrop-blur hover:border-[#FF6B00]/40 hover:bg-[#FFF7F0] hover:-translate-y-0.5;
+    @apply btn border border-[#E5E7EB] bg-white text-[#262e36] hover:border-[#FF7A00]/45 hover:bg-[#FFF7F0] hover:text-[#FF7A00];
+  }
+
+  .btn-outline-dark {
+    @apply btn border border-white/30 bg-transparent text-white hover:border-white/55 hover:bg-white/[0.08];
+  }
+
+  .btn-accent-outline {
+    @apply btn border border-[#FF7A00] bg-transparent text-[#FF7A00] hover:bg-[#FF7A00] hover:text-white;
   }
 
   .btn-ghost {
-    @apply btn text-ink-700 hover:bg-accent/10 hover:text-ink-900;
+    @apply btn h-auto px-0 text-[#64748B] hover:bg-transparent hover:text-[#FF7A00];
+  }
+
+  .btn-icon-nav {
+    @apply grid h-11 w-11 place-items-center rounded-lg border border-white/20 bg-white/10 text-white transition-all duration-300 hover:border-white/40 hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-35;
+  }
+
+  .btn-arrow {
+    @apply h-4 w-4 shrink-0 transition-transform duration-300;
+  }
+
+  .btn:hover .btn-arrow,
+  .group:hover .btn-arrow {
+    transform: translateX(0.125rem);
+  }
+
+  .btn-icon-nav:hover .btn-arrow-left {
+    transform: translateX(-0.125rem);
+  }
+
+  .btn-icon-nav:hover .btn-arrow-right {
+    transform: translateX(0.125rem);
   }
 
   .card {
