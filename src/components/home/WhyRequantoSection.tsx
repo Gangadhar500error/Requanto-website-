@@ -10,6 +10,7 @@ import {
   Check,
 } from 'lucide-react';
 import { FadeUp } from './FadeUp';
+import { SectionIntro, sectionShellClass } from './SectionIntro';
 
 const CAPABILITIES = [
   {
@@ -148,33 +149,25 @@ function EnterpriseIllustration() {
 
 export function WhyRequantoSection() {
   return (
-    <section className="home-section-pad border-b border-[#E5E7EB] bg-white" aria-labelledby="why-requanto-heading">
+    <section
+      className={`${sectionShellClass} border-b border-[#E5E7EB] bg-white`}
+      aria-labelledby="why-requanto-heading"
+    >
       <div className="home-container">
-        <FadeUp className="mx-auto max-w-[900px] text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
-              Why Requanto
-            </span>
-          </div>
+        <SectionIntro
+          label="Why Requanto"
+          headingId="why-requanto-heading"
+          title={
+            <>
+              One Strategic Partner.
+              <br />
+              Everything Enterprise Needs.
+            </>
+          }
+          description="We combine enterprise software, artificial intelligence, cybersecurity, workflow automation, and executive consulting into one strategic partnership that helps organizations modernize, automate, and scale."
+        />
 
-          <h2
-            id="why-requanto-heading"
-            className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight"
-          >
-            One <span className="text-[#FF7A00]">Strategic Partner</span>.
-            <br />
-            Everything Enterprise Needs.
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-[#64748B] sm:text-[22px] sm:leading-[1.65]">
-            We combine enterprise software, artificial intelligence, cybersecurity, workflow automation, and
-            executive consulting into one strategic partnership that helps organizations modernize, automate, and
-            scale.
-          </p>
-        </FadeUp>
-
-        <div className="mt-12 grid items-center gap-8 lg:mt-14 lg:grid-cols-2 lg:gap-10 xl:gap-12">
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
           {/* LEFT — capability grid */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {CAPABILITIES.map((item, i) => {

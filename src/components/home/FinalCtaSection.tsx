@@ -110,7 +110,7 @@ export function FinalCtaSection() {
   const { ref, inView } = useInView();
 
   return (
-    <section ref={ref} className="home-section-pad relative overflow-hidden bg-white">
+    <section ref={ref} className="relative overflow-hidden bg-white pb-10 pt-3 sm:pt-4 lg:pb-12">
       <FinalCtaBackground />
 
       <div className="home-container relative z-10">
@@ -119,22 +119,24 @@ export function FinalCtaSection() {
             <div
               className={`flex flex-col justify-center transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-100'}`}
             >
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 shadow-sm">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
-                <span className="rq-section-badge">Final CTA</span>
+              <div className="flex items-center gap-3 opacity-50">
+                <span className="h-px w-11 shrink-0 bg-[#FF7A00]" aria-hidden />
+                <span className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
+                  Get Started
+                </span>
               </div>
 
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1633] md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+              <h2 className="mt-4 text-start text-3xl font-extrabold tracking-tight text-[#262e36] md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
                 Your Industry Is Changing.
                 <br />
                 The Question Is:
                 <br />
-                <span className="text-[#FF6B00]">Will Your Technology Lead the Change?</span>
+                Will Your Technology Lead the Change?
               </h2>
 
-              <p className="mt-4 text-base leading-relaxed text-[#52627D] md:text-[17px] md:leading-[1.7]">
+              <p className="mt-3 text-start text-[17px] font-semibold leading-[28px] text-[#64748B] md:text-[18px] md:leading-[30px]">
                 Build AI-native operations with{' '}
-                <span className="font-semibold text-[#111827]">Requanto Technologies.</span>
+                <span className="font-semibold text-[#262e36]">Requanto Technologies.</span>
               </p>
 
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">

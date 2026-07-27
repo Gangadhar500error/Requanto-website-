@@ -3,6 +3,7 @@
 import { ArrowRight, Check, Clock3, FileText } from 'lucide-react';
 import { useRoute } from '@/lib/router';
 import { FadeUp } from './FadeUp';
+import { SectionIntro, sectionShellClass } from './SectionIntro';
 
 const QUESTIONS = [
   'AI Strategy',
@@ -64,33 +65,19 @@ export function AiMaturityAssessmentSection() {
 
   return (
     <section
-      className="home-section-pad border-b border-[#E5E7EB]"
+      className={`${sectionShellClass} border-b border-[#E5E7EB]`}
       style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 48%, #FFF9F4 100%)' }}
       aria-labelledby="ai-assessment-heading"
     >
       <div className="home-container">
-        <FadeUp className="mx-auto max-w-[900px] text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
-              Free Assessment
-            </span>
-          </div>
+        <SectionIntro
+          label="Free Assessment"
+          headingId="ai-assessment-heading"
+          title="How AI Ready Is Your Organization?"
+          description="Evaluate your organization's AI maturity and receive personalized recommendations in just a few minutes."
+        />
 
-          <h2
-            id="ai-assessment-heading"
-            className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight"
-          >
-            How AI Ready Is Your Organization?
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-[#64748B] sm:text-[22px] sm:leading-[1.65]">
-            Evaluate your organization&apos;s AI maturity and receive personalized recommendations in just a few
-            minutes.
-          </p>
-        </FadeUp>
-
-        <div className="mt-12 grid items-start gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-10 grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
           <FadeUp>
             <AssessmentIllustration />
           </FadeUp>

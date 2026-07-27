@@ -2,6 +2,7 @@
 
 import { useInView, useCountUp, usePrefersReducedMotion } from '@/lib/hooks';
 import { FadeUp } from './FadeUp';
+import { SectionIntro, sectionShellClass } from './SectionIntro';
 
 type Metric =
   | { id: string; kind: 'count'; target: number; suffix: string; label: string; color: string }
@@ -64,16 +65,16 @@ function MetricCard({ metric, delay }: { metric: Metric; delay: number }) {
 
 export function TrustSection() {
   return (
-    <section className="home-section-pad border-b border-[#E5E7EB] bg-[#f9f9f9]" aria-labelledby="success-metrics-heading">
+    <section
+      className={`${sectionShellClass} border-b border-[#E5E7EB] bg-[#f9f9f9]`}
+      aria-labelledby="success-metrics-heading"
+    >
       <div className="home-container">
-        <FadeUp className="text-center">
-          <h2
-            id="success-metrics-heading"
-            className="text-lg font-medium leading-relaxed text-[#64748B] sm:text-xl"
-          >
-            Proven results for enterprise teams.
-          </h2>
-        </FadeUp>
+        <SectionIntro
+          label="Success Metrics"
+          headingId="success-metrics-heading"
+          title="Proven results for enterprise teams."
+        />
 
         <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
           {METRICS.map((metric, i) => (

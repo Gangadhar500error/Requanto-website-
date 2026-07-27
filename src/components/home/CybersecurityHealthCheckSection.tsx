@@ -3,6 +3,7 @@
 import { ArrowRight, Check, FileText, ShieldAlert } from 'lucide-react';
 import { useRoute } from '@/lib/router';
 import { FadeUp } from './FadeUp';
+import { SectionIntro, sectionShellClass } from './SectionIntro';
 
 const CHECKLIST = [
   'MFA',
@@ -61,29 +62,19 @@ export function CybersecurityHealthCheckSection() {
   const { navigate } = useRoute();
 
   return (
-    <section className="home-section-pad border-b border-[#E5E7EB] bg-white" aria-labelledby="cyber-check-heading">
+    <section
+      className={`${sectionShellClass} border-b border-[#E5E7EB] bg-white`}
+      aria-labelledby="cyber-check-heading"
+    >
       <div className="home-container">
-        <FadeUp className="mx-auto max-w-[900px] text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
-              Free Security Check
-            </span>
-          </div>
+        <SectionIntro
+          label="Free Security Check"
+          headingId="cyber-check-heading"
+          title="Know Your Cybersecurity Posture"
+          description="Identify gaps before attackers do."
+        />
 
-          <h2
-            id="cyber-check-heading"
-            className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight"
-          >
-            Know Your Cybersecurity Posture
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-[820px] text-lg leading-relaxed text-[#64748B] sm:text-[22px] sm:leading-[1.65]">
-            Identify gaps before attackers do.
-          </p>
-        </FadeUp>
-
-        <div className="mt-12 grid items-start gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-10 grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
           <FadeUp>
             <SecurityIllustration />
           </FadeUp>

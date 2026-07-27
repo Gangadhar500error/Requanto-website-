@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useRoute } from '@/lib/router';
 import { FadeUp } from './FadeUp';
+import { SectionIntro } from './SectionIntro';
 
 const AGENTS = [
   'AI Sales Agent',
@@ -53,25 +54,12 @@ const PLATFORMS = [
 
 function SectionHeader() {
   return (
-    <FadeUp className="mx-auto max-w-[900px] text-center">
-      <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#64748B]">
-          AI Marketplace
-        </span>
-      </div>
-
-      <h2
-        id="marketplace-heading"
-        className="mt-5 text-4xl font-extrabold tracking-tight text-[#102A43] sm:text-5xl lg:leading-tight"
-      >
-        <span className="text-[#FF7A00]">AI Solutions</span> Marketplace
-      </h2>
-
-      <p className="mx-auto mt-5 text-lg leading-relaxed text-[#64748B] sm:text-[22px] sm:leading-[1.65]">
-        Enterprise-ready AI agents and platforms in one place.
-      </p>
-    </FadeUp>
+    <SectionIntro
+      label="AI Marketplace"
+      headingId="marketplace-heading"
+      title="AI Solutions Marketplace"
+      description="Enterprise-ready AI agents and platforms in one place."
+    />
   );
 }
 
@@ -224,7 +212,7 @@ export function AgentsSection() {
 
   return (
     <section
-      className="home-section-pad relative z-0 w-full border-b border-[#E5E7EB]"
+      className="relative z-0 w-full border-b border-[#E5E7EB] pb-10 pt-3 sm:pt-4 lg:pb-12"
       style={{ backgroundColor: '#F9F9F9' }}
       aria-labelledby="marketplace-heading"
     >

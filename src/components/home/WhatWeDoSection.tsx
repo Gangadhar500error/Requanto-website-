@@ -5,6 +5,7 @@ import { Boxes, Workflow, ShieldCheck, User, Layers3, Cloud, Plus } from 'lucide
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePrefersReducedMotion } from '@/lib/hooks';
 import { FadeUp } from './FadeUp';
+import { SectionIntro, sectionShellClass } from './SectionIntro';
 
 const WHAT_WE_DO_SERVICES = [
   {
@@ -104,30 +105,16 @@ export function WhatWeDoSection() {
   ] as const;
 
   return (
-    <section className="home-section-pad bg-[#f9f9f9]" aria-labelledby="what-we-do-heading">
+    <section className={`${sectionShellClass} bg-[#f9f9f9]`} aria-labelledby="what-we-do-heading">
       <div className="home-container">
-        <FadeUp className="mx-auto text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
-              What We Do
-            </span>
-          </div>
+        <SectionIntro
+          label="What We Do"
+          headingId="what-we-do-heading"
+          title="One Partner. Multiple AI Solutions."
+          description="We help businesses solve real operational challenges by combining enterprise software, artificial intelligence, cybersecurity, and strategic consulting."
+        />
 
-          <h2
-            id="what-we-do-heading"
-            className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-5xl lg:leading-tight"
-          >
-            One Partner. Multiple <span className="text-orange-500">AI Solutions</span>.
-          </h2>
-
-          <p className="mx-auto mt-[15px] max-w-[900px] text-[25px] font-semibold leading-[34px] text-[#474747]">
-            We help businesses solve real operational challenges by combining enterprise software, artificial
-            intelligence, cybersecurity, and strategic consulting.
-          </p>
-        </FadeUp>
-
-        <div className="mt-14 grid w-full min-w-0 grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="mt-10 grid w-full min-w-0 grid-cols-1 gap-8 lg:grid-cols-3">
           {columns.map((column, columnIndex) => (
             <div key={columnIndex} className="flex flex-col gap-8">
               {column.map((service, rowIndex) => {
