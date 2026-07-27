@@ -8,18 +8,26 @@ export function SectionIntro({
   headingId,
   title,
   description,
+  tone = 'light',
 }: {
   label: string;
   headingId: string;
   title: ReactNode;
   description?: ReactNode;
+  tone?: 'light' | 'dark';
 }) {
+  const isDark = tone === 'dark';
+
   return (
     <div className="mx-auto mt-8 text-start sm:mt-10">
       <FadeUp>
-        <div className="flex items-center gap-3 pl-0 opacity-50">
+        <div className={`flex items-center gap-3 pl-0 ${isDark ? 'opacity-70' : 'opacity-50'}`}>
           <span className="h-px w-11 shrink-0 bg-[#FF7A00]" aria-hidden />
-          <span className="text-[20px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
+          <span
+            className={`text-[20px] font-semibold uppercase tracking-[0.2em] ${
+              isDark ? 'text-white/80' : 'text-[#64748B]'
+            }`}
+          >
             {label}
           </span>
         </div>
@@ -28,7 +36,9 @@ export function SectionIntro({
       <FadeUp delay={80}>
         <h2
           id={headingId}
-          className="text-start text-4xl font-extrabold tracking-tight text-[#262e36] sm:text-5xl lg:leading-tight"
+          className={`text-start text-4xl font-extrabold tracking-tight sm:text-5xl lg:leading-tight ${
+            isDark ? 'text-white' : 'text-[#262e36]'
+          }`}
         >
           {title}
         </h2>
@@ -36,7 +46,11 @@ export function SectionIntro({
 
       {description ? (
         <FadeUp delay={160}>
-          <p className="mx-auto mt-3 text-start text-[25px] font-semibold leading-[38px] text-[#64748B]">
+          <p
+            className={`mx-auto mt-3 text-start text-[25px] font-semibold leading-[38px] ${
+              isDark ? 'text-[#C9D6E4]' : 'text-[#64748B]'
+            }`}
+          >
             {description}
           </p>
         </FadeUp>
