@@ -15,33 +15,39 @@ import { SectionIntro, sectionShellClass } from './SectionIntro';
 const CAPABILITIES = [
   {
     title: 'Enterprise SaaS',
-    description: 'AI-native platforms built for scalable operations.',
+    description: 'AI-native platforms for scalable business operations.',
     icon: Boxes,
+    accent: '#FF7A00',
   },
   {
     title: 'Artificial Intelligence',
-    description: 'Agents and intelligence that drive real outcomes.',
+    description: 'Practical AI agents that improve decisions and speed.',
     icon: Brain,
+    accent: '#4EA5FF',
   },
   {
     title: 'Cybersecurity',
     description: 'GRC, risk, and security programs for enterprises.',
     icon: ShieldCheck,
+    accent: '#31D67B',
   },
   {
     title: 'Workflow Automation',
-    description: 'Low-code orchestration across business processes.',
+    description: 'Low-code orchestration across teams and processes.',
     icon: Workflow,
+    accent: '#8B5CF6',
   },
   {
     title: 'Executive Consulting',
     description: 'vCISO and vCTO guidance for strategy and delivery.',
     icon: Briefcase,
+    accent: '#FF7A00',
   },
   {
     title: 'Digital Transformation',
     description: 'Modernization that aligns technology with growth.',
     icon: Sparkles,
+    accent: '#4EA5FF',
   },
 ] as const;
 
@@ -52,97 +58,37 @@ const TRUST_POINTS = [
   'Faster Digital Transformation',
 ] as const;
 
-function EnterpriseIllustration() {
+function EnterpriseVisual() {
   return (
-    <div className="why-illustration-float relative mx-auto w-full max-w-[520px] overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_8px_30px_rgba(16,42,67,0.06)]">
-      <svg viewBox="0 0 520 520" className="h-full w-full" aria-hidden>
-        <defs>
-          <linearGradient id="why-navy" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#102A43" />
-            <stop offset="100%" stopColor="#1A3D5C" />
-          </linearGradient>
-          <linearGradient id="why-orange" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FF7A00" />
-            <stop offset="100%" stopColor="#FF9A40" />
-          </linearGradient>
-          <linearGradient id="why-blue" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4EA5FF" />
-            <stop offset="100%" stopColor="#2B7FD4" />
-          </linearGradient>
-          <linearGradient id="why-green" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#31D67B" />
-            <stop offset="100%" stopColor="#1FA85C" />
-          </linearGradient>
-          <filter id="why-soft" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#102A43" floodOpacity="0.08" />
-          </filter>
-        </defs>
+    <div className="relative mx-auto flex h-full w-full max-w-[560px] flex-col justify-center">
+      <div className=" relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F9F9F9] shadow-[0_8px_28px_rgba(16,42,67,0.06)]">
+        <img
+          src="/cta.png"
+          alt="Requanto enterprise AI platform connecting operations, security, and analytics"
+          loading="lazy"
+          className="relative z-10 h-auto w-full object-contain"
+        />
+      </div>
 
-        {/* Soft ambient */}
-        <circle cx="260" cy="250" r="170" fill="#F8FAFC" />
-        <circle cx="260" cy="250" r="120" fill="#FFF7F0" opacity="0.45" />
-
-        {/* Central AI platform */}
-        <g filter="url(#why-soft)">
-          <rect x="190" y="200" width="140" height="110" rx="16" fill="url(#why-navy)" />
-          <rect x="206" y="218" width="56" height="8" rx="3" fill="#4EA5FF" opacity="0.9" />
-          <rect x="206" y="236" width="40" height="6" rx="2" fill="white" opacity="0.25" />
-          <rect x="206" y="250" width="70" height="6" rx="2" fill="white" opacity="0.18" />
-          <circle cx="300" cy="248" r="22" fill="none" stroke="#FF7A00" strokeWidth="5" opacity="0.35" />
-          <circle
-            cx="300"
-            cy="248"
-            r="22"
-            fill="none"
-            stroke="#FF7A00"
-            strokeWidth="5"
-            strokeDasharray="90 50"
-            strokeLinecap="round"
-          />
-        </g>
-
-        {/* Cloud */}
-        <g filter="url(#why-soft)">
-          <ellipse cx="130" cy="150" rx="54" ry="24" fill="#EEF5FF" />
-          <ellipse cx="130" cy="148" rx="40" ry="16" fill="url(#why-blue)" opacity="0.35" />
-          <circle cx="130" cy="148" r="9" fill="#4EA5FF" />
-        </g>
-
-        {/* Security shield */}
-        <g filter="url(#why-soft)">
-          <path
-            d="M390 130 L430 144 L430 188 C430 214 410 230 390 240 C370 230 350 214 350 188 L350 144 Z"
-            fill="url(#why-green)"
-          />
-          <path d="M378 186 L388 196 L408 170" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" />
-        </g>
-
-        {/* Connected systems nodes */}
-        <g>
-          <circle cx="120" cy="280" r="18" fill="white" stroke="#E5E7EB" strokeWidth="2" />
-          <circle cx="120" cy="280" r="7" fill="#FF7A00" />
-          <circle cx="400" cy="290" r="18" fill="white" stroke="#E5E7EB" strokeWidth="2" />
-          <circle cx="400" cy="290" r="7" fill="#4EA5FF" />
-          <circle cx="260" cy="360" r="18" fill="white" stroke="#E5E7EB" strokeWidth="2" />
-          <circle cx="260" cy="360" r="7" fill="#31D67B" />
-
-          <path d="M138 275 C170 250 190 240 200 230" fill="none" stroke="#D1D5DB" strokeWidth="1.5" strokeDasharray="4 4" />
-          <path d="M320 240 C350 250 370 265 382 280" fill="none" stroke="#D1D5DB" strokeWidth="1.5" strokeDasharray="4 4" />
-          <path d="M260 310 C260 330 260 340 260 342" fill="none" stroke="#D1D5DB" strokeWidth="1.5" strokeDasharray="4 4" />
-        </g>
-
-        {/* Data / ops bars */}
-        <g filter="url(#why-soft)">
-          <rect x="175" y="400" width="170" height="54" rx="12" fill="white" stroke="#E5E7EB" />
-          <rect x="192" y="422" width="14" height="18" rx="2" fill="#4EA5FF" opacity="0.75" />
-          <rect x="214" y="414" width="14" height="26" rx="2" fill="#FF7A00" opacity="0.85" />
-          <rect x="236" y="418" width="14" height="22" rx="2" fill="#31D67B" opacity="0.8" />
-          <rect x="258" y="408" width="14" height="32" rx="2" fill="#102A43" opacity="0.85" />
-          <rect x="280" y="416" width="14" height="24" rx="2" fill="#8B5CF6" opacity="0.75" />
-          <rect x="310" y="418" width="20" height="6" rx="2" fill="#E5E7EB" />
-          <rect x="310" y="430" width="14" height="6" rx="2" fill="#E5E7EB" />
-        </g>
-      </svg>
+      <div className="mt-4 grid grid-cols-3 gap-3">
+        {[
+          { src: '/mysft.png', label: 'SaaS' },
+          { src: '/requanto_sheild.png', label: 'Security' },
+          { src: '/rquanto.png', label: 'Automation' },
+        ].map((item) => (
+          <div
+            key={item.label}
+            className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white"
+          >
+            <div className="relative h-16 sm:h-20">
+              <img src={item.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            </div>
+            <div className="border-t border-[#E5E7EB] px-2 py-1.5 text-center text-[11px] font-semibold text-[#64748B]">
+              {item.label}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -150,7 +96,7 @@ function EnterpriseIllustration() {
 export function WhyRequantoSection() {
   return (
     <section
-      className={`${sectionShellClass} border-b border-[#E5E7EB] bg-white`}
+      className={`${sectionShellClass} border-b border-[#E5E7EB] bg-[#f9f9f9]`}
       aria-labelledby="why-requanto-heading"
     >
       <div className="home-container">
@@ -158,51 +104,54 @@ export function WhyRequantoSection() {
           label="Why Requanto"
           headingId="why-requanto-heading"
           title={
-            <>
-              One Strategic Partner.
-             
-              Everything Enterprise Needs.
+            <> One Strategic Partner. Everything Enterprise Needs.
             </>
           }
           description="We combine enterprise software, artificial intelligence, cybersecurity, workflow automation, and executive consulting into one strategic partnership that helps organizations modernize, automate, and scale."
         />
 
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
-          {/* LEFT — capability grid */}
+        <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
+          {/* LEFT — capability cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {CAPABILITIES.map((item, i) => {
               const Icon = item.icon;
               return (
-                <FadeUp key={item.title} delay={i * 80}>
-                  <article className="group flex h-full min-h-[148px] flex-col rounded-2xl border border-[#E5E7EB] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-[#FF7A00] hover:bg-[#FFFBF7] hover:shadow-[0_10px_28px_rgba(16,42,67,0.08)] motion-reduce:transform-none">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#F1F5F9] text-[#102A43] transition-all duration-300 group-hover:rotate-[5deg] group-hover:bg-[#FFF7F0] group-hover:text-[#FF7A00] motion-reduce:transform-none">
-                      <Icon className="h-5 w-5" strokeWidth={1.6} />
-                    </span>
-                    <h3 className="mt-4 text-base font-semibold tracking-tight text-[#102A43] sm:text-[17px]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">{item.description}</p>
+                <FadeUp key={item.title} delay={i * 70}>
+                  <article className="group h-full rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 hover:shadow-[0_6px_22px_rgba(78,165,255,0.14)]">
+                    <div className="flex h-full flex-col rounded-[7px] bg-white p-4 sm:p-5">
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-gray-100 transition-all duration-300 group-hover:rotate-[3deg] group-hover:bg-orange-50 motion-reduce:transform-none">
+                          <Icon className="h-5 w-5" strokeWidth={1.6} style={{ color: item.accent }} />
+                        </span>
+                        <h3 className="min-w-0 text-base font-semibold tracking-tight text-[#262e36] sm:text-lg">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="mt-3 text-[15px] leading-relaxed text-[#64748B] sm:text-base">
+                        {item.description}
+                      </p>
+                    </div>
                   </article>
                 </FadeUp>
               );
             })}
           </div>
 
-          {/* RIGHT — illustration */}
-          <FadeUp delay={120}>
-            <EnterpriseIllustration />
+          {/* RIGHT — related enterprise image */}
+          <FadeUp delay={100}>
+            <EnterpriseVisual />
           </FadeUp>
         </div>
 
         {/* Bottom trust highlights */}
-        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-4">
+        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST_POINTS.map((label, i) => (
-            <FadeUp key={label} delay={i * 100}>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3.5">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#FFF7F0] text-[#FF7A00]">
+            <FadeUp key={label} delay={i * 80}>
+              <div className="flex items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-3.5">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#FFF7F0] text-[#FF7A00]">
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
                 </span>
-                <span className="text-sm font-semibold text-[#102A43]">{label}</span>
+                <span className="text-sm font-semibold text-[#262e36]">{label}</span>
               </div>
             </FadeUp>
           ))}

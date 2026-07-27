@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRoute } from '@/lib/router';
 import { usePrefersReducedMotion } from '@/lib/hooks';
-import { SectionIntro } from './SectionIntro';
+import { SectionIntro, sectionShellClass } from './SectionIntro';
 
 type Industry = {
   id: string;
@@ -219,7 +219,7 @@ export function InnovationLabSection() {
   const compact = INDUSTRIES.filter((i) => i.id !== activeId);
 
   return (
-    <section className="bg-white pb-10 pt-3 sm:pt-4 lg:pb-12" aria-labelledby="industry-solutions-heading">
+    <section className={`${sectionShellClass} border-b border-[#E5E7EB] bg-white`} aria-labelledby="industry-solutions-heading">
       <div className="home-container">
         <SectionHeader />
 

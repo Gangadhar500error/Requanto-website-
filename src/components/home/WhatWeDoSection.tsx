@@ -105,7 +105,7 @@ export function WhatWeDoSection() {
   ] as const;
 
   return (
-    <section className={`${sectionShellClass} bg-white`} aria-labelledby="what-we-do-heading">
+    <section className={`${sectionShellClass} border-b border-[#E5E7EB] bg-white`} aria-labelledby="what-we-do-heading">
       <div className="home-container">
         <SectionIntro
           label="What We Do"
