@@ -24,7 +24,7 @@ export default function ContactPage() {
 
   return (
     <div className="bg-white text-[#0B1633]">
-      <section className="relative overflow-hidden border-b border-[#E7ECF3] pt-24 pb-10 md:pt-28 md:pb-12">
+      <section className="relative overflow-hidden border-b border-[#E7ECF3] lg:py-12 py-5">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(82,98,125,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(82,98,125,0.018)_1px,transparent_1px)] bg-[size:72px_72px]" />
         <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#ff6900]/10 blur-3xl" />
         <div className="container-rq relative">
@@ -206,14 +206,14 @@ function ContactSidebar() {
             Direct line
           </div>
           <div className="mt-4 space-y-2.5">
-            <a href="mailto:hello@requanto.com" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 transition-colors hover:border-[#ff6900]/40 hover:bg-white/10">
+            <a href="mailto:admin@requanto.ai" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 transition-colors hover:border-[#ff6900]/40 hover:bg-white/10">
               <Mail size={16} className="text-[#ff6900]" />
-              <span className="text-sm">hello@requanto.com</span>
+              <span className="text-sm font-medium">admin@requanto.ai</span>
             </a>
-            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3">
+            <a href="tel:+16149351033" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 transition-colors hover:border-[#ff6900]/40 hover:bg-white/10">
               <Phone size={16} className="text-[#ff6900]" />
-              <span className="text-sm">+1 (enterprise sales)</span>
-            </div>
+              <span className="text-sm font-medium">+1 614 935 1033</span>
+            </a>
             <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3">
               <Globe2 size={16} className="text-[#ff6900]" />
               <span className="text-sm">Follow-the-sun global support</span>

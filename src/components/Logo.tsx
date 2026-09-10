@@ -21,7 +21,7 @@ export function Logo({ light = false, tall = false, onClick }: { light?: boolean
         }`}
       >
         <img
-          src="/requanto-logo.png"
+          src="/requanto-new-logo.png"
           alt="Requanto Technologies"
           className={`w-auto object-contain ${tall ? 'h-11 sm:h-12' : 'h-8 sm:h-9'}`}
         />

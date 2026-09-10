@@ -24,7 +24,7 @@ export function SectionIntro({
         <div className={`flex items-center gap-3 pl-0 ${isDark ? 'opacity-70' : 'opacity-50'}`}>
           <span className="h-px w-11 shrink-0 bg-[#FF7A00]" aria-hidden />
           <span
-            className={`text-[20px] font-semibold uppercase tracking-[0.2em] ${
+            className={`text-[14px] font-semibold uppercase tracking-[0.2em] ${
               isDark ? 'text-white/80' : 'text-[#64748B]'
             }`}
           >
@@ -36,7 +36,7 @@ export function SectionIntro({
       <FadeUp delay={80}>
         <h2
           id={headingId}
-          className={`text-start text-4xl font-extrabold tracking-tight sm:text-5xl lg:leading-tight ${
+          className={`text-start text-4xl font-extrabold tracking-tight lg:text-4xl lg:leading-tight ${
             isDark ? 'text-white' : 'text-[#262e36]'
           }`}
         >
@@ -47,7 +47,7 @@ export function SectionIntro({
       {description ? (
         <FadeUp delay={160}>
           <p
-            className={`mx-auto mt-3 text-start text-[25px] font-semibold leading-[38px] ${
+            className={`mx-auto mt-1 text-start text-[20px] font-semibold leading-[30px] ${
               isDark ? 'text-[#C9D6E4]' : 'text-[#64748B]'
             }`}
           >

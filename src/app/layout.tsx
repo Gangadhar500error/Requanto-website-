@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { SiteShell } from '@/components/SiteShell';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://requanto.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://requanto.ai';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/favicon.ico',
-        width: 512,
-        height: 512,
+        url: '/requanto-new-logo.png',
+        width: 1200,
+        height: 630,
         alt: 'Requanto Technologies',
       },
     ],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: 'Requanto Technologies — Enterprise AI Transformation',
     description:
       'AI-powered SaaS platforms, workflow automation, cybersecurity, and executive advisory for enterprises.',
-    images: ['/favicon.svg'],
+    images: ['/requanto-new-logo.png'],
   },
   robots: {
     index: true,
@@ -62,9 +62,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
-    shortcut: ['/favicon.svg'],
-    apple: [{ url: '/favicon.svg' }],
+    icon: [{ url: '/favicon.png' }, { url: '/favicon.ico' }],
+    shortcut: ['/favicon.png'],
+    apple: [{ url: '/favicon.png' }],
   },
 };
 
@@ -78,7 +78,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     '@type': 'Organization',
     name: 'Requanto Technologies',
     url: siteUrl,
-    logo: `${siteUrl}/favicon.svg`,
+    logo: `${siteUrl}/requanto-new-logo.png`,
+    email: 'admin@requanto.ai',
+    telephone: '+1 614 935 1033',
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+1 614 935 1033',
+        contactType: 'customer service',
+        email: 'admin@requanto.ai',
+        availableLanguage: ['English'],
+      },
+    ],
     description:
       'Requanto Technologies helps organizations modernize operations through AI-powered SaaS platforms, workflow automation, cybersecurity, and executive advisory.',
   };

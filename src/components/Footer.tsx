@@ -3,7 +3,7 @@
 import { Logo } from './Logo';
 import { useRoute } from '../lib/router';
 import { PRODUCTS, SERVICES, INDUSTRIES } from '../data/content';
-import { Share2, PlayCircle, Mail, MapPin } from 'lucide-react';
+import { Share2, PlayCircle, Mail, MapPin, Phone } from 'lucide-react';
 
 export function Footer() {
   const { navigate } = useRoute();
@@ -20,7 +20,23 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               An Enterprise AI Transformation Company helping organizations modernize operations through AI-powered platforms, workflow automation, cybersecurity, and executive advisory.
             </p>
-            <div className="mt-7 flex gap-3">
+            <div className="mt-5 space-y-2 text-sm text-white/80">
+              <a
+                href="mailto:admin@requanto.ai"
+                className="flex items-center gap-2.5 transition-colors hover:text-white"
+              >
+                <Mail size={15} className="text-[#FF6B00]" />
+                <span>admin@requanto.ai</span>
+              </a>
+              <a
+                href="tel:+16149351033"
+                className="flex items-center gap-2.5 transition-colors hover:text-white"
+              >
+                <Phone size={15} className="text-[#FF6B00]" />
+                <span>+1 614 935 1033</span>
+              </a>
+            </div>
+            <div className="mt-6 flex gap-3">
               <a
                 href="#"
                 aria-label="LinkedIn"
@@ -35,14 +51,13 @@ export function Footer() {
               >
                 <PlayCircle size={16} />
               </a>
-              <button
-                type="button"
-                onClick={() => navigate('/contact')}
-                aria-label="Email"
+              <a
+                href="mailto:admin@requanto.ai"
+                aria-label="Email admin@requanto.ai"
                 className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50 motion-reduce:transform-none"
               >
                 <Mail size={16} />
-              </button>
+              </a>
             </div>
           </div>
 
