@@ -46,12 +46,12 @@ function ProductsHero() {
           className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">Products</span>
           </div>
 
           <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            A Product Hub for <span className="text-[#FF6B00]">Enterprise AI.</span>
+            A Product Hub for <span className="text-[#0092FF]">Enterprise AI.</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
@@ -62,7 +62,7 @@ function ProductsHero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <button
               onClick={() => navigate('/contact#demo')}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#0092FF] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(0,146,255,0.28)] transition-all hover:bg-[#0081E2] sm:px-6 sm:text-base"
             >
               <Play className="h-4 w-4 shrink-0 fill-white" />
               Request a Demo
@@ -90,7 +90,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
       : 'bg-brand-50 text-brand-600';
   const borderCls =
     product.accent === 'accent'
-      ? 'border-[#FFD9BF]'
+      ? 'border-[#C2E0FF]'
       : 'border-[#DDE8FF]';
 
   return (

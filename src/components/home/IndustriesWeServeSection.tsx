@@ -37,7 +37,7 @@ const INDUSTRIES: IndustryCard[] = [
     description: 'Lifecycle operations, vendors, and resident experience.',
     icon: Building2,
     image: '/real-state.png',
-    accent: '#FF7A00',
+    accent: '#0092FF',
   },
   {
     id: 'construction',
@@ -77,7 +77,7 @@ const INDUSTRIES: IndustryCard[] = [
     description: 'Supplier intelligence and predictive procurement.',
     icon: Factory,
     image: '/manufraturing.png',
-    accent: '#FF7A00',
+    accent: '#0092FF',
   },
   {
     id: 'energy',
@@ -205,7 +205,7 @@ export function IndustriesWeServeSection() {
                   type="button"
                   data-industry-card
                   onClick={() => navigate('/industries')}
-                  className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white text-left shadow-[0_4px_18px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 sm:w-[300px] lg:w-[320px]"
+                  className="group flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white text-left shadow-[0_4px_18px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/40 sm:w-[300px] lg:w-[320px]"
                 >
                   <div className="relative h-[168px] shrink-0 overflow-hidden bg-[#F1F5F9] sm:h-[180px]">
                     <img
@@ -219,14 +219,14 @@ export function IndustriesWeServeSection() {
 
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gray-100 transition-colors duration-300 group-hover:bg-orange-50">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gray-100 transition-colors duration-300 group-hover:bg-blue-50">
                         <Icon className="h-5 w-5" strokeWidth={1.7} style={{ color: industry.accent }} />
                       </span>
                       <h3 className="min-w-0 flex-1 text-[17px] font-semibold tracking-tight text-[#262e36] sm:text-lg">
                         {industry.title}
                       </h3>
                       <ArrowRight
-                        className="btn-arrow text-[#64748B] group-hover:text-[#FF7A00]"
+                        className="btn-arrow text-[#64748B] group-hover:text-[#0092FF]"
                         aria-hidden
                       />
                     </div>

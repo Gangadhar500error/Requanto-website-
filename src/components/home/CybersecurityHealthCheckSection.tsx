@@ -16,12 +16,12 @@ import { FadeUp } from './FadeUp';
 import { SectionIntro, sectionShellClass } from './SectionIntro';
 
 const CHECKLIST = [
-  { label: 'MFA Coverage', icon: Fingerprint, accent: '#FF7A00' },
+  { label: 'MFA Coverage', icon: Fingerprint, accent: '#0092FF' },
   { label: 'Asset Inventory', icon: Network, accent: '#4EA5FF' },
   { label: 'Incident Response', icon: ShieldAlert, accent: '#31D67B' },
   { label: 'Vendor Security', icon: Users, accent: '#8B5CF6' },
   { label: 'Compliance Readiness', icon: FileText, accent: '#4EA5FF' },
-  { label: 'Access Controls', icon: ShieldCheck, accent: '#FF7A00' },
+  { label: 'Access Controls', icon: ShieldCheck, accent: '#0092FF' },
 ] as const;
 
 const RESULTS = [
@@ -51,7 +51,7 @@ export function CybersecurityHealthCheckSection() {
         <FadeUp>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#C9D6E4]">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <FileText className="h-4 w-4 text-[#FF7A00]" />
+              <FileText className="h-4 w-4 text-[#0092FF]" />
               Instant Report
             </span>
             <span className="h-3.5 w-px bg-white/20" aria-hidden />
@@ -72,7 +72,7 @@ export function CybersecurityHealthCheckSection() {
             const Icon = item.icon;
             return (
               <FadeUp key={item.label} delay={i * 50}>
-                <div className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-4 transition-colors duration-300 hover:border-[#FF7A00]/50 hover:bg-white/[0.09]">
+                <div className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-4 transition-colors duration-300 hover:border-[#0092FF]/50 hover:bg-white/[0.09]">
                   <span
                     className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white/10"
                     style={{ color: item.accent }}

@@ -81,7 +81,7 @@ const SOLUTION_AREAS = [
 
 const AREA_STYLES = [
   {
-    card: 'border border-[#DCEAE3] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
+    card: 'border border-[#C8E4D5] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
     icon: 'border-[#163F35]/30 bg-[#EEF6F2] text-[#163F35]',
     bullet: 'bg-[#163F35]',
     tag: 'bg-[#EEF6F2] text-[#163F35]',
@@ -99,10 +99,10 @@ const AREA_STYLES = [
     tag: 'bg-[#EAF5EF] text-[#2D7A5E]',
   },
   {
-    card: 'border border-[#F1E1D4] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
-    icon: 'border-[#FF6B00]/30 bg-[#FFF0E6] text-[#FF6B00]',
-    bullet: 'bg-[#FF6B00]',
-    tag: 'bg-[#FFF0E6] text-[#E55D00]',
+    card: 'border border-[#C2E0FF] bg-white shadow-[0_2px_14px_rgba(17,24,39,0.05)]',
+    icon: 'border-[#0092FF]/30 bg-[#EBF5FF] text-[#0092FF]',
+    bullet: 'bg-[#0092FF]',
+    tag: 'bg-[#EBF5FF] text-[#0081E2]',
   },
 ] as const;
 
@@ -130,10 +130,10 @@ const TRANSFORM_STEPS = [
 ] as const;
 
 const OUTCOMES = [
-  { metric: '62%', label: 'Faster service turnaround' },
-  { metric: '-48%', label: 'AML false positives' },
-  { metric: '2x', label: 'Faster audit cycles' },
-  { metric: '$3.1M', label: 'Vendor spend savings' },
+  { metric: '70%', label: 'Faster decision workflows' },
+  { metric: '3.4x', label: 'ROI in 12 months' },
+  { metric: '99.9%', label: 'Uptime & compliance posture' },
+  { metric: '50+', label: 'Pre-built agent blueprints' },
 ] as const;
 
 export default function SolutionsPage() {
@@ -163,36 +163,19 @@ function SolutionsHero() {
           className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">AI Solutions</span>
           </div>
 
           <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
             One Partner.{' '}
-            <span className="text-[#FF6B00]">Multiple AI Solutions.</span>
+            <span className="text-[#0092FF]">Multiple AI Solutions.</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             Requanto unifies enterprise SaaS platforms, low-code automation, cybersecurity and executive
             advisory into a single AI transformation engine.
           </p>
-
-          {/* <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
-            <button
-              onClick={() => navigate('/contact#consultation')}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
-            >
-              <Play className="h-4 w-4 shrink-0 fill-white" />
-              Schedule Strategy Session
-            </button>
-            <button
-              onClick={() => navigate('/products')}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 text-[15px] font-medium text-white transition-all hover:bg-white/20 sm:px-6 sm:text-base"
-            >
-              <Sparkles className="h-4 w-4 shrink-0 text-white" />
-              Explore Products
-            </button>yes
-          </div> */}
         </div>
       </div>
     </section>
@@ -221,11 +204,11 @@ function SolutionAreasSection() {
       <div className="container-rq relative z-10">
         <div className="mx-auto max-w-[720px] text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="rq-section-badge">Solution Areas</span>
           </div>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1633] md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            End-to-End <span className="text-[#FF6B00]">AI Capabilities</span>
+            End-to-End <span className="text-[#0092FF]">AI Capabilities</span>
           </h2>
           <p className="rq-card-body mx-auto mt-4 max-w-2xl">
             Four integrated pillars that power enterprise AI transformation — from platforms to security to
@@ -289,7 +272,7 @@ function SolutionArea({
 
         <button
           onClick={() => navigate(area.to)}
-          className="group mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_6px_18px_rgba(255,107,0,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#E55D00]"
+          className="group mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0092FF] px-5 text-[15px] font-medium text-white shadow-[0_6px_18px_rgba(0,146,255,0.22)] transition-all hover:-translate-y-0.5 hover:bg-[#0081E2]"
         >
           Explore
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -314,7 +297,7 @@ function SolutionVisual({
     <div className={`rounded-2xl px-5 py-5 sm:px-6 sm:py-6 ${style.card}`}>
       <div className="flex items-center justify-between border-b border-[#E7ECF3] pb-4">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#FF6B00]/70" />
+          <span className="h-2 w-2 rounded-full bg-[#0092FF]/70" />
           <span className="h-2 w-2 rounded-full bg-[#163F35]/50" />
           <span className="h-2 w-2 rounded-full bg-[#1F9E69]/70" />
         </div>
@@ -336,7 +319,7 @@ function SolutionVisual({
               <div className="rq-card-title text-sm">{s}</div>
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E7ECF3]">
                 <div
-                  className="h-full rounded-full bg-[#FF6B00] transition-all duration-700"
+                  className="h-full rounded-full bg-[#0092FF] transition-all duration-700"
                   style={{ width: `${65 + i * 10}%` }}
                 />
               </div>
@@ -348,7 +331,7 @@ function SolutionVisual({
 
       <div className="mt-4 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#163F35] to-[#1a4a3e] px-4 py-3 text-white">
         <span className="text-xs font-medium text-white/70">Automation rate</span>
-        <span className="text-sm font-bold text-[#FF6B00]">84% · AI-driven</span>
+        <span className="text-sm font-bold text-[#0092FF]">84% · AI-driven</span>
       </div>
     </div>
   );
@@ -367,11 +350,11 @@ function TransformSection() {
       <div className="container-rq relative z-10">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="rq-section-badge">How We Transform</span>
           </div>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1633] md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            A proven path from <span className="text-[#FF6B00]">pilot to enterprise AI.</span>
+            A proven path from <span className="text-[#0092FF]">pilot to enterprise AI.</span>
           </h2>
           <p className="rq-card-body mt-4 max-w-xl">
             Four phases. One outcome-driven engagement model.
@@ -410,10 +393,10 @@ function TransformStep({
         <p className="rq-card-body mt-2">{step.desc}</p>
         {index < 3 && (
           <div className="absolute right-4 top-6 hidden lg:block">
-            <ArrowRight className="h-4 w-4 text-[#FF6B00]/50" />
+            <ArrowRight className="h-4 w-4 text-[#0092FF]/50" />
           </div>
         )}
-        <div className="mt-4 h-1 w-10 rounded-full bg-[#FF6B00]" />
+        <div className="mt-4 h-1 w-10 rounded-full bg-[#0092FF]" />
       </div>
     </div>
   );
@@ -432,11 +415,11 @@ function OutcomesSection() {
       <div className="container-rq relative z-10">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="rq-section-badge">Outcome Promise</span>
           </div>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1633] md:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            Built for measurable <span className="text-[#FF6B00]">business outcomes.</span>
+            Built for measurable <span className="text-[#0092FF]">business outcomes.</span>
           </h2>
           <p className="rq-card-body mt-4 max-w-xl">
             Every engagement is measured by real enterprise metrics — not vanity activity.
@@ -483,7 +466,7 @@ function OutcomeCard({
       style={{ transitionDelay: inView ? `${index * 80}ms` : '0ms' }}
     >
       <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 text-center shadow-[0_2px_14px_rgba(17,24,39,0.05)] transition-all hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(17,24,39,0.08)]">
-        <div className="text-3xl font-extrabold tracking-tight text-[#FF6B00] md:text-4xl">{metric}</div>
+        <div className="text-3xl font-extrabold tracking-tight text-[#0092FF] md:text-4xl">{metric}</div>
         <div className="rq-card-body mt-2">{label}</div>
         <div className="mx-auto mt-4 h-1 w-8 rounded-full bg-[#163F35]/20" />
       </div>
@@ -501,7 +484,7 @@ function SolutionsCtaSection() {
     <section ref={ref} className="relative overflow-hidden pb-14 md:pb-16">
       <div className="pointer-events-none absolute inset-0 bg-white" />
       <div className="dot-bg pointer-events-none absolute inset-0 opacity-[0.15]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_85%_70%,rgba(255,107,0,0.04),transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_85%_70%,rgba(0,146,255,0.04),transparent_55%)]" />
 
       <div className="container-rq relative z-10">
         <div
@@ -515,7 +498,7 @@ function SolutionsCtaSection() {
             </div>
             <div>
               <h3 className="text-xl font-extrabold tracking-tight text-[#0B1633] sm:text-2xl">
-                Ready to transform with <span className="text-[#FF6B00]">AI?</span>
+                Ready to transform with <span className="text-[#0092FF]">AI?</span>
               </h3>
               <p className="rq-card-body mt-2">
                 Schedule a strategy session and discover which solutions fit your enterprise roadmap.
@@ -526,7 +509,7 @@ function SolutionsCtaSection() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
             <button
               onClick={() => navigate('/contact#consultation')}
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_6px_20px_rgba(255,107,0,0.24)] transition-all hover:-translate-y-0.5 hover:bg-[#E55D00]"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0092FF] px-5 text-[15px] font-medium text-white shadow-[0_6px_20px_rgba(0,146,255,0.24)] transition-all hover:-translate-y-0.5 hover:bg-[#0081E2]"
             >
               Book a Consultation
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

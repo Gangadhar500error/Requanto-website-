@@ -8,7 +8,7 @@ import { usePrefersReducedMotion } from '@/lib/hooks';
 
 const HERO_MODULE_PILLS = [
   { label: 'AI for Real Estate', border: '#31D67B' },
-  { label: 'AI for Healthcare', border: '#FF7A00' },
+  { label: 'AI for Healthcare', border: '#0092FF' },
   { label: 'AI for Manufacturing', border: '#8B5CF6' },
   { label: 'AI for Financial Services', border: '#F5C542' },
   { label: 'AI for Smart Communities', border: '#4EA5FF' },
@@ -56,7 +56,7 @@ export function HeroSection() {
               <span> Enterprises.</span>
             </h1>
 
-            <div className="mt-6 h-px w-44 bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B]" aria-hidden />
+            <div className="mt-6 h-px w-44 bg-gradient-to-r from-[#0092FF] via-[#4EA5FF] to-[#31D67B]" aria-hidden />
 
             <p className="mt-6 max-w-[650px] text-lg leading-relaxed text-[#C9D6E4] sm:text-xl lg:text-2xl lg:leading-[1.55]">
               Requanto Technologies helps organizations modernize operations through AI-powered SaaS
@@ -79,7 +79,7 @@ export function HeroSection() {
                 onClick={() => navigate('/solutions')}
                 className="btn-outline-dark h-12 px-7 focus-visible:ring-offset-[#0F2743] sm:text-base"
               >
-                <Sparkles className="h-4 w-4 shrink-0 text-[#FF7A00]" />
+                <Sparkles className="h-4 w-4 shrink-0 text-[#0092FF]" />
                 Explore AI Solutions
                 <ArrowRight className="btn-arrow" aria-hidden />
               </button>
@@ -101,7 +101,7 @@ export function HeroSection() {
               <div className="mt-3 flex gap-1.5" aria-hidden>
                 <span className="h-[3px] w-8 rounded-full bg-[#4EA5FF]" />
                 <span className="h-[3px] w-8 rounded-full bg-[#31D67B]" />
-                <span className="h-[3px] w-8 rounded-full bg-[#FF7A00]" />
+                <span className="h-[3px] w-8 rounded-full bg-[#0092FF]" />
                 <span className="h-[3px] w-8 rounded-full bg-[#8B5CF6]" />
                 <span className="h-[3px] w-8 rounded-full bg-[#F5C542]" />
               </div>

@@ -26,11 +26,11 @@ export default function ContactPage() {
     <div className="bg-white text-[#0B1633]">
       <section className="relative overflow-hidden border-b border-[#E7ECF3] lg:py-12 py-5">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(82,98,125,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(82,98,125,0.018)_1px,transparent_1px)] bg-[size:72px_72px]" />
-        <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#ff6900]/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#0092FF]/10 blur-3xl" />
         <div className="container-rq relative">
           <div ref={ref} className={`reveal max-w-3xl ${visible ? 'is-visible' : ''}`}>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E7ECF3] bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#52627D]">
-              <span className="h-2 w-2 rounded-full bg-[#ff6900]" />
+              <span className="h-2 w-2 rounded-full bg-[#0092FF]" />
               Contact
             </div>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight text-[#0B1633] md:text-5xl">
@@ -89,19 +89,19 @@ function ContactForm() {
   if (submitted) {
     return (
       <div className="flex min-h-[520px] flex-col items-center justify-center p-8 text-center sm:p-10">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-[#ff6900]/20 bg-[#FFF4EB] text-[#ff6900]">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-[#0092FF]/20 bg-[#EBF5FF] text-[#0092FF]">
           <CheckCircle2 size={28} />
         </span>
         <h3 className="mt-4 text-2xl font-semibold text-[#0B1633]">Thank you{form.name ? `, ${form.name.split(' ')[0]}` : ''}.</h3>
         <p className="mt-2 max-w-md text-[#52627D]">
-          Your <span className="font-semibold text-[#ff6900]">{INTENTS.find((i) => i.key === intent)?.title}</span> request is in. A Requanto representative will reach out within one business day.
+          Your <span className="font-semibold text-[#0092FF]">{INTENTS.find((i) => i.key === intent)?.title}</span> request is in. A Requanto representative will reach out within one business day.
         </p>
         <button
           onClick={() => {
             setSubmitted(false);
             setForm({ name: '', company: '', email: '', role: '', message: '' });
           }}
-          className="mt-6 text-sm font-medium text-[#52627D] transition-colors hover:text-[#ff6900]"
+          className="mt-6 text-sm font-medium text-[#52627D] transition-colors hover:text-[#0092FF]"
         >
           Submit another request
         </button>
@@ -128,11 +128,11 @@ function ContactForm() {
               onClick={() => setIntent(it.key)}
               className={`flex flex-col items-start gap-1.5 rounded-xl border p-3.5 text-left transition-all scroll-mt-24 shadow-[0_1px_2px_rgba(11,22,51,0.03)] ${
                 intent === it.key
-                  ? 'border-[#ff6900]/50 bg-[#FFF4EB] ring-1 ring-[#ff6900]/15'
-                  : 'border-[#E7ECF3] bg-[#FAFCFF] hover:border-[#ff6900]/30 hover:bg-[#FFF8F3]'
+                  ? 'border-[#0092FF]/50 bg-[#EBF5FF] ring-1 ring-[#0092FF]/15'
+                  : 'border-[#E7ECF3] bg-[#FAFCFF] hover:border-[#0092FF]/30 hover:bg-[#F0F8FF]'
               }`}
             >
-              <Icon className={`h-4 w-4 ${intent === it.key ? 'text-[#ff6900]' : 'text-[#52627D]'}`} />
+              <Icon className={`h-4 w-4 ${intent === it.key ? 'text-[#0092FF]' : 'text-[#52627D]'}`} />
               <span className="text-sm font-semibold text-[#0B1633]">{it.title}</span>
               <span className="text-[11px] leading-snug text-[#52627D]">{it.desc}</span>
             </button>
@@ -171,7 +171,7 @@ function ContactForm() {
           <span className="text-xs text-[#52627D]">Requanto respects your privacy. No spam, ever.</span>
           <button
             type="submit"
-            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] border border-[#ff6900] bg-[#ff6900] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(255,105,0,0.28)] transition-all hover:bg-[#e55d00]"
+            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-[10px] border border-[#0092FF] bg-[#0092FF] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(0,146,255,0.28)] transition-all hover:bg-[#0081E2]"
           >
             Submit request <ArrowRight className="h-4 w-4" />
           </button>
@@ -186,7 +186,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
     <label className="flex flex-col gap-1.5">
       <span className="text-xs font-semibold text-[#0B1633]">
         {label}
-        {required && <span className="text-[#ff6900]"> *</span>}
+        {required && <span className="text-[#0092FF]"> *</span>}
       </span>
       {children}
     </label>
@@ -202,20 +202,20 @@ function ContactSidebar() {
       <div className="space-y-5">
         <div className="rounded-2xl border border-[#0B1633]/10 bg-[#0B1633] p-5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C7D1E3]">
-            <Mail className="h-3.5 w-3.5 text-[#ff6900]" />
+            <Mail className="h-3.5 w-3.5 text-[#0092FF]" />
             Direct line
           </div>
           <div className="mt-4 space-y-2.5">
-            <a href="mailto:admin@requanto.ai" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 transition-colors hover:border-[#ff6900]/40 hover:bg-white/10">
-              <Mail size={16} className="text-[#ff6900]" />
+            <a href="mailto:admin@requanto.ai" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 transition-colors hover:border-[#0092FF]/40 hover:bg-white/10">
+              <Mail size={16} className="text-[#0092FF]" />
               <span className="text-sm font-medium">admin@requanto.ai</span>
             </a>
-            <a href="tel:+16149351033" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 transition-colors hover:border-[#ff6900]/40 hover:bg-white/10">
-              <Phone size={16} className="text-[#ff6900]" />
+            <a href="tel:+16149351033" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 transition-colors hover:border-[#0092FF]/40 hover:bg-white/10">
+              <Phone size={16} className="text-[#0092FF]" />
               <span className="text-sm font-medium">+1 614 935 1033</span>
             </a>
             <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3.5 py-3">
-              <Globe2 size={16} className="text-[#ff6900]" />
+              <Globe2 size={16} className="text-[#0092FF]" />
               <span className="text-sm">Follow-the-sun global support</span>
             </div>
           </div>
@@ -226,7 +226,7 @@ function ContactSidebar() {
           <div className="mt-4 space-y-2.5">
             {OFFICES.map((o) => (
               <div key={o.city} className="flex items-start gap-3 rounded-xl border border-[#E7ECF3] bg-[#FAFCFF] p-3.5">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-[#ff6900]" />
+                <MapPin size={16} className="mt-0.5 shrink-0 text-[#0092FF]" />
                 <div>
                   <div className="text-sm font-semibold text-[#0B1633]">{o.city}</div>
                   <div className="text-xs text-[#52627D]">{o.region}</div>
@@ -243,13 +243,13 @@ function ContactSidebar() {
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               onClick={() => navigate('/assessment')}
-              className="inline-flex h-10 items-center justify-center rounded-[10px] border border-[#E7ECF3] bg-[#FAFCFF] px-4 text-sm font-medium text-[#0B1633] transition-colors hover:border-[#ff6900]/40 hover:bg-[#FFF8F3]"
+              className="inline-flex h-10 items-center justify-center rounded-[10px] border border-[#E7ECF3] bg-[#FAFCFF] px-4 text-sm font-medium text-[#0B1633] transition-colors hover:border-[#0092FF]/40 hover:bg-[#F0F8FF]"
             >
               AI Readiness
             </button>
             <button
               onClick={() => navigate('/cyber-check')}
-              className="inline-flex h-10 items-center justify-center rounded-[10px] border border-[#E7ECF3] bg-[#FAFCFF] px-4 text-sm font-medium text-[#0B1633] transition-colors hover:border-[#ff6900]/40 hover:bg-[#FFF8F3]"
+              className="inline-flex h-10 items-center justify-center rounded-[10px] border border-[#E7ECF3] bg-[#FAFCFF] px-4 text-sm font-medium text-[#0B1633] transition-colors hover:border-[#0092FF]/40 hover:bg-[#F0F8FF]"
             >
               Cyber Health
             </button>

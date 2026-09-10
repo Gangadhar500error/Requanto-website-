@@ -92,7 +92,7 @@ function FeaturedIndustryCard({
   reduced: boolean;
 }) {
   return (
-    <div className="h-full rounded-2xl bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px">
+    <div className="h-full rounded-2xl bg-gradient-to-r from-[#0092FF] via-[#4EA5FF] to-[#31D67B] p-px">
       <article className="flex h-full flex-col overflow-hidden rounded-[15px] bg-white">
         <div className="relative h-[220px] shrink-0 overflow-hidden bg-[#102A43] sm:h-[280px] lg:h-[320px]">
           <AnimatePresence initial={false}>
@@ -134,7 +134,7 @@ function FeaturedIndustryCard({
                 <ul className="mt-3 space-y-2">
                   {industry.problems.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm leading-snug text-[#102A43] sm:text-base">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" aria-hidden />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" aria-hidden />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -158,7 +158,7 @@ function FeaturedIndustryCard({
               <button
                 type="button"
                 onClick={() => onNavigate(industry.to)}
-                className="btn-ghost group text-base font-semibold text-[#FF7A00] hover:gap-3 hover:text-[#E56E00]"
+                className="btn-ghost group text-base font-semibold text-[#0092FF] hover:gap-3 hover:text-[#0081E2]"
               >
                 Learn More
                 <ArrowRight className="btn-arrow" aria-hidden />
@@ -179,14 +179,14 @@ function IndustryCard({
   onSelect: () => void;
 }) {
   return (
-    <div className="rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-all duration-300 hover:shadow-[0_4px_20px_rgba(78,165,255,0.14)]">
+    <div className="rounded-xl bg-gradient-to-r from-[#0092FF] via-[#4EA5FF] to-[#31D67B] p-px transition-all duration-300 hover:shadow-[0_4px_20px_rgba(78,165,255,0.14)]">
       <button
         type="button"
         onMouseEnter={onSelect}
         onFocus={onSelect}
         onClick={onSelect}
         aria-label={`View ${industry.title}`}
-        className="group flex h-[100px] w-full overflow-hidden rounded-[11px] bg-white text-left transition-colors duration-300 hover:bg-[#FFF7F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-inset sm:h-[110px] lg:h-[120px]"
+        className="group flex h-[100px] w-full overflow-hidden rounded-[11px] bg-white text-left transition-colors duration-300 hover:bg-[#F0F8FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/40 focus-visible:ring-inset sm:h-[110px] lg:h-[120px]"
       >
         <div className="relative w-[36%] shrink-0 overflow-hidden sm:w-[34%]">
           <img
@@ -201,7 +201,7 @@ function IndustryCard({
         <div className="flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-3">
           <span className="truncate text-sm font-semibold text-[#102A43] sm:text-[15px]">{industry.shortTitle}</span>
           <ArrowRight
-            className="btn-arrow text-[#64748B] group-hover:text-[#FF7A00]"
+            className="btn-arrow text-[#64748B] group-hover:text-[#0092FF]"
             aria-hidden
           />
         </div>

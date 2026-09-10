@@ -94,12 +94,12 @@ function AgentsPanel({
                   onSelect(i);
                   onNavigate('/agents');
                 }}
-                className={`group relative flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50 focus-visible:ring-inset sm:px-6 ${
+                className={`group relative flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/50 focus-visible:ring-inset sm:px-6 ${
                   isActive ? 'bg-white/10' : 'hover:bg-white/5'
                 }`}
               >
                 <span
-                  className={`absolute left-0 top-0 h-full w-0.5 bg-[#FF7A00] transition-opacity duration-300 ${
+                  className={`absolute left-0 top-0 h-full w-0.5 bg-[#0092FF] transition-opacity duration-300 ${
                     isActive ? 'opacity-100' : 'opacity-0'
                   }`}
                   aria-hidden
@@ -108,7 +108,7 @@ function AgentsPanel({
                   {name}
                 </span>
                 <ChevronRight
-                  className={`h-4 w-4 shrink-0 text-[#FF7A00] transition-transform duration-200 ${
+                  className={`h-4 w-4 shrink-0 text-[#0092FF] transition-transform duration-200 ${
                     isActive ? 'translate-x-0.5' : 'group-hover:translate-x-1'
                   }`}
                   strokeWidth={2}
@@ -142,7 +142,7 @@ function PlatformCard({
     <button
       type="button"
       onClick={() => onNavigate(to)}
-      className="group flex h-full min-h-[140px] w-full overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF7A00]/40 hover:shadow-[0_12px_28px_rgba(16,42,67,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 motion-reduce:transform-none"
+      className="group flex h-full min-h-[140px] w-full overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0092FF]/40 hover:shadow-[0_12px_28px_rgba(16,42,67,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/40 motion-reduce:transform-none"
     >
       <div className="relative w-[42%] shrink-0 overflow-hidden bg-[#F0F0F0] sm:w-[44%]">
         <span className="absolute left-2.5 top-2.5 z-10 grid h-7 w-7 place-items-center bg-[#102A43] text-[11px] font-bold text-white">

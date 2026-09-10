@@ -51,8 +51,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <>
       {loading && (
         <div className="pointer-events-none fixed inset-x-0 top-0 z-[120]">
-          <div className="h-1 w-full bg-[#FF6B00]/20">
-            <div className="nav-loader-bar h-full w-1/3 bg-[#FF6B00]" />
+          <div className="h-1 w-full bg-[#0092FF]/20">
+            <div className="nav-loader-bar h-full w-1/3 bg-[#0092FF]" />
           </div>
         </div>
       )}

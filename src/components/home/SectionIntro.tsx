@@ -22,7 +22,7 @@ export function SectionIntro({
     <div className="mx-auto mt-8 text-start sm:mt-10">
       <FadeUp>
         <div className={`flex items-center gap-3 pl-0 ${isDark ? 'opacity-70' : 'opacity-50'}`}>
-          <span className="h-px w-11 shrink-0 bg-[#FF7A00]" aria-hidden />
+          <span className="h-px w-11 shrink-0 bg-[#0092FF]" aria-hidden />
           <span
             className={`text-[14px] font-semibold uppercase tracking-[0.2em] ${
               isDark ? 'text-white/80' : 'text-[#64748B]'

@@ -36,8 +36,8 @@ export function PageHero({
         <>
           <div className="absolute inset-0 hero-checks-bg opacity-20" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_15%_15%,rgba(255,255,255,0.08),transparent_60%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_90%_80%,rgba(255,107,0,0.14),transparent_60%)]" />
-          <div className="absolute -right-24 top-24 h-80 w-80 rounded-full bg-[#FF6B00]/15 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_90%_80%,rgba(0,146,255,0.14),transparent_60%)]" />
+          <div className="absolute -right-24 top-24 h-80 w-80 rounded-full bg-[#0092FF]/15 blur-3xl" />
         </>
       )}
       <div className="container-rq relative">
@@ -48,7 +48,7 @@ export function PageHero({
           </span>
           <h1 className={`mt-5 text-display-xl text-balance ${useForestHero ? 'text-white' : 'text-[#0B1633]'}`}>
             {title}{' '}
-            {highlight && <span className="text-[#FF6B00]">{highlight}</span>}
+            {highlight && <span className="text-[#0092FF]">{highlight}</span>}
           </h1>
           {description && (
             <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-balance ${useForestHero ? 'text-white/80' : 'text-ink-600'}`}>

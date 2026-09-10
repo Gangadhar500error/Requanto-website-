@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-[#1a4a3e] via-[#163F35] to-[#0f2d26] text-white/80">
       <div className="absolute inset-0 dot-bg opacity-[0.06]" />
-      <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-[#FF6B00]/12 blur-3xl" />
+      <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-[#0092FF]/12 blur-3xl" />
       <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[#3DD68C]/8 blur-3xl" />
 
       <div className="container-rq relative py-16 sm:py-[4.25rem]">
@@ -25,14 +25,14 @@ export function Footer() {
                 href="mailto:admin@requanto.ai"
                 className="flex items-center gap-2.5 transition-colors hover:text-white"
               >
-                <Mail size={15} className="text-[#FF6B00]" />
+                <Mail size={15} className="text-[#0092FF]" />
                 <span>admin@requanto.ai</span>
               </a>
               <a
                 href="tel:+16149351033"
                 className="flex items-center gap-2.5 transition-colors hover:text-white"
               >
-                <Phone size={15} className="text-[#FF6B00]" />
+                <Phone size={15} className="text-[#0092FF]" />
                 <span>+1 614 935 1033</span>
               </a>
             </div>
@@ -40,21 +40,21 @@ export function Footer() {
               <a
                 href="#"
                 aria-label="LinkedIn"
-                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50 motion-reduce:transform-none"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/50 motion-reduce:transform-none"
               >
                 <Share2 size={16} />
               </a>
               <a
                 href="#"
                 aria-label="YouTube"
-                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50 motion-reduce:transform-none"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/50 motion-reduce:transform-none"
               >
                 <PlayCircle size={16} />
               </a>
               <a
                 href="mailto:admin@requanto.ai"
                 aria-label="Email admin@requanto.ai"
-                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50 motion-reduce:transform-none"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-white/75 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/50 motion-reduce:transform-none"
               >
                 <Mail size={16} />
               </a>
@@ -82,7 +82,7 @@ export function Footer() {
 
         <div className="mt-14 grid gap-4 border-t border-white/15 pt-8 sm:grid-cols-3">
           <div className="flex items-start gap-2 text-sm text-white/60">
-            <MapPin size={15} className="mt-0.5 text-[#FF6B00]" />
+            <MapPin size={15} className="mt-0.5 text-[#0092FF]" />
             <span>Global delivery · North America · EMEA · APAC</span>
           </div>
           <div className="text-center text-xs text-white/50">© {new Date().getFullYear()} Requanto Technologies. All rights reserved.</div>

@@ -49,7 +49,7 @@ export default function AboutPage() {
               return (
                 <div key={w.title} ref={ref} className={`reveal reveal-delay-${i + 1} ${visible ? 'is-visible' : ''}`}>
                   <div className="h-full rounded-2xl border border-[#DCEAE3] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#163F35] text-[#FF6B00]">
+                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#163F35] text-[#0092FF]">
                       <Icon size={22} />
                     </span>
                     <h3 className="mt-4 text-base font-bold text-[#0B1633]">{w.title}</h3>
@@ -75,7 +75,7 @@ export default function AboutPage() {
               const Icon = v.icon;
               return (
                 <div key={v.title} ref={ref} className={`reveal reveal-delay-${i + 1} ${visible ? 'is-visible' : ''}`}>
-                  <div className="h-full rounded-2xl border border-[#F1E1D4] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
+                  <div className="h-full rounded-2xl border border-[#C2E0FF] bg-white p-6 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
                     <span className="grid h-11 w-11 place-items-center rounded-xl border border-[#163F35]/20 bg-[#EEF6F2] text-[#163F35]">
                       <Icon size={20} />
                     </span>
@@ -104,7 +104,7 @@ export default function AboutPage() {
               return (
                 <div key={p.name} ref={ref} className={`reveal reveal-delay-${(i % 3) + 1} ${visible ? 'is-visible' : ''}`}>
                   <div className="flex items-start gap-4 rounded-2xl border border-[#DCEAE3] bg-white p-5 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#163F35] text-lg font-bold text-[#FF6B00]">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#163F35] text-lg font-bold text-[#0092FF]">
                       {initials}
                     </span>
                     <div>
@@ -197,11 +197,11 @@ function AboutHero() {
           className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">About Requanto</span>
           </div>
           <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            An Enterprise AI <span className="text-[#FF6B00]">Transformation Company.</span>
+            An Enterprise AI <span className="text-[#0092FF]">Transformation Company.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             Requanto helps organizations modernize operations through AI-powered platforms, workflow automation,
@@ -210,7 +210,7 @@ function AboutHero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <button
               onClick={() => navigate('/contact#consultation')}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#0092FF] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(0,146,255,0.28)] transition-all hover:bg-[#0081E2] sm:px-6 sm:text-base"
             >
               <Play className="h-4 w-4 shrink-0 fill-white" />
               Schedule Strategy Session
@@ -235,7 +235,7 @@ function MissionVision({ icon: Icon, tag, text }: { icon: any; tag: string; text
     <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''}`}>
       <div className="h-full rounded-2xl border border-[#DCEAE3] bg-white p-8 shadow-[0_2px_12px_rgba(17,24,39,0.06)]">
         <div className="flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#163F35] text-[#FF6B00]">
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#163F35] text-[#0092FF]">
             <Icon size={22} />
           </span>
           <span className="rounded-full bg-[#EEF6F2] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#163F35]">{tag}</span>

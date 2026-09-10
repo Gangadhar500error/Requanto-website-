@@ -49,12 +49,12 @@ export function FloatingAssistant() {
         id="raq-fab"
         type="button"
         onClick={() => setOpen(true)}
-        className="group fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-lg border border-white/20 bg-[#102A43]/90 px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(16,42,67,0.28)] backdrop-blur-md transition-all duration-300 hover:bg-[#143452] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50 motion-reduce:transform-none"
+        className="group fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-lg border border-white/20 bg-[#102A43]/90 px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(16,42,67,0.28)] backdrop-blur-md transition-all duration-300 hover:bg-[#143452] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/50 motion-reduce:transform-none"
         aria-label="Need Help? Open Requanto AI Assistant"
       >
         <span className="relative grid h-6 w-6 place-items-center">
-          <span className="absolute inset-0 rounded-full bg-[#FF7A00]/30 animate-ping" />
-          <Sparkles size={18} className="relative text-[#FF7A00]" />
+          <span className="absolute inset-0 rounded-full bg-[#0092FF]/30 animate-ping" />
+          <Sparkles size={18} className="relative text-[#0092FF]" />
         </span>
         <span className="hidden sm:inline">Need Help?</span>
       </button>
@@ -100,7 +100,7 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15">
-              <Sparkles size={18} className="text-[#FF7A00]" />
+              <Sparkles size={18} className="text-[#0092FF]" />
             </span>
             <div>
               <div className="text-sm font-semibold">Requanto AI Assistant</div>
@@ -113,7 +113,7 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="grid h-8 w-8 place-items-center rounded-lg text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/50"
+            className="grid h-8 w-8 place-items-center rounded-lg text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/50"
             aria-label="Close assistant"
           >
             <X size={16} />
@@ -123,7 +123,7 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
 
       <div className="max-h-[60vh] overflow-y-auto p-4">
         <div className="flex gap-2">
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#FFF7F0] text-[#FF7A00]">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#EBF5FF] text-[#0092FF]">
             <Sparkles size={14} />
           </span>
           <div className="rounded-2xl rounded-tl-sm border border-[#E5E7EB] bg-[#F9F9F9] px-3.5 py-2.5 text-sm text-[#102A43]">
@@ -132,7 +132,7 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
             <ul className="mt-2 space-y-1.5">
               {HELP_ITEMS.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[#102A43]">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -150,24 +150,24 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
                 key={q.label}
                 type="button"
                 onClick={() => go(q.to)}
-                className="group flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white/80 px-3.5 py-2.5 text-left text-sm font-medium text-[#102A43] transition-all duration-300 hover:border-[#FF7A00]/45 hover:bg-[#FFF7F0] hover:text-[#FF7A00]"
+                className="group flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white/80 px-3.5 py-2.5 text-left text-sm font-medium text-[#102A43] transition-all duration-300 hover:border-[#0092FF]/45 hover:bg-[#F0F8FF] hover:text-[#0092FF]"
               >
                 <span className="flex items-center gap-2.5">
-                  {q.label.includes('platform') && <Boxes size={15} className="text-[#FF7A00]" />}
-                  {q.label.includes('AI solutions') && <Sparkles size={15} className="text-[#FF7A00]" />}
-                  {q.label.includes('vCTO') && <Brain size={15} className="text-[#FF7A00]" />}
-                  {q.label.includes('maturity') && <ShieldCheck size={15} className="text-[#FF7A00]" />}
-                  {q.label.includes('consultation') && <CalendarClock size={15} className="text-[#FF7A00]" />}
+                  {q.label.includes('platform') && <Boxes size={15} className="text-[#0092FF]" />}
+                  {q.label.includes('AI solutions') && <Sparkles size={15} className="text-[#0092FF]" />}
+                  {q.label.includes('vCTO') && <Brain size={15} className="text-[#0092FF]" />}
+                  {q.label.includes('maturity') && <ShieldCheck size={15} className="text-[#0092FF]" />}
+                  {q.label.includes('consultation') && <CalendarClock size={15} className="text-[#0092FF]" />}
                   {!q.label.includes('platform') &&
                     !q.label.includes('AI solutions') &&
                     !q.label.includes('vCTO') &&
                     !q.label.includes('maturity') &&
                     !q.label.includes('consultation') && (
-                      <MessageSquare size={15} className="text-[#FF7A00]" />
+                      <MessageSquare size={15} className="text-[#0092FF]" />
                     )}
                   {q.label}
                 </span>
-                <ArrowRight className="btn-arrow text-[#64748B] group-hover:text-[#FF7A00]" size={14} />
+                <ArrowRight className="btn-arrow text-[#64748B] group-hover:text-[#0092FF]" size={14} />
               </button>
             ))}
           </div>
@@ -186,11 +186,11 @@ function AssistantPanel({ onClose }: { onClose: () => void }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about AI platforms…"
-            className="flex-1 rounded-lg border border-[#E5E7EB] bg-white/80 px-4 py-2.5 text-sm text-[#102A43] placeholder:text-[#94A3B8] focus:border-[#FF7A00] focus:outline-none focus:ring-2 focus:ring-[#FF7A00]/20"
+            className="flex-1 rounded-lg border border-[#E5E7EB] bg-white/80 px-4 py-2.5 text-sm text-[#102A43] placeholder:text-[#94A3B8] focus:border-[#0092FF] focus:outline-none focus:ring-2 focus:ring-[#0092FF]/20"
           />
           <button
             type="submit"
-            className="grid h-10 w-10 place-items-center rounded-lg bg-[#FF7A00] text-white transition-colors duration-300 hover:bg-[#E56E00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40"
+            className="grid h-10 w-10 place-items-center rounded-lg bg-[#0092FF] text-white transition-colors duration-300 hover:bg-[#0081E2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/40"
             aria-label="Send"
           >
             <Send size={16} />

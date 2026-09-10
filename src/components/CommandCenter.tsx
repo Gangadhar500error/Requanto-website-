@@ -73,8 +73,8 @@ export function CommandCenter() {
         })}
         <defs>
           <linearGradient id="linkGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFE600" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#FFE600" stopOpacity="0.15" />
+            <stop offset="0%" stopColor="#0092FF" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#0092FF" stopOpacity="0.15" />
           </linearGradient>
         </defs>
       </svg>

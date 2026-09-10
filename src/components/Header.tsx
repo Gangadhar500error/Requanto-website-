@@ -78,19 +78,19 @@ export function Header() {
                   onClick={() => go(item.to)}
                   className={`group relative flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-medium transition-all ${
                     isActive(item.to)
-                      ? 'font-semibold text-[#ff6900]'
-                      : 'text-[#0B1633] hover:bg-[#ff6900]/8 hover:text-[#ff6900]'
+                      ? 'font-semibold text-[#0092FF]'
+                      : 'text-[#0B1633] hover:bg-[#0092FF]/8 hover:text-[#0092FF]'
                   }`}
                 >
                   {item.label}
                   {item.dropdown && (
                     <ChevronDown
                       size={16}
-                      className={`transition-all ${openMenu === item.label ? 'rotate-180 text-[#ff6900]' : 'text-[#0B1633]/70 group-hover:text-[#ff6900]'}`}
+                      className={`transition-all ${openMenu === item.label ? 'rotate-180 text-[#0092FF]' : 'text-[#0B1633]/70 group-hover:text-[#0092FF]'}`}
                     />
                   )}
                   <span
-                    className={`pointer-events-none absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[#ff6900] transition-opacity ${
+                    className={`pointer-events-none absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[#0092FF] transition-opacity ${
                       isActive(item.to) ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                     }`}
                   />
@@ -144,12 +144,12 @@ function NavDropdown({
             onClick={() => onNavigate(child.to)}
             className={`flex w-full items-center justify-between gap-6 rounded-lg px-3 py-2 text-left text-[13px] transition-colors ${
               isActive(child.to)
-                ? 'bg-[#FFF4EB] font-semibold text-[#0B1633]'
-                : 'text-[#4E6180] hover:bg-[#FFF8F3] hover:text-[#0B1633]'
+                ? 'bg-[#EBF5FF] font-semibold text-[#0092FF]'
+                : 'text-[#4E6180] hover:bg-[#F0F8FF] hover:text-[#0092FF]'
             }`}
           >
             {child.label}
-            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#ff6900]" />
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#0092FF]" />
           </button>
         ))}
       </div>
@@ -177,11 +177,11 @@ function MobileMenu({
                   <button
                     onClick={() => setExpanded(expanded === item.label ? null : item.label)}
                     className={`flex w-full items-center justify-between border-b border-[#E7ECF3] py-4 text-left text-base font-medium transition-colors ${
-                      isActive(item.to) ? 'font-semibold text-[#ff6900]' : 'text-[#0B1633] hover:text-[#ff6900]'
+                      isActive(item.to) ? 'font-semibold text-[#0092FF]' : 'text-[#0B1633] hover:text-[#0092FF]'
                     }`}
                   >
                     {item.label}
-                    <ChevronDown size={18} className={`transition-transform ${expanded === item.label ? 'rotate-180 text-[#ff6900]' : 'text-[#0B1633]/70'}`} />
+                    <ChevronDown size={18} className={`transition-transform ${expanded === item.label ? 'rotate-180 text-[#0092FF]' : 'text-[#0B1633]/70'}`} />
                   </button>
                   {expanded === item.label && (
                     <div className="my-2 rounded-xl border border-[#E7ECF3] bg-white/75 p-3">
@@ -190,7 +190,7 @@ function MobileMenu({
                           key={child.to}
                           onClick={() => onNavigate(child.to)}
                           className={`block w-full rounded-lg px-2 py-2 text-left text-sm ${
-                            isActive(child.to) ? 'bg-[#FFF9DD] font-semibold text-[#0B1633]' : 'text-[#4E6180]'
+                            isActive(child.to) ? 'bg-[#EBF5FF] font-semibold text-[#0092FF]' : 'text-[#4E6180]'
                           }`}
                         >
                           {child.label}
@@ -203,7 +203,7 @@ function MobileMenu({
                 <button
                   onClick={() => onNavigate(item.to)}
                   className={`block w-full border-b border-[#E7ECF3] py-4 text-left text-base font-medium transition-colors ${
-                    isActive(item.to) ? 'font-semibold text-[#ff6900]' : 'text-[#0B1633] hover:text-[#ff6900]'
+                    isActive(item.to) ? 'font-semibold text-[#0092FF]' : 'text-[#0B1633] hover:text-[#0092FF]'
                   }`}
                 >
                   {item.label}

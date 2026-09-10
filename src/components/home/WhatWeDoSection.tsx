@@ -129,7 +129,7 @@ export function WhatWeDoSection() {
                 return (
                   <FadeUp key={service.id} delay={(columnIndex + rowIndex) * 80}>
                     <div
-                      className={`group relative rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 ${
+                      className={`group relative rounded-lg bg-gradient-to-r from-[#0092FF] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 ${
                         isOpen
                           ? 'shadow-[0_8px_28px_rgba(0,0,0,0.28)]'
                           : 'hover:shadow-[0_6px_22px_rgba(0,0,0,0.22)]'
@@ -139,15 +139,15 @@ export function WhatWeDoSection() {
                         <button
                           type="button"
                           onClick={() => setOpenId(isOpen ? null : service.id)}
-                          className="relative flex min-h-[80px] w-full items-center gap-4 px-4 py-6 pr-10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-inset"
+                          className="relative flex min-h-[80px] w-full items-center gap-4 px-4 py-6 pr-10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/40 focus-visible:ring-inset"
                           aria-expanded={isOpen}
                           aria-controls={panelId}
                         >
                           <span
                             className={`grid h-12 w-12 shrink-0 place-items-center rounded-md transition-all duration-300 motion-reduce:transform-none ${
                               isOpen
-                                ? 'bg-orange-50 text-[#FF7A00]'
-                                : 'bg-gray-100 text-[#262e36] group-hover:rotate-[3deg] group-hover:bg-orange-50 group-hover:text-[#FF7A00]'
+                                ? 'bg-blue-50 text-[#0092FF]'
+                                : 'bg-gray-100 text-[#262e36] group-hover:rotate-[3deg] group-hover:bg-blue-50 group-hover:text-[#0092FF]'
                             }`}
                           >
                             <Icon className="h-7 w-7" strokeWidth={1.5} />
@@ -159,7 +159,7 @@ export function WhatWeDoSection() {
 
                           <span
                             className={`absolute right-5 top-5 grid h-7 w-7 place-items-center text-[#64748B] transition-all duration-300 ${
-                              isOpen ? 'rotate-45 text-[#FF7A00]' : 'group-hover:text-[#FF7A00]'
+                              isOpen ? 'rotate-45 text-[#0092FF]' : 'group-hover:text-[#0092FF]'
                             }`}
                             aria-hidden
                           >
@@ -190,7 +190,7 @@ export function WhatWeDoSection() {
                                       key={bullet}
                                       className="flex items-start gap-2.5 text-base leading-snug text-[#64748B] sm:text-lg"
                                     >
-                                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
+                                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
                                       <span>{bullet}</span>
                                     </li>
                                   ))}

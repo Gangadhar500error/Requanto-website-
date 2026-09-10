@@ -91,11 +91,11 @@ function ResourcesHero() {
           className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">Resources</span>
           </div>
           <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            Insights, Playbooks and <span className="text-[#FF6B00]">Field Research.</span>
+            Insights, Playbooks and <span className="text-[#0092FF]">Field Research.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             Blogs, guides, whitepapers, industry reports, videos, webinars, case studies and research grounded
@@ -104,7 +104,7 @@ function ResourcesHero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <button
               onClick={() => navigate('/contact#expert')}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#0092FF] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(0,146,255,0.28)] transition-all hover:bg-[#0081E2] sm:px-6 sm:text-base"
             >
               <Play className="h-4 w-4 shrink-0 fill-white" />
               Talk to an Expert
@@ -126,7 +126,7 @@ function ResourcesHero() {
 function ResourceCard({ resource, index, onAction }: { resource: typeof RESOURCES[number]; index: number; onAction: () => void }) {
   const { ref, visible } = useReveal();
   const Icon = resource.icon;
-  const borderCls = index % 2 === 0 ? 'border-[#DCEAE3]' : 'border-[#F1E1D4]';
+  const borderCls = index % 2 === 0 ? 'border-[#DCEAE3]' : 'border-[#C2E0FF]';
   return (
     <div ref={ref} className={`reveal reveal-delay-${(index % 3) + 1} ${visible ? 'is-visible' : ''}`}>
       <button
@@ -157,7 +157,7 @@ function ResourceCard({ resource, index, onAction }: { resource: typeof RESOURCE
 function CaseStudyCard({ cs, index, onAction }: { cs: typeof CASE_STUDIES[number]; index: number; onAction: () => void }) {
   const { ref, visible } = useReveal();
   const Icon = cs.icon;
-  const borderCls = index % 2 === 0 ? 'border-[#DCEAE3]' : 'border-[#F1E1D4]';
+  const borderCls = index % 2 === 0 ? 'border-[#DCEAE3]' : 'border-[#C2E0FF]';
   return (
     <div ref={ref} className={`reveal reveal-delay-${(index % 3) + 1} ${visible ? 'is-visible' : ''}`}>
       <button
@@ -165,7 +165,7 @@ function CaseStudyCard({ cs, index, onAction }: { cs: typeof CASE_STUDIES[number
         className={`flex h-full w-full flex-col items-start rounded-2xl border bg-white p-5 text-left shadow-[0_2px_12px_rgba(17,24,39,0.06)] ${borderCls}`}
       >
         <div className="flex w-full items-center justify-between">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#163F35] text-[#FF6B00]">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#163F35] text-[#0092FF]">
             <Icon size={20} />
           </span>
           <span className="rounded-full bg-[#EEF6F2] px-2.5 py-1 text-[10px] font-semibold text-[#163F35]">{cs.industry}</span>

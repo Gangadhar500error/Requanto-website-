@@ -9,7 +9,7 @@ type Metric =
   | { id: string; kind: 'text'; value: string; label: string; color: string };
 
 const METRICS: Metric[] = [
-  { id: 'workflows', kind: 'count', target: 100, suffix: '+', label: 'Enterprise Workflows', color: '#FF7A00' },
+  { id: 'workflows', kind: 'count', target: 100, suffix: '+', label: 'Enterprise Workflows', color: '#0092FF' },
   { id: 'usecases', kind: 'count', target: 50, suffix: '+', label: 'AI Use Cases', color: '#4EA5FF' },
   { id: 'industries', kind: 'text', value: 'Multiple', label: 'Industry Solutions', color: '#31D67B' },
   { id: 'delivery', kind: 'text', value: 'Global', label: 'Delivery Model', color: '#8B5CF6' },
@@ -47,7 +47,7 @@ function MetricCard({ metric, delay }: { metric: Metric; delay: number }) {
     <FadeUp key={metric.id} delay={delay}>
       <div
         ref={ref}
-        className="group flex h-full flex-col items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] px-3 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#FF7A00]/35 hover:shadow-[0_8px_24px_rgba(16,42,67,0.06)] motion-reduce:transform-none"
+        className="group flex h-full flex-col items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F9F9F9] px-3 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#0092FF]/35 hover:shadow-[0_8px_24px_rgba(16,42,67,0.06)] motion-reduce:transform-none"
       >
         <div
           className="text-2xl font-extrabold tracking-tight sm:text-3xl"

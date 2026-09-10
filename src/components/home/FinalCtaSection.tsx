@@ -28,22 +28,22 @@ function FinalCtaBackground() {
       <div className="dot-bg pointer-events-none absolute inset-0 opacity-[0.18]" />
       <div className="hero-mesh pointer-events-none absolute inset-0 opacity-15" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_20%_30%,rgba(22,63,53,0.04),transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_85%_70%,rgba(255,107,0,0.05),transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_85%_70%,rgba(0,146,255,0.05),transparent_55%)]" />
       {particles.map((p, i) => (
         <span
           key={i}
-          className="cta-particle-drift pointer-events-none absolute h-1 w-1 rounded-full bg-[#FF6B00]/45"
+          className="cta-particle-drift pointer-events-none absolute h-1 w-1 rounded-full bg-[#0092FF]/45"
           style={{ left: p.left, top: p.top, animationDelay: p.delay }}
           aria-hidden
         />
       ))}
       <svg className="pointer-events-none absolute left-[5%] top-[15%] h-40 w-56 opacity-25" viewBox="0 0 220 140" fill="none" aria-hidden>
-        <path d="M0 100 C60 40 140 30 220 70" stroke="#FF6B00" strokeWidth="1" strokeOpacity="0.4" />
-        <path d="M0 115 C80 65 150 55 220 90" stroke="#FF6B00" strokeWidth="0.7" strokeOpacity="0.25" strokeDasharray="4 6" />
+        <path d="M0 100 C60 40 140 30 220 70" stroke="#0092FF" strokeWidth="1" strokeOpacity="0.4" />
+        <path d="M0 115 C80 65 150 55 220 90" stroke="#0092FF" strokeWidth="0.7" strokeOpacity="0.25" strokeDasharray="4 6" />
       </svg>
       <svg className="pointer-events-none absolute bottom-[10%] right-[4%] h-40 w-56 opacity-25" viewBox="0 0 220 140" fill="none" aria-hidden>
-        <path d="M220 100 C160 40 80 30 0 70" stroke="#FF6B00" strokeWidth="1" strokeOpacity="0.4" />
-        <path d="M220 115 C140 65 70 55 0 90" stroke="#FF6B00" strokeWidth="0.7" strokeOpacity="0.25" strokeDasharray="4 6" />
+        <path d="M220 100 C160 40 80 30 0 70" stroke="#0092FF" strokeWidth="1" strokeOpacity="0.4" />
+        <path d="M220 115 C140 65 70 55 0 90" stroke="#0092FF" strokeWidth="0.7" strokeOpacity="0.25" strokeDasharray="4 6" />
       </svg>
     </>
   );
@@ -53,7 +53,7 @@ function FinalCtaIllustration() {
   return (
     <div className="relative flex h-full min-h-[280px] w-full items-center justify-center sm:min-h-[320px] lg:min-h-[380px]">
       <div
-        className="pointer-events-none absolute h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.12),transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute h-[70%] w-[70%] rounded-full bg-[radial-gradient(circle,rgba(0,146,255,0.12),transparent_70%)] blur-2xl"
         aria-hidden
       />
       <img
@@ -113,7 +113,7 @@ export function FinalCtaSection() {
               className={`flex flex-col justify-center transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-100'}`}
             >
               <div className="flex items-center gap-3 opacity-50">
-                <span className="h-px w-11 shrink-0 bg-[#FF7A00]" aria-hidden />
+                <span className="h-px w-11 shrink-0 bg-[#0092FF]" aria-hidden />
                 <span className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
                   Get Started
                 </span>

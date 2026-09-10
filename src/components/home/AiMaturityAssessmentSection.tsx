@@ -43,7 +43,7 @@ function AssessmentVisual() {
           <div className="rounded-xl border border-white/25 bg-white px-4 py-3 text-center shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
             <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">Score</div>
             <div className="mt-0.5 text-2xl font-extrabold tracking-tight text-[#102A43]">78</div>
-            <div className="text-[12px] font-medium text-[#FF7A00]">Growing</div>
+            <div className="text-[12px] font-medium text-[#0092FF]">Growing</div>
           </div>
         </div>
       </div>
@@ -73,7 +73,7 @@ export function AiMaturityAssessmentSection() {
           </FadeUp>
 
           <FadeUp delay={100}>
-            <div className="flex h-full flex-col rounded-xl bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px">
+            <div className="flex h-full flex-col rounded-xl bg-gradient-to-r from-[#0092FF] via-[#4EA5FF] to-[#31D67B] p-px">
               <div className="flex h-full flex-col rounded-[11px] bg-white p-5 sm:p-6">
                 <h3 className="text-lg font-bold tracking-tight text-[#262e36]">What You&apos;ll Assess</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#64748B]">
@@ -86,7 +86,7 @@ export function AiMaturityAssessmentSection() {
                       key={item}
                       className="flex items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#F9F9F9] px-3 py-2.5 text-sm font-medium text-[#262e36]"
                     >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#FFF7F0] text-[#FF7A00]">
+                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#EBF5FF] text-[#0092FF]">
                         <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                       </span>
                       {item}
@@ -96,7 +96,7 @@ export function AiMaturityAssessmentSection() {
 
                 <div className="mt-5 flex flex-wrap gap-3 text-sm text-[#64748B]">
                   <span className="inline-flex items-center gap-1.5 text-[14px] font-medium">
-                    <FileText className="h-4 w-4 text-[#FF7A00]" />
+                    <FileText className="h-4 w-4 text-[#0092FF]" />
                     10 Questions
                   </span>
                   <span className="h-4 w-px bg-[#E5E7EB]" aria-hidden />
@@ -113,7 +113,7 @@ export function AiMaturityAssessmentSection() {
                   <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {RESULTS.map((item) => (
                       <li key={item} className="flex items-center gap-2 text-sm text-[#262e36]">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]" />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
                         {item}
                       </li>
                     ))}

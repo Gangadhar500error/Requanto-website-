@@ -71,12 +71,12 @@ function ServicesHero() {
           className={`mx-auto max-w-3xl text-center transition-all duration-700 ${visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6B00]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]" />
             <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/85">Services</span>
           </div>
 
           <h1 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
-            Executive Advisory and <span className="text-[#FF6B00]">Managed Transformation.</span>
+            Executive Advisory and <span className="text-[#0092FF]">Managed Transformation.</span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
@@ -87,7 +87,7 @@ function ServicesHero() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <button
               onClick={() => navigate('/services#vciso')}
-              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#FF6B00] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(255,107,0,0.28)] transition-all hover:bg-[#E55D00] sm:px-6 sm:text-base"
+              className="inline-flex h-[52px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#0092FF] px-5 text-[15px] font-medium text-white shadow-[0_8px_24px_rgba(0,146,255,0.28)] transition-all hover:bg-[#0081E2] sm:px-6 sm:text-base"
             >
               <Play className="h-4 w-4 shrink-0 fill-white" />
               Schedule vCISO
@@ -110,14 +110,14 @@ function ServiceItem({ service, index }: { service: ServiceCard; index: number }
   const { ref, visible } = useReveal();
   const { navigate } = useRoute();
   const Icon = service.icon;
-  const borderCls = index % 2 === 0 ? 'border-[#DCEAE3]' : 'border-[#F1E1D4]';
+  const borderCls = index % 2 === 0 ? 'border-[#DCEAE3]' : 'border-[#C2E0FF]';
   return (
     <div ref={ref} className={`reveal reveal-delay-${(index % 4) + 1} ${visible ? 'is-visible' : ''}`}>
       <div
         id={service.id}
         className={`flex h-full scroll-mt-24 flex-col rounded-2xl border bg-white p-5 text-left shadow-[0_2px_12px_rgba(17,24,39,0.06)] ${borderCls}`}
       >
-        <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#163F35] text-[#FF6B00]">
+        <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#163F35] text-[#0092FF]">
           <Icon size={20} />
         </span>
         <h3 className="mt-4 text-base font-bold text-[#0B1633]">{service.name}</h3>
@@ -207,7 +207,7 @@ function ServiceVisual({ service }: { service: ServiceCard }) {
         </div>
         <div className="flex items-center justify-between border-t border-[#E7ECF3] bg-gradient-to-r from-[#163F35] to-[#1a4a3e] px-5 py-3 text-white">
           <span className="text-[11px] text-white/70">Maturity delivered</span>
-          <span className="text-sm font-bold text-[#FF6B00]">Stage 4 · Optimized</span>
+          <span className="text-sm font-bold text-[#0092FF]">Stage 4 · Optimized</span>
         </div>
       </div>
     </div>

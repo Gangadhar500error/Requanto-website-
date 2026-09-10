@@ -6,11 +6,11 @@
 
 :root {
   color-scheme: light;
-  --accent: #FF6B00;
-  --accent-light: #FF8533;
-  --accent-dark: #E55D00;
-  --accent-soft: rgba(255, 107, 0, 0.12);
-  --accent-hover: rgba(255, 107, 0, 0.22);
+  --accent: #0092FF;
+  --accent-light: #38AEFF;
+  --accent-dark: #0081E2;
+  --accent-soft: rgba(0, 146, 255, 0.12);
+  --accent-hover: rgba(0, 146, 255, 0.22);
 }
 
 html {
@@ -31,7 +31,7 @@ body {
 }
 
 ::selection {
-  background: rgba(255, 107, 0, 0.25);
+  background: rgba(0, 146, 255, 0.25);
   color: #0F172A;
 }
 
@@ -76,19 +76,19 @@ body {
 
   /* Shared site buttons — rounded-lg, color hover, light arrow motion */
   .btn {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00]/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none;
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FF]/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none;
   }
 
   .btn-primary {
-    @apply btn bg-[#FF7A00] text-white hover:bg-[#E56E00];
+    @apply btn bg-[#0092FF] text-white hover:bg-[#0081E2];
   }
 
   .btn-accent {
-    @apply btn bg-[#FF7A00] text-white hover:bg-[#E56E00];
+    @apply btn bg-[#0092FF] text-white hover:bg-[#0081E2];
   }
 
   .btn-outline {
-    @apply btn border border-[#E5E7EB] bg-white text-[#262e36] hover:border-[#FF7A00]/45 hover:bg-[#FFF7F0] hover:text-[#FF7A00];
+    @apply btn border border-[#E5E7EB] bg-white text-[#262e36] hover:border-[#0092FF]/45 hover:bg-[#F0F8FF] hover:text-[#0092FF];
   }
 
   .btn-outline-dark {
@@ -96,11 +96,11 @@ body {
   }
 
   .btn-accent-outline {
-    @apply btn border border-[#FF7A00] bg-transparent text-[#FF7A00] hover:bg-[#FF7A00] hover:text-white;
+    @apply btn border border-[#0092FF] bg-transparent text-[#0092FF] hover:bg-[#0092FF] hover:text-white;
   }
 
   .btn-ghost {
-    @apply btn h-auto px-0 text-[#64748B] hover:bg-transparent hover:text-[#FF7A00];
+    @apply btn h-auto px-0 text-[#64748B] hover:bg-transparent hover:text-[#0092FF];
   }
 
   .btn-icon-nav {
@@ -159,7 +159,7 @@ body {
   .gradient-text,
   .gradient-text-accent,
   .hero-gradient-text {
-    @apply text-[#FF6B00] transition-colors duration-200;
+    @apply text-[#0092FF] transition-colors duration-200;
   }
 
   .accent-surface {
@@ -212,7 +212,7 @@ body {
   }
 
   .contact-input {
-    @apply w-full rounded-xl border border-[#E7ECF3] bg-white px-3.5 py-2.5 text-sm text-[#0B1633] placeholder:text-[#94A3B8] transition-colors focus:border-[#ff6900] focus:outline-none focus:ring-2 focus:ring-[#ff6900]/20;
+    @apply w-full rounded-xl border border-[#E7ECF3] bg-white px-3.5 py-2.5 text-sm text-[#0B1633] placeholder:text-[#94A3B8] transition-colors focus:border-[#0092FF] focus:outline-none focus:ring-2 focus:ring-[#0092FF]/20;
   }
 }
 
@@ -265,17 +265,17 @@ body {
   }
 
   .hero-accent-text {
-    background: linear-gradient(135deg, #ff8533 0%, #ff6900 55%, #e55d00 100%);
+    background: linear-gradient(135deg, #38AEFF 0%, #0092FF 55%, #0081E2 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .hero-btn-primary {
-    background: linear-gradient(180deg, #ff8533 0%, #ff6900 48%, #e55d00 100%);
+    background: linear-gradient(180deg, #38AEFF 0%, #0092FF 48%, #0081E2 100%);
     box-shadow:
       0 1px 2px rgba(11, 22, 51, 0.06),
-      0 8px 20px rgba(255, 105, 0, 0.32),
+      0 8px 20px rgba(0, 146, 255, 0.32),
       inset 0 1px 0 rgba(255, 255, 255, 0.35);
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
   }
@@ -283,8 +283,8 @@ body {
     transform: translateY(-2px);
     box-shadow:
       0 2px 4px rgba(11, 22, 51, 0.06),
-      0 12px 28px rgba(255, 105, 0, 0.42),
-      0 0 0 1px rgba(255, 105, 0, 0.2),
+      0 12px 28px rgba(0, 146, 255, 0.42),
+      0 0 0 1px rgba(0, 146, 255, 0.2),
       inset 0 1px 0 rgba(255, 255, 255, 0.4);
     filter: brightness(1.02);
   }
@@ -559,8 +559,8 @@ body {
 }
 
 @keyframes cta-chip-glow {
-  0%, 100% { filter: drop-shadow(0 0 18px rgba(255, 107, 0, 0.25)); }
-  50% { filter: drop-shadow(0 0 32px rgba(255, 107, 0, 0.45)); }
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(0, 146, 255, 0.25)); }
+  50% { filter: drop-shadow(0 0 32px rgba(0, 146, 255, 0.45)); }
 }
 
 @keyframes cta-line-pulse {
@@ -575,7 +575,7 @@ body {
 
 @keyframes hero-core-pulse {
   0%, 100% { transform: scale(1); box-shadow: 0 16px 48px rgba(17, 24, 39, 0.08); }
-  50% { transform: scale(1.03); box-shadow: 0 20px 56px rgba(255, 107, 0, 0.12); }
+  50% { transform: scale(1.03); box-shadow: 0 20px 56px rgba(0, 146, 255, 0.12); }
 }
 
 @keyframes hero-soft-dot {

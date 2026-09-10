@@ -25,7 +25,7 @@ export function PlatformTickerSection() {
           {items.map((name, i) => (
             <span key={`${name}-${i}`} className="inline-flex items-center gap-10 sm:gap-12">
               {i > 0 && (
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF7A00]/70" aria-hidden />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0092FF]/70" aria-hidden />
               )}
               <span className="text-base font-semibold tracking-[-0.01em] text-white/90 sm:text-lg">
                 {name}

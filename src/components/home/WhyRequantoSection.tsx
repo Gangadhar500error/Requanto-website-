@@ -17,7 +17,7 @@ const CAPABILITIES = [
     title: 'Enterprise SaaS',
     description: 'AI-native platforms for scalable business operations.',
     icon: Boxes,
-    accent: '#FF7A00',
+    accent: '#0092FF',
   },
   {
     title: 'Artificial Intelligence',
@@ -41,7 +41,7 @@ const CAPABILITIES = [
     title: 'Executive Consulting',
     description: 'vCISO and vCTO guidance for strategy and delivery.',
     icon: Briefcase,
-    accent: '#FF7A00',
+    accent: '#0092FF',
   },
   {
     title: 'Digital Transformation',
@@ -117,10 +117,10 @@ export function WhyRequantoSection() {
               const Icon = item.icon;
               return (
                 <FadeUp key={item.title} delay={i * 70}>
-                  <article className="group h-full rounded-lg bg-gradient-to-r from-[#FF7A00] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 hover:shadow-[0_6px_22px_rgba(78,165,255,0.14)]">
+                  <article className="group h-full rounded-lg bg-gradient-to-r from-[#0092FF] via-[#4EA5FF] to-[#31D67B] p-px transition-shadow duration-300 hover:shadow-[0_6px_22px_rgba(78,165,255,0.14)]">
                     <div className="flex h-full flex-col rounded-[7px] bg-white p-4 sm:p-5">
                       <div className="flex items-center gap-3">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-gray-100 transition-all duration-300 group-hover:rotate-[3deg] group-hover:bg-orange-50 motion-reduce:transform-none">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-gray-100 transition-all duration-300 group-hover:rotate-[3deg] group-hover:bg-blue-50 motion-reduce:transform-none">
                           <Icon className="h-5 w-5" strokeWidth={1.6} style={{ color: item.accent }} />
                         </span>
                         <h3 className="min-w-0 text-base font-semibold tracking-tight text-[#262e36] sm:text-lg">
@@ -148,7 +148,7 @@ export function WhyRequantoSection() {
           {TRUST_POINTS.map((label, i) => (
             <FadeUp key={label} delay={i * 80}>
               <div className="flex items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-3.5">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#FFF7F0] text-[#FF7A00]">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#EBF5FF] text-[#0092FF]">
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
                 </span>
                 <span className="text-sm font-semibold text-[#262e36]">{label}</span>
